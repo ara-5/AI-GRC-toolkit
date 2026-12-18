@@ -313,6 +313,38 @@ def test_rebuild_keeps_human_edits(tmp_path, monkeypatch, capsys):
     assert "Kept 1 file" in capsys.readouterr().out and "Signed by the board" not in words(memo)
 
 
+def test_weekly_update_leaves_unchanged_reports_alone(tmp_path, monkeypatch):
+    monkeypatch.setattr(grc, "OUTPUT", tmp_path / "output")
+    monkeypatch.setattr(grc, "build_workbook", lambda a, p: p.write_bytes(b"book") or True)
+    source, folder = ROOT / "companies" / "brindle-lending.yaml", tmp_path / "output" / "brindle-lending"
+
+    def weekly(day, knowledge=K):
+        before = {f.name: (f.stat().st_mtime_ns, f.read_bytes()) for f in folder.glob("*.*")}
+        grc.build(source, knowledge, day, only_if_changed=True)
+        return before != {f.name: (f.stat().st_mtime_ns, f.read_bytes()) for f in folder.glob("*.*")}
+
+    grc.build(source, K, TODAY)
+    assert not weekly(date(2026, 12, 21))                            # only the calendar moved
+    assert b"\r" not in (folder / "state.json").read_bytes()         # same bytes on Windows and Linux
+    queue = [{"source": "x", "name": "X", "obligations": ["US-ECOA-DECISION"]}]
+    monkeypatch.setattr(grc.watcher, "load_queue", lambda: queue)
+    assert weekly(date(2026, 12, 21)) and not weekly(date(2026, 12, 28))
+    monkeypatch.setattr(grc.watcher, "load_queue", lambda: [])
+    assert weekly(date(2026, 12, 28))
+    edited = copy.deepcopy(K)
+    edited["obligations"][0]["summary"] += " Changed."
+    assert weekly(date(2026, 12, 28), edited) and weekly(date(2026, 12, 28))
+    (folder / "09_Board_Memo.docx").unlink()
+    assert weekly(date(2026, 12, 28)) and (folder / "09_Board_Memo.docx").exists()
+    assert weekly(date(2027, 6, 1))                                  # rules are now overdue for a re-check
+
+
+def test_start_date_triggers_a_new_report():
+    before, after = date(2027, 5, 12), date(2027, 5, 13)             # India's main data duties start
+    assert grc.content_key(run("tamarveil-finance", before)) == grc.content_key(run("tamarveil-finance", date(2027, 5, 11)))
+    assert grc.content_key(run("tamarveil-finance", before)) != grc.content_key(run("tamarveil-finance", after))
+
+
 # ---- rule watcher ----
 def test_watch_review_accept(tmp_path, monkeypatch):
     kb = tmp_path / "knowledge"

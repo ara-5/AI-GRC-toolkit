@@ -2,15 +2,28 @@
 
 Describe a company and its AI systems in one file. The toolkit works out which EU, US, UK, Indian and UAE rules apply, scores risks and controls, and writes a full set of governance documents in Word and Excel. It also watches official sources and flags rules that may have changed.
 
-**[Open the live example dashboards](https://ara-5.github.io/AI-GRC-toolkit/)**
+**[Watch the three-minute video](https://ara-5.github.io/AI-GRC-toolkit/video.html)** · **[Read the one-page case study](docs/CASE_STUDY.md)** · **[Open the live dashboards](https://ara-5.github.io/AI-GRC-toolkit/)**
 
-![AI risk dashboard for a fictional HR software company, with key figures, risk ratings for four AI systems and control status by area](docs/images/dashboard.png)
+[![Play the three-minute video](docs/images/video.jpg)](https://ara-5.github.io/AI-GRC-toolkit/video.html)
+
+## The case study in short
+
+Larkmoor, a fictional company, uses AI to score job applicants in the EU and the US. Can it carry on?
+
+- **Answer:** yes, if it closes two gaps by 1 January 2027 and fixes five more by mid-February.
+- **Biggest gaps:** no working appeal route for rejected applicants, no retention rules for AI decisions and no bias testing.
+- **Security tests:** a sentence hidden in a help article made the first chatbot send customers to a fake password page. After fixes, hidden instructions worked in 0 of 50 attempts, down from 33.
+- **Board decision:** approve owners and funding for seven high findings.
+
+[Read the full page](docs/CASE_STUDY.md), including what it does not prove.
 
 > Screening aid and document generator. It is not legal advice, a certification or an independent audit. All five example companies are fictional.
 
-**Contents:** [Examples](#see-the-examples) · [Documents](#what-you-get-for-each-company) · [Security tests](#security-tests-on-a-live-chatbot) · [Use it](#use-it-for-your-company) · [Updates](#keep-it-up-to-date) · [Laws covered](#laws-and-standards-covered) · [How it works](#how-it-works) · [Limits](#limits) · [Licence](#licence)
+**Contents:** [Case study](#the-case-study-in-short) · [Examples](#see-the-examples) · [Documents](#what-you-get-for-each-company) · [Security tests](#security-tests-on-a-live-chatbot) · [Use it](#use-it-for-your-company) · [Updates](#keep-it-up-to-date) · [Laws covered](#laws-and-standards-covered) · [How it works](#how-it-works) · [Limits](#limits) · [Licence](#licence)
 
 ## See the examples
+
+![AI risk dashboard for a fictional HR software company, with key figures, risk ratings for four AI systems and control status by area](docs/images/dashboard.png)
 
 The same rules give different results for each company. Figures are from 18 December 2026.
 
@@ -87,7 +100,7 @@ Fill in the items marked `[To complete]` in Word. If you rebuild later, edited f
 
 ## Keep it up to date
 
-    python grc.py update        check the sources, then rebuild every company
+    python grc.py update        check the sources, then rebuild reports whose content changed
     python grc.py review        list rule changes waiting for a decision
     python grc.py accept co-ag --note "Effective date unchanged"
 
@@ -100,7 +113,7 @@ The tool does not rewrite legal rules by itself. A wrong automatic edit would re
 
 New laws are not discovered automatically. Add them to `obligations.yaml`, and add their page to `sources.yaml`.
 
-A [weekly GitHub workflow](.github/workflows/update.yml) is set to run `update` every Monday, save the new reports and open an issue when a rule needs review. In a fork, turn it on from the Actions tab.
+A [weekly GitHub workflow](.github/workflows/update.yml) is set to run `update` every Monday, save any changed reports and open an issue when a rule needs review. In a fork, turn it on from the Actions tab.
 
 ## Laws and standards covered
 
@@ -134,8 +147,8 @@ flowchart TD
 | `engine/` | Assessment logic and document builders |
 | `testlab/` | A local chatbot and the runner that attacks it for security tests T01 to T08 |
 | `output/` | Generated documents, one folder per company |
-| `site/` | Landing page for the live examples. Only the five fictional companies are published |
-| `docs/images/` | Screenshots on this page, taken on 18 December 2026 |
+| `site/` | Landing page and video for the live examples. Only the five fictional companies are published |
+| `docs/` | The case study, and the screenshots on this page, taken on 18 December 2026 |
 | `tests/` | Run with `python -m pytest tests -q` |
 
 Each record links to the next: system, rule, control, risk, finding. One control maps to NIST AI RMF 1.0, ISO 42001, ISO 27001 and OWASP.

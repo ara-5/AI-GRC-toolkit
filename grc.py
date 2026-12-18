@@ -4,7 +4,7 @@
     python grc.py check  [company]       check company files for mistakes
     python grc.py build  [company]       create or refresh the reports (all companies if none named)
     python grc.py watch                  check official sources for rule changes
-    python grc.py update                 watch, then rebuild every company (use this weekly)
+    python grc.py update                 watch, then rebuild companies whose results changed (use this weekly)
     python grc.py review                 show rule changes waiting for a decision
     python grc.py accept <source> --note "..."   record your review of a change
 """
@@ -63,6 +63,16 @@ def changes(old, new):
     return out or ["No changes in requirements, findings or risk ratings."]
 
 
+def content_key(a):
+    """Changes only when a report would say something new. The calendar moving on does not count."""
+    engine = [p.read_text(encoding="utf-8") for p in [Path(__file__), *sorted((Path(__file__).parent / "engine").glob("*.py"))]]
+    facts = {k: v for k, v in snapshot(a).items() if k != "built"}
+    timing = [[o["id"], o["system"], o["timing"]] for o in a["obligations"]]
+    text = json.dumps([engine, a["company"], a["knowledge"], a["reviews"], facts, timing], sort_keys=True,
+                      default=lambda v: sorted(v) if isinstance(v, (set, frozenset)) else str(v))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def fingerprint(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -91,24 +101,28 @@ def clear_old(folder, old):
         f.unlink()
 
 
-def build(path, knowledge, today):
+def build(path, knowledge, today, only_if_changed=False):
     company = load_company(path, knowledge)
     a = assess(company, knowledge, today, watcher.load_queue())
     folder = OUTPUT / path.stem
     folder.mkdir(parents=True, exist_ok=True)
     state = folder / "state.json"
     old = json.loads(state.read_text(encoding="utf-8")) if state.exists() else None
+    key = content_key(a)
+    if only_if_changed and old and old.get("key") == key and all((folder / f).exists() for f in old["files"]):
+        print(f"{company['company']['name']}: nothing new, kept the reports built {old['built']}")
+        return a
     clear_old(folder, old)
     files = build_documents(a, folder)
     stored = build_workbook(a, folder / WORKBOOK)
     files = sorted(files + [WORKBOOK])
     build_dashboard(a, folder / "10_AI_Risk_Dashboard.html", files)
 
-    new = snapshot(a)
+    new = {**snapshot(a), "key": key}
     diff = changes(old, new)
     new["files"] = {f.name: fingerprint(f) for f in sorted(folder.glob("[01][0-9]_*.*"))}
-    state.write_text(json.dumps(new, indent=1, ensure_ascii=False), encoding="utf-8")
-    (folder / "CHANGES.md").write_text(f"# Changes in the build of {a['today'].isoformat()}\n\n" + "\n".join(f"- {x}" for x in diff) + "\n", encoding="utf-8")
+    state.write_text(json.dumps(new, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
+    (folder / "CHANGES.md").write_text(f"# Changes in the build of {a['today'].isoformat()}\n\n" + "\n".join(f"- {x}" for x in diff) + "\n", encoding="utf-8", newline="\n")
     found = open_findings(a)
     print(f"{company['company']['name']}: {len(files) + 1} files in output/{path.stem}/ | {len(a['obligations'])} requirement matches | "
           f"{len(found)} open findings ({sum(f['severity'] in ('Critical', 'High') for f in found)} high or critical)")
@@ -141,11 +155,11 @@ def cmd_check(args, knowledge, today):
     return 1 if bad else 0
 
 
-def cmd_build(args, knowledge, today):
+def cmd_build(args, knowledge, today, only_if_changed=False):
     bad = False
     for path in company_files(args.company):
         try:
-            build(path, knowledge, today)
+            build(path, knowledge, today, only_if_changed)
         except (ValueError, PermissionError) as error:
             bad = True
             print(f"{path.name}: not built\n{error}")
@@ -166,7 +180,7 @@ def cmd_watch(args, knowledge, today):
 def cmd_update(args, knowledge, today):
     cmd_watch(args, knowledge, today)
     args.company = None
-    return cmd_build(args, knowledge, today)
+    return cmd_build(args, knowledge, today, only_if_changed=True)
 
 
 def cmd_review(args, knowledge, today):

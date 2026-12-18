@@ -41,4 +41,6 @@ tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=Math.min(
 const picks=[...document.querySelectorAll('.filters select')],rows=[...document.querySelectorAll('#findings tbody tr')],count=document.getElementById('count');
 function run(){let n=0;rows.forEach(r=>{const ok=picks.every(p=>!p.value||r.dataset[p.name]===p.value);r.hidden=!ok;n+=ok});count.textContent=n+' of '+rows.length+' shown'}
 picks.forEach(p=>p.addEventListener('change',run));run();
+const now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+document.querySelectorAll('[data-until]').forEach(x=>{const n=Math.round((Date.parse(x.dataset.until)-today)/864e5);x.textContent=Math.max(0,n)+x.dataset.unit});
 </script></body></html>

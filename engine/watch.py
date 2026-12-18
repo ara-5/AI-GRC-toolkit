@@ -61,7 +61,7 @@ def load_queue():
 
 def save_queue(items):
     UPDATES.mkdir(exist_ok=True)
-    QUEUE.write_text(json.dumps(items, indent=2, ensure_ascii=False), encoding="utf-8")
+    QUEUE.write_text(json.dumps(items, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
 
 
 def compare(old, new):
@@ -103,7 +103,7 @@ def watch(knowledge, today=None, get=fetch):
             summary["failed"].append((s["id"], error))
             continue
         if not baseline.exists():
-            baseline.write_text(text, encoding="utf-8")
+            baseline.write_text(text, encoding="utf-8", newline="\n")
             summary["new"].append(s["id"])
             continue
         old = baseline.read_text(encoding="utf-8")
@@ -112,8 +112,8 @@ def watch(knowledge, today=None, get=fetch):
             summary["same"].append(s["id"])
             continue
         diff, added, removed = compare(old, text)
-        (UPDATES / f"{s['id']}.diff").write_text("\n".join(diff), encoding="utf-8")
-        (UPDATES / f"{s['id']}.pending.txt").write_text(text, encoding="utf-8")
+        (UPDATES / f"{s['id']}.diff").write_text("\n".join(diff), encoding="utf-8", newline="\n")
+        (UPDATES / f"{s['id']}.pending.txt").write_text(text, encoding="utf-8", newline="\n")
         first = queue.get(s["id"], {}).get("detected", today.isoformat())
         queue[s["id"]] = {"source": s["id"], "name": s["name"], "url": s["url"], "detected": first, "added": added[:12], "removed": removed[:12],
                           "obligations": [o["id"] for o in knowledge["obligations"] if s["id"] in o["watch"]]}
@@ -138,7 +138,7 @@ def _write_review(queue, summary, knowledge, today):
         lines += ["## Could not be checked", ""] + [f"- {i}: {e}" for i, e in summary["failed"]] + [""]
     lines += ["## Check by hand", "", "These sites block scripts or have no stable page.", ""]
     lines += [f"- [{s['name']}]({s['url']})" for s in knowledge["sources"] if s["mode"] == "manual"]
-    (UPDATES / "REVIEW.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (UPDATES / "REVIEW.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
 
 def accept(source_id, note, knowledge, today=None):
@@ -149,7 +149,7 @@ def accept(source_id, note, knowledge, today=None):
     if item is None:
         raise ValueError(f"{source_id} has no change waiting for review")
     pending = UPDATES / f"{source_id}.pending.txt"
-    (SNAPSHOTS / f"{source_id}.txt").write_text(pending.read_text(encoding="utf-8"), encoding="utf-8")
+    (SNAPSHOTS / f"{source_id}.txt").write_text(pending.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
     pending.unlink()
     (UPDATES / f"{source_id}.diff").unlink(missing_ok=True)
 
@@ -162,11 +162,11 @@ def accept(source_id, note, knowledge, today=None):
         match = re.match(r"- id: (\S+)", block)
         if match and match.group(1) in cleared:
             blocks[n] = re.sub(r"last_verified: \S+", f"last_verified: {today.isoformat()}", block)
-    path.write_text("".join(blocks), encoding="utf-8")
+    path.write_text("".join(blocks), encoding="utf-8", newline="\n")
 
     log = KNOWLEDGE / "CHANGELOG.md"
     text = log.read_text(encoding="utf-8") if log.exists() else "# Rule change log\n"
-    log.write_text(text.rstrip() + f"\n\n- {today.isoformat()} `{source_id}`: {note} (rules re-verified: {', '.join(cleared) or 'none'})\n", encoding="utf-8")
+    log.write_text(text.rstrip() + f"\n\n- {today.isoformat()} `{source_id}`: {note} (rules re-verified: {', '.join(cleared) or 'none'})\n", encoding="utf-8", newline="\n")
     save_queue(rest)
     _write_review(rest, {"failed": []}, knowledge, today)
     return cleared

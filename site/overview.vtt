@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.910
+A company that uses AI has to answer three questions.
+
+00:00:03.910 --> 00:00:05.118
+Which rules apply?
+
+00:00:05.118 --> 00:00:06.462
+What could go wrong?
+
+00:00:06.462 --> 00:00:08.812
+And who needs to fix what, by when?
+
+00:00:08.812 --> 00:00:13.043
+This toolkit turns one file about a company into those answers.
+
+00:00:14.193 --> 00:00:16.414
+Meet Larkmoor, a fictional company
+
+00:00:16.414 --> 00:00:20.268
+that sells hiring software in Europe and the United States.
+
+00:00:20.268 --> 00:00:21.836
+It runs four AI systems.
+
+00:00:21.836 --> 00:00:24.972
+The one that scores job applicants matters most.
+
+00:00:24.972 --> 00:00:28.434
+The company file says what it does, where it is used,
+
+00:00:28.434 --> 00:00:31.047
+and how much say it has in the decision.
+
+00:00:32.197 --> 00:00:37.383
+The toolkit checks that description against seventy-seven legal requirements,
+
+00:00:37.383 --> 00:00:40.549
+from the EU, the US, the UK, India and the UAE.
+
+00:00:40.549 --> 00:00:43.176
+Every rule carries a source and a date.
+
+00:00:43.176 --> 00:00:48.026
+When a fact is missing, the toolkit asks a question instead of guessing.
+
+00:00:49.176 --> 00:00:50.419
+Here is the result.
+
+00:00:50.419 --> 00:00:54.670
+Larkmoor has twenty-five open findings, and seven are rated high.
+
+00:00:54.670 --> 00:00:58.202
+The dashboard shows which systems carry the most risk,
+
+00:00:58.202 --> 00:01:01.080
+and how far each group of controls has come.
+
+00:01:02.230 --> 00:01:04.497
+The first deadlines are close.
+
+00:01:04.497 --> 00:01:08.579
+Two Colorado laws start on the first of January, 2027.
+
+00:01:08.579 --> 00:01:12.811
+EU duties for high-risk hiring tools follow in December.
+
+00:01:13.961 --> 00:01:15.207
+Two risks stand out.
+
+00:01:15.207 --> 00:01:18.819
+A finance agent could take an action that nobody approved.
+
+00:01:18.819 --> 00:01:23.241
+And the people who review the AI's scores could simply agree with them.
+
+00:01:24.391 --> 00:01:29.007
+Behind the dashboard are the documents a review needs, including a policy,
+
+00:01:29.007 --> 00:01:32.563
+impact assessments, an audit report and an incident plan.
+
+00:01:32.563 --> 00:01:35.869
+The board gets a short memo that says what to decide.
+
+00:01:37.019 --> 00:01:39.657
+The risk register is a working Excel file.
+
+00:01:39.657 --> 00:01:42.736
+Change a control, and the remaining risk updates.
+
+00:01:43.886 --> 00:01:46.794
+Security tests need something real to attack,
+
+00:01:46.794 --> 00:01:50.800
+so the project includes a small chatbot that runs on a laptop.
+
+00:01:50.800 --> 00:01:54.613
+Here, an attacker hid an instruction inside a help article.
+
+00:01:54.613 --> 00:01:59.459
+The first version obeyed it, and sent the customer to a fake password page.
+
+00:02:00.609 --> 00:02:03.548
+That first version failed four of eight tests.
+
+00:02:03.548 --> 00:02:06.230
+After fixes, the chatbot passed all eight.
+
+00:02:06.230 --> 00:02:10.446
+Hidden instructions worked thirty-three times out of fifty before,
+
+00:02:10.446 --> 00:02:11.660
+and not once after.
+
+00:02:12.810 --> 00:02:14.170
+Rules keep changing.
+
+00:02:14.170 --> 00:02:19.542
+So every week, the toolkit compares official pages with the last reviewed copy.
+
+00:02:19.542 --> 00:02:25.254
+If a page changes, the linked rules are flagged, and a person decides what it means.
+
+00:02:25.254 --> 00:02:28.042
+The tool never rewrites a rule by itself.
+
+00:02:29.192 --> 00:02:30.287
+There are limits.
+
+00:02:30.287 --> 00:02:32.091
+The companies are fictional.
+
+00:02:32.091 --> 00:02:36.987
+An AI assistant helped build this, wrote the attacks and judged the results.
+
+00:02:36.987 --> 00:02:38.984
+And none of it is legal advice.
+
+00:02:40.134 --> 00:02:44.742
+To try it, describe your own company in one file, and build the reports.
+
+00:02:44.742 --> 00:02:46.598
+The code, the live dashboards
+
+00:02:46.598 --> 00:02:50.182
+and a one-page case study are all linked in the project.

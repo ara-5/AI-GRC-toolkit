@@ -1,5 +1,5 @@
 """Build the one-page HTML dashboard. No internet or server needed."""
-from collections import Counter
+from datetime import date
 from html import escape as e
 
 from .assess import SEVERITIES, open_findings
@@ -32,6 +32,8 @@ tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=Math.min(
 const picks=[...document.querySelectorAll('.filters select')],rows=[...document.querySelectorAll('#findings tbody tr')],count=document.getElementById('count');
 function run(){let n=0;rows.forEach(r=>{const ok=picks.every(p=>!p.value||r.dataset[p.name]===p.value);r.hidden=!ok;n+=ok});count.textContent=n+' of '+rows.length+' shown'}
 picks.forEach(p=>p.addEventListener('change',run));run();
+const now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+document.querySelectorAll('[data-until]').forEach(x=>{const n=Math.round((Date.parse(x.dataset.until)-today)/864e5);x.textContent=Math.max(0,n)+x.dataset.unit});
 """
 
 
@@ -54,8 +56,15 @@ def legend(colours):
     return '<div class="legend">' + "".join(f'<span><i style="background:var(--{v})"></i>{e(k)}</span>' for k, v in colours.items()) + "</div>"
 
 
+def countdown(value, today, tag_name, unit=""):
+    """Days left to a date. The page recounts on opening, so an older report never shows an old number."""
+    if not isinstance(value, date):
+        return f"<{tag_name}>{e(str(value))}</{tag_name}>"
+    return f'<{tag_name} class="tag" data-until="{value.isoformat()}" data-unit="{unit}">{(value - today).days}{unit}</{tag_name}>'
+
+
 def build_dashboard(a, path, files):
-    company, found = a["company"]["company"], open_findings(a)
+    company, found, today = a["company"]["company"], open_findings(a), a["today"]
     serious = [r for r in a["risks"] if r["rating"] in ("Critical", "High")]
     active = [c for c in a["controls"] if c["applies"]]
     average = sum(c["score"] for c in active) / len(active)
@@ -69,7 +78,7 @@ def build_dashboard(a, path, files):
     tiles = [(len(a["systems"]), "AI systems in scope"), (len(serious), "high or critical risks after controls"),
              (len(found), f'open findings, {sum(f["severity"] in ("Critical", "High") for f in found)} high or critical'),
              (f"{average:.0%}", "average control score"), (f"{tested} of {len(a['tests'])}", "security tests run"),
-             ((next_days - a["today"]).days if next_days else "None", f"days to the next legal start date ({next_days:%d %b %Y})" if next_days else "upcoming legal dates")]
+             (next_days or "None", f"days to the next legal start date ({next_days:%d %b %Y})" if next_days else "upcoming legal dates")]
     sev = {s: s for s in SEVERITIES}
     stat = dict(zip(STATUS_ORDER, ("s1", "s2", "s3", "s4", "s5")))
     risk_rows = [(f'{s["name"]}', {v: sum(r["system"] == s["id"] and r["rating"] == v for r in a["risks"]) for v in SEVERITIES}) for s in a["systems"]]
@@ -94,11 +103,11 @@ def build_dashboard(a, path, files):
 <title>{e(company['name'])} AI Risk Dashboard</title><style>{CSS}</style></head><body><main>
 <h1>{e(company['name'])}: AI Risk Dashboard</h1><p class="soft">Built {a['today']:%d %B %Y}. Rules last verified {a['verified']:%d %B %Y} or later. Screening aid, not legal advice.</p>
 {''.join(f'<div class="note">{e(n)}</div>' for n in notes)}
-<div class="tiles">{''.join(f'<div class="tile"><b>{e(str(v))}</b><span class="soft">{e(t)}</span></div>' for v, t in tiles)}</div>
+<div class="tiles">{''.join(f'<div class="tile">{countdown(v, today, "b")}<span class="soft">{e(t)}</span></div>' for v, t in tiles)}</div>
 <div class="grid"><section class="card"><h2>Residual risk by system</h2><p class="soft">Number of risks at each rating after controls</p>{bars(risk_rows, sev)}{legend(sev)}</section>
 <section class="card"><h2>Control status by area</h2><p class="soft">Number of controls, as reported by management</p>{bars(ctl_rows, stat)}{legend(stat)}</section></div>
 <div class="grid"><section class="card"><h2>Upcoming legal dates</h2><div class="scroll"><table><thead><tr><th>Starts</th><th>In</th><th>Requirement</th></tr></thead><tbody>
-{''.join(f'<tr><td class="tag">{k[0]:%d %b %Y}</td><td class="tag">{v[0]["days"]} days</td><td>{e(k[1])}: {e(k[2])}<br><span class="soft">{e(", ".join(o["system"] for o in v))}{" (confirm scope)" if not v[0]["confirmed"] else ""}</span></td></tr>' for k, v in sorted(upcoming.items())) or '<tr><td colspan="3">None</td></tr>'}
+{''.join(f'<tr><td class="tag">{k[0]:%d %b %Y}</td>{countdown(k[0], today, "td", " days")}<td>{e(k[1])}: {e(k[2])}<br><span class="soft">{e(", ".join(o["system"] for o in v))}{" (confirm scope)" if not v[0]["confirmed"] else ""}</span></td></tr>' for k, v in sorted(upcoming.items())) or '<tr><td colspan="3">None</td></tr>'}
 </tbody></table></div></section>
 <section class="card"><h2>Highest risks after controls</h2><div class="scroll"><table><thead><tr><th>Risk</th><th>System</th><th>Score</th><th>Rating</th></tr></thead><tbody>
 {''.join(f'<tr><td>{e(r["title"])}<br><span class="soft">{r["id"]}, {e(r["owner"])}</span></td><td>{e(r["system_name"])}</td><td class="n">{r["residual"]:g}</td><td>{tag(r["rating"])}</td></tr>' for r in a["risks"][:8])}
@@ -110,4 +119,4 @@ def build_dashboard(a, path, files):
 </tbody></table></div></section>
 <section class="card" style="margin-top:16px"><h2>Documents</h2><ul>{''.join(f'<li><a href="{e(f)}">{e(f)}</a></li>' for f in files)}</ul></section>
 </main><div id="tip"></div><script>{JS}</script></body></html>"""
-    path.write_text(html, encoding="utf-8")
+    path.write_text(html, encoding="utf-8", newline="\n")
