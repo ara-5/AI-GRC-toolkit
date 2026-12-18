@@ -38,6 +38,27 @@ After reviewing, edit the rule if needed, then run:
 
     python grc.py accept edpb-docs --note "what you decided"
 
+## NIST AI RMF (`us-nist-rmf`)
+
+- Page: https://www.nist.gov/itl/ai-risk-management-framework
+- First seen: 2026-12-18
+- Rules affected: none directly; check standards.yaml
+- Full comparison: updates/us-nist-rmf.diff
+
+**Added**
+
+> NIST hosted a webinar on
+> View Recording
+
+**Removed**
+
+> NIST will host a webinar on
+> Learn more and register
+
+After reviewing, edit the rule if needed, then run:
+
+    python grc.py accept us-nist-rmf --note "what you decided"
+
 ## Check by hand
 
 These sites block scripts or have no stable page.
@@ -50,3 +71,11 @@ These sites block scripts or have no stable page.
 - [Emirates News Agency notice on the federal AI decree-law](https://www.wam.ae/en/article/c3ncxte-uae-government-issues-federal-decree-law)
 - [DIFC Regulation 10](https://www.difc.com/business/registrars-and-commissioners/commissioner-of-data-protection/regulation-10)
 - [DIFC Commissioner of Data Protection](https://www.difc.com/business/registrars-and-commissioners/commissioner-of-data-protection)
+- [UK Information Commission guidance on automated decisions](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/automated-decision-making-and-profiling/)
+- [UK Cyber Security and Resilience Bill](https://bills.parliament.uk/bills/4035)
+- [India data protection Act and Rules (MeitY)](https://www.meity.gov.in/documents/act-and-policies)
+- [India IT Rules on AI-generated content (MeitY)](https://www.meity.gov.in/documents/act-and-policies)
+- [India CERT-In Directions](https://www.cert-in.org.in/Directions70B.jsp)
+- [Reserve Bank of India model risk press release](https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64113)
+- [India securities regulator (SEBI) circulars](https://www.sebi.gov.in/)
+- [India labour codes announcement](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463)

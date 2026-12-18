@@ -124,6 +124,34 @@ def test_uae_free_zone_is_not_under_the_federal_data_law(tmp_path):
     assert not {"AE-PDPL-CORE", "AE-LABOUR-04"} & rules(run("sablewing-finance", change=change, tmp_path=tmp_path))
 
 
+def test_uk_company_gets_only_uk_law():
+    a = run("fernhollow-stores")
+    assert {o["jurisdiction"] for o in a["obligations"]} == {"UK"}
+    assert {"UK-GDPR-22", "UK-EQ-WORK"} <= rules(a, "SYS-001", "Applies") and "UK-EQ-SERVICE" not in rules(a, "SYS-001")
+    assert {"UK-GDPR-22", "UK-FCA-AI"} <= rules(a, "SYS-003", "Needs confirmation")  # is the human review real? is the firm authorised?
+    assert not {"UK-EQ-PUBLIC", "UK-ATRS"} & rules(a)
+    assert {k["id"] for k in a["clocks"]} == {"CLK-12"}
+
+
+def test_india_company_gets_only_indian_law():
+    a = run("tamarveil-finance")
+    assert {o["jurisdiction"] for o in a["obligations"]} == {"India"}
+    assert {"IN-DPDP-DECISION", "IN-RBI-MODEL", "IN-SPDI"} <= rules(a, "SYS-001", "Applies") and "IN-WAGES-03" in rules(a, "SYS-003", "Applies")
+    assert "IN-DPDP-SDF" in rules(a, None, "Needs confirmation") and not {"IN-SEBI-AI", "IN-IT-LABEL", "IN-DPDP-CHILD"} & rules(a)
+    assert {k["id"] for k in a["clocks"]} == {"CLK-13", "CLK-14"}
+
+
+def test_uk_and_indian_law_do_not_leak_into_other_companies():
+    for name in ("larkmoor", "brindle-lending", "sablewing-finance"):
+        assert not {"UK", "India"} & {o["jurisdiction"] for o in run(name)["obligations"]}
+
+
+def test_replaced_rule_drops_out_when_the_new_law_starts():
+    last, first = (run("tamarveil-finance", today=date(2027, 5, d)) for d in (12, 13))
+    assert "IN-SPDI" in rules(last) and "IN-SPDI" not in rules(first)
+    assert {o["timing"] for o in first["obligations"] if o["id"] == "IN-DPDP-CORE"} == {"In force"}
+
+
 def test_unknown_fact_becomes_a_question():
     assert "CA-ADMT" in rules(run("brindle-lending"), "SYS-001", "Needs confirmation")
 
@@ -238,7 +266,7 @@ def test_documents_follow_the_company(tmp_path):
 def test_any_kind_of_system_builds(domain, tmp_path):
     def change(d):
         d["systems"] = [copy.deepcopy(d["systems"][0])]
-        d["systems"][0].update(domain=domain, decision_role="none" if domain == "none" else "decides", features=FEATURES, data=DATA, regions=["EU", "US", "UAE", "UAE-DIFC", "UAE-ADGM"])
+        d["systems"][0].update(domain=domain, decision_role="none" if domain == "none" else "decides", features=FEATURES, data=DATA, regions=["EU", "US", "UK", "INDIA", "UAE", "UAE-DIFC", "UAE-ADGM"])
         d["company"]["facts"] = {k: True for k in COMPANY_FACTS}
         d["company"]["fictional"], d["roles"], d["controls"], d["findings"] = False, {}, {}, {}
     a = run(change=change, tmp_path=tmp_path)

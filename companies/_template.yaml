@@ -19,6 +19,13 @@ company:
     cbuae_licensed: null          # licensed by the Central Bank of the UAE?
     uae_government_work: null     # UAE federal entity, or entrusted with federal government tasks?
     uae_digital_platform: null    # digital platform or internet provider under the UAE Child Digital Safety Law?
+    uk_finance_firm: null         # authorised by the UK financial regulators (FCA or PRA)?
+    uk_public_body: null          # UK public body, or carries out public functions?
+    rbi_regulated: null           # bank, lender or other firm regulated by the Reserve Bank of India?
+    sebi_regulated: null          # registered with India's securities regulator?
+    india_platform: null          # online platform in India where people create or share content?
+    india_sdf: null               # notified by India's government as a Significant Data Fiduciary?
+    india_child_data: null        # uses personal data of people under 18 in India?
 
 roles:                            # job titles are enough; leave blank if nobody holds the role
   executive_sponsor:
@@ -42,6 +49,7 @@ systems:                          # copy this block for each AI system
     model:
     role: deployer                # provider (you build or sell it), deployer (you use it) or both
     regions: []                   # where affected people are: EU, US (all states), or US-CA, US-CO, US-CT, US-IL, US-NY, US-NYC, US-TX, US-OTHER
+                                  # UK, INDIA
                                   # UAE (mainland and ordinary free zones), UAE-DIFC, UAE-ADGM: use these two when the company or the processing is in that zone
     domain: none                  # employment, credit, education, housing, healthcare, insurance (life or health), public_services,
                                   # biometric, critical_infrastructure or none

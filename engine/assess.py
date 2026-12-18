@@ -60,6 +60,8 @@ def assess(company, knowledge, today=None, open_reviews=()):
     # Obligations ----------------------------------------------------
     obligations = []
     for o in knowledge["obligations"]:
+        if o.get("applies_until") and today > o["applies_until"]:
+            continue                                                # replaced by a later rule
         for s in systems:
             result, used = evaluate(o["when"], s["flags"])
             if result is False:

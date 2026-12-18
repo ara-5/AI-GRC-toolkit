@@ -36,3 +36,24 @@
 - {id: ae-wam-ai, name: Emirates News Agency notice on the federal AI decree-law, url: "https://www.wam.ae/en/article/c3ncxte-uae-government-issues-federal-decree-law", mode: manual}
 - {id: ae-difc-reg10, name: DIFC Regulation 10, url: "https://www.difc.com/business/registrars-and-commissioners/commissioner-of-data-protection/regulation-10", mode: manual}
 - {id: ae-difc-law, name: DIFC Commissioner of Data Protection, url: "https://www.difc.com/business/registrars-and-commissioners/commissioner-of-data-protection", mode: manual}
+- {id: uk-art5, name: UK GDPR Art. 5, url: "https://www.legislation.gov.uk/eur/2016/679/article/5", mode: auto, selector: "#viewLegContents"}
+- {id: uk-art22b, name: UK GDPR Art. 22B (automated decisions), url: "https://www.legislation.gov.uk/eur/2016/679/article/22B", mode: auto, selector: "#viewLegContents"}
+- {id: uk-art22c, name: UK GDPR Art. 22C (safeguards), url: "https://www.legislation.gov.uk/eur/2016/679/article/22C", mode: auto, selector: "#viewLegContents"}
+- {id: uk-art28, name: UK GDPR Art. 28, url: "https://www.legislation.gov.uk/eur/2016/679/article/28", mode: auto, selector: "#viewLegContents"}
+- {id: uk-art33, name: UK GDPR Art. 33, url: "https://www.legislation.gov.uk/eur/2016/679/article/33", mode: auto, selector: "#viewLegContents"}
+- {id: uk-art35, name: UK GDPR Art. 35, url: "https://www.legislation.gov.uk/eur/2016/679/article/35", mode: auto, selector: "#viewLegContents"}
+- {id: uk-s164a, name: UK Data Protection Act s. 164A (complaints), url: "https://www.legislation.gov.uk/ukpga/2018/12/section/164A", mode: auto, selector: "#viewLegContents"}
+- {id: uk-eq29, name: UK Equality Act s. 29, url: "https://www.legislation.gov.uk/ukpga/2010/15/section/29", mode: auto, selector: "#viewLegContents"}
+- {id: uk-eq39, name: UK Equality Act s. 39, url: "https://www.legislation.gov.uk/ukpga/2010/15/section/39", mode: auto, selector: "#viewLegContents"}
+- {id: uk-eq149, name: UK Equality Act s. 149, url: "https://www.legislation.gov.uk/ukpga/2010/15/section/149", mode: auto, selector: "#viewLegContents"}
+- {id: uk-duaa, name: UK Data (Use and Access) Act commencement plans, url: "https://www.gov.uk/guidance/data-use-and-access-act-2025-plans-for-commencement", mode: auto}
+- {id: uk-atrs, name: UK algorithmic transparency scope policy, url: "https://www.gov.uk/government/publications/algorithmic-transparency-recording-standard-mandatory-scope-and-exemptions-policy/algorithmic-transparency-recording-standard-atrs-mandatory-scope-and-exemptions-policy", mode: auto}
+- {id: uk-fca, name: UK FCA approach to AI, url: "https://www.fca.org.uk/firms/innovation/ai-approach", mode: auto}
+- {id: uk-ico, name: UK Information Commission guidance on automated decisions, url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/automated-decision-making-and-profiling/", mode: manual}
+- {id: uk-cyber-bill, name: UK Cyber Security and Resilience Bill, url: "https://bills.parliament.uk/bills/4035", mode: manual}
+- {id: in-dpdp, name: India data protection Act and Rules (MeitY), url: "https://www.meity.gov.in/documents/act-and-policies", mode: manual}
+- {id: in-itrules, name: India IT Rules on AI-generated content (MeitY), url: "https://www.meity.gov.in/documents/act-and-policies", mode: manual}
+- {id: in-certin, name: India CERT-In Directions, url: "https://www.cert-in.org.in/Directions70B.jsp", mode: manual}
+- {id: in-rbi, name: Reserve Bank of India model risk press release, url: "https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64113", mode: manual}
+- {id: in-sebi, name: India securities regulator (SEBI) circulars, url: "https://www.sebi.gov.in/", mode: manual}
+- {id: in-labour, name: India labour codes announcement, url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463", mode: manual}

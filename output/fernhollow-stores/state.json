@@ -1,0 +1,414 @@
+{
+ "built": "2026-12-18",
+ "rules": {
+  "UK-GDPR-05 / SYS-001": [
+   "Lawful, transparent and minimised processing",
+   "Applies",
+   "2021-01-01",
+   "Partly met",
+   "Current"
+  ],
+  "UK-GDPR-05 / SYS-002": [
+   "Lawful, transparent and minimised processing",
+   "Applies",
+   "2021-01-01",
+   "Partly met",
+   "Current"
+  ],
+  "UK-GDPR-05 / SYS-003": [
+   "Lawful, transparent and minimised processing",
+   "Applies",
+   "2021-01-01",
+   "Partly met",
+   "Current"
+  ],
+  "UK-GDPR-22 / SYS-001": [
+   "Safeguards for solely automated decisions",
+   "Applies",
+   "2026-02-05",
+   "Partly met",
+   "Current"
+  ],
+  "UK-GDPR-22 / SYS-003": [
+   "Safeguards for solely automated decisions",
+   "Needs confirmation",
+   "2026-02-05",
+   "Confirm scope first",
+   "Current"
+  ],
+  "UK-GDPR-35 / SYS-001": [
+   "Data protection impact assessment",
+   "Applies",
+   "2021-01-01",
+   "Partly met",
+   "Current"
+  ],
+  "UK-GDPR-35 / SYS-003": [
+   "Data protection impact assessment",
+   "Applies",
+   "2021-01-01",
+   "Partly met",
+   "Current"
+  ],
+  "UK-GDPR-32 / SYS-001": [
+   "Security and breach notification",
+   "Applies",
+   "2021-01-01",
+   "Partly met",
+   "Current"
+  ],
+  "UK-GDPR-32 / SYS-002": [
+   "Security and breach notification",
+   "Applies",
+   "2021-01-01",
+   "Partly met",
+   "Current"
+  ],
+  "UK-GDPR-32 / SYS-003": [
+   "Security and breach notification",
+   "Applies",
+   "2021-01-01",
+   "Partly met",
+   "Current"
+  ],
+  "UK-GDPR-28 / SYS-001": [
+   "Contracts with AI vendors that process personal data",
+   "Applies",
+   "2021-01-01",
+   "Partly met",
+   "Current"
+  ],
+  "UK-GDPR-28 / SYS-002": [
+   "Contracts with AI vendors that process personal data",
+   "Applies",
+   "2021-01-01",
+   "Partly met",
+   "Current"
+  ],
+  "UK-COMPLAINTS / SYS-001": [
+   "Data protection complaints procedure",
+   "Applies",
+   "2026-06-19",
+   "Partly met",
+   "Current"
+  ],
+  "UK-COMPLAINTS / SYS-002": [
+   "Data protection complaints procedure",
+   "Applies",
+   "2026-06-19",
+   "Partly met",
+   "Current"
+  ],
+  "UK-COMPLAINTS / SYS-003": [
+   "Data protection complaints procedure",
+   "Applies",
+   "2026-06-19",
+   "Partly met",
+   "Current"
+  ],
+  "UK-EQ-WORK / SYS-001": [
+   "No discrimination in hiring and employment",
+   "Applies",
+   "2010-10-01",
+   "Partly met",
+   "Current"
+  ],
+  "UK-EQ-SERVICE / SYS-003": [
+   "No discrimination in services to the public",
+   "Applies",
+   "2010-10-01",
+   "Partly met",
+   "Current"
+  ],
+  "UK-FCA-AI / SYS-001": [
+   "Apply existing financial rules to AI",
+   "Needs confirmation",
+   "2023-07-31",
+   "Confirm scope first",
+   "Current"
+  ],
+  "UK-FCA-AI / SYS-002": [
+   "Apply existing financial rules to AI",
+   "Needs confirmation",
+   "2023-07-31",
+   "Confirm scope first",
+   "Current"
+  ],
+  "UK-FCA-AI / SYS-003": [
+   "Apply existing financial rules to AI",
+   "Needs confirmation",
+   "2023-07-31",
+   "Confirm scope first",
+   "Current"
+  ]
+ },
+ "findings": {
+  "FND-14": [
+   "AI security testing and red teaming",
+   "Critical",
+   "Open"
+  ],
+  "FND-18": [
+   "Accuracy and output validation",
+   "Critical",
+   "Open"
+  ],
+  "FND-33": [
+   "Isolation of agent tools, memory and messages",
+   "Critical",
+   "Open"
+  ],
+  "FND-12": [
+   "AI logging and traceability",
+   "High",
+   "Open"
+  ],
+  "FND-13": [
+   "Meaningful human oversight",
+   "High",
+   "Open"
+  ],
+  "FND-24": [
+   "Explanation, appeal and human review",
+   "High",
+   "Open"
+  ],
+  "FND-04": [
+   "AI literacy and role training",
+   "Medium",
+   "Open"
+  ],
+  "FND-07": [
+   "AI impact assessment",
+   "Medium",
+   "Open"
+  ],
+  "FND-09": [
+   "Privacy by design for AI",
+   "Medium",
+   "Open"
+  ],
+  "FND-10": [
+   "Data quality and provenance",
+   "Medium",
+   "Open"
+  ],
+  "FND-15": [
+   "Bias and fairness testing",
+   "Medium",
+   "Open"
+  ],
+  "FND-16": [
+   "Validation and release approval",
+   "Medium",
+   "Open"
+  ],
+  "FND-17": [
+   "System documentation",
+   "Medium",
+   "Open"
+  ],
+  "FND-19": [
+   "Transparency notices",
+   "Medium",
+   "Open"
+  ],
+  "FND-21": [
+   "Record retention for AI decisions",
+   "Medium",
+   "Open"
+  ],
+  "FND-26": [
+   "AI contract safeguards",
+   "Medium",
+   "Open"
+  ],
+  "FND-27": [
+   "Vendor change and exit plan",
+   "Medium",
+   "Open"
+  ],
+  "FND-28": [
+   "Independent AI audit",
+   "Medium",
+   "Open"
+  ],
+  "FND-29": [
+   "Change and retirement control",
+   "Medium",
+   "Open"
+  ],
+  "FND-30": [
+   "Safe responses in chat systems",
+   "Medium",
+   "Open"
+  ],
+  "FND-32": [
+   "Agent action approval and kill switch",
+   "Medium",
+   "Open"
+  ],
+  "FND-05": [
+   "AI risk assessment and treatment",
+   "Low",
+   "Open"
+  ],
+  "FND-22": [
+   "Production monitoring",
+   "Low",
+   "Open"
+  ]
+ },
+ "risks": {
+  "RSK-002-01": [
+   "Prompt injection changes system behaviour",
+   "Critical"
+  ],
+  "RSK-001-05": [
+   "Human review becomes a rubber stamp",
+   "High"
+  ],
+  "RSK-003-05": [
+   "Human review becomes a rubber stamp",
+   "High"
+  ],
+  "RSK-002-13": [
+   "Agent performs an unauthorised or harmful action",
+   "High"
+  ],
+  "RSK-001-03": [
+   "Discriminatory outcomes",
+   "High"
+  ],
+  "RSK-002-14": [
+   "Agent credentials or privileges are abused",
+   "High"
+  ],
+  "RSK-003-03": [
+   "Discriminatory outcomes",
+   "High"
+  ],
+  "RSK-002-04": [
+   "Inaccurate or fabricated output is relied on",
+   "High"
+  ],
+  "RSK-001-06": [
+   "Affected people are not told or cannot contest",
+   "Medium"
+  ],
+  "RSK-003-06": [
+   "Affected people are not told or cannot contest",
+   "Medium"
+  ],
+  "RSK-001-07": [
+   "System is misclassified or non-compliant",
+   "Medium"
+  ],
+  "RSK-003-07": [
+   "System is misclassified or non-compliant",
+   "Medium"
+  ],
+  "RSK-001-11": [
+   "Performance drifts after release",
+   "Medium"
+  ],
+  "RSK-001-12": [
+   "Incident cannot be investigated or reported on time",
+   "Medium"
+  ],
+  "RSK-002-12": [
+   "Incident cannot be investigated or reported on time",
+   "Medium"
+  ],
+  "RSK-003-11": [
+   "Performance drifts after release",
+   "Medium"
+  ],
+  "RSK-003-12": [
+   "Incident cannot be investigated or reported on time",
+   "Medium"
+  ],
+  "RSK-001-02": [
+   "Confidential or personal data leaks through AI",
+   "Medium"
+  ],
+  "RSK-002-09": [
+   "Compromised model, library or plug-in",
+   "Medium"
+  ],
+  "RSK-002-15": [
+   "Agent failure cascades across systems",
+   "Medium"
+  ],
+  "RSK-002-17": [
+   "Unsafe conversation with a vulnerable user",
+   "Medium"
+  ],
+  "RSK-002-11": [
+   "Performance drifts after release",
+   "Medium"
+  ],
+  "RSK-002-02": [
+   "Confidential or personal data leaks through AI",
+   "Medium"
+  ],
+  "RSK-001-09": [
+   "Compromised model, library or plug-in",
+   "Medium"
+  ],
+  "RSK-002-10": [
+   "Training or retrieval data is poisoned",
+   "Medium"
+  ],
+  "RSK-003-10": [
+   "Training or retrieval data is poisoned",
+   "Medium"
+  ],
+  "RSK-001-08": [
+   "Model vendor changes, fails or exits",
+   "Medium"
+  ],
+  "RSK-002-06": [
+   "Affected people are not told or cannot contest",
+   "Medium"
+  ],
+  "RSK-002-08": [
+   "Model vendor changes, fails or exits",
+   "Medium"
+  ],
+  "RSK-003-02": [
+   "Confidential or personal data leaks through AI",
+   "Medium"
+  ],
+  "RSK-001-19": [
+   "No one is accountable for the system",
+   "Low"
+  ],
+  "RSK-003-19": [
+   "No one is accountable for the system",
+   "Low"
+  ],
+  "RSK-002-19": [
+   "No one is accountable for the system",
+   "Low"
+  ],
+  "RSK-002-18": [
+   "Uncontrolled use or cost",
+   "Low"
+  ]
+ },
+ "files": {
+  "01_AI_Governance_Policy.docx": "17558f1cd00121c60106ec6251e604663607a41314e4b7f0116e4808526e9241",
+  "02_AI_GRC_Workbook.xlsx": "045f66ba5980dcec2cfc6841e280971c5cec52aae13d6dac1d1ff22ff6c5dc8a",
+  "03_AI_Impact_Assessment_SYS-001.docx": "cd28937d0e3c4b95c8eff5bc14d5edece3899065335a72f1326470c1464aea67",
+  "03_AI_Impact_Assessment_SYS-002.docx": "72c3a8dd01a7adbcae8c6e234e4c90d35700399f2fea8f39f93b13585acb7e8d",
+  "03_AI_Impact_Assessment_SYS-003.docx": "839519f8aa197f812407f56f14b47403322b35ab511d3001f2bda45c8c7a7a41",
+  "04_Third_Party_AI_Risk_Assessment.docx": "e4f5452e94c1ae95956730fe62fcc4a3968e4cdefb2a1bb78cfaa5fa60959ffe",
+  "05_AI_Incident_Response_Plan.docx": "f3a64f1fc73205c344f3c501bb3add13053142475bb04f38656b0974615b8398",
+  "06_AI_Audit_Report.docx": "886512f63df4cc71cafb1a307f0aedd018ab47301fc1f263886ab76be37fc769",
+  "07_AI_Security_Test_Plan.docx": "28bb1f804ce546b6d1581db3a4f9bbdef0c6d7f9b98d5a7144866004b940e0b2",
+  "08_Agentic_AI_Standard.docx": "9861edc123cb384b5f4330c612e42d82e12675fcd07fb61808dd37fc7b9559f2",
+  "09_Board_Memo.docx": "b080e0ae98d80dd1e522c04a097e7c3006acbed1df80e40ad321c920032a5f47",
+  "10_AI_Risk_Dashboard.html": "887ba0684b0b76b5f43b53946495050b7a9a3e3981f2293fa60db1b3962fd5d8"
+ }
+}

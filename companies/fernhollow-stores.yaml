@@ -1,0 +1,124 @@
+# UK example. Fernhollow Stores is fictional, and so is every evidence reference below.
+company:
+  name: Fernhollow Stores
+  fictional: true
+  industry: Home goods retail
+  headquarters: Leeds, United Kingdom
+  employees: 1900
+  description: Fernhollow sells home goods in stores and online across the UK, and offers store credit at checkout. It has no customers in the EU or US.
+  facts:
+    ccpa_business: false
+    ccpa_audit_threshold: false
+    sells_data: false
+    public_company: false
+    dora_entity: false
+    nis2_entity: false
+    hipaa_entity: false
+    public_service: false
+    uk_finance_firm: null
+    uk_public_body: false
+
+roles:
+  executive_sponsor: Chief Operating Officer
+  ai_governance_lead: Head of Data and AI
+  risk_manager: Head of Risk
+  security_lead: Head of Information Security
+  privacy_officer: Data Protection Officer
+  legal_counsel: Company Solicitor
+  engineering_lead: Director of Technology
+  procurement_lead: Head of Procurement
+  hr_lead: People Director
+  business_owner: Customer Director
+
+systems:
+  - id: SYS-001
+    name: Job application screener
+    purpose: Scores applications for store and warehouse jobs and rejects those below a cut-off
+    owner: People Director
+    vendors: [VEN-001]
+    model: Vendor scoring model
+    role: deployer
+    regions: [UK]
+    domain: employment
+    decision_role: decides
+    features: [profiling]
+    data: [personal, special_category]
+    data_sources: Application forms, online test results, adjustment requests
+    affected_people: Job applicants in the UK
+    environment: Vendor cloud, UK region
+    status: production
+    prohibited_practice: false
+
+  - id: SYS-002
+    name: Customer service agent
+    purpose: Answers customers, tracks orders and issues refunds up to a set limit
+    owner: Customer Director
+    vendors: [VEN-002]
+    model: Hosted large language model with order and refund tools
+    role: deployer
+    regions: [UK]
+    domain: none
+    decision_role: none
+    features: [generative, human_facing, public_chatbot, retrieval, agentic]
+    data: [personal, confidential]
+    data_sources: Help articles, orders, payment status
+    affected_people: Customers
+    environment: Vendor cloud, EU region
+    status: production
+    prohibited_practice: false
+
+  - id: SYS-003
+    name: Store credit recommendation
+    purpose: Scores store credit applications and recommends an outcome to a credit officer
+    owner: Head of Risk
+    vendors: []
+    model: In-house gradient-boosted model
+    role: both
+    regions: [UK]
+    domain: credit
+    decision_role: influences
+    features: [profiling, trains_on_personal_data]
+    data: [personal, confidential]
+    data_sources: Applications, credit reference data, purchase history
+    affected_people: Store credit applicants
+    environment: Company cloud, UK region
+    status: pilot
+    prohibited_practice: false
+
+vendors:
+  - id: VEN-001
+    name: Hiring software supplier J (fictional)
+    service: Application scoring
+    answers: {V01: "yes", V02: partial, V03: "yes", V04: "no", V05: "yes", V06: "yes", V07: partial, V08: unknown, V09: partial, V10: "yes", V11: partial}
+  - id: VEN-002
+    name: Model provider K (fictional)
+    service: Large language model API and agent platform
+    answers: {V01: "yes", V02: "yes", V03: "yes", V04: "yes", V05: "yes", V06: "yes", V07: "yes", V08: partial, V09: n/a, V10: "yes", V11: partial, V12: "yes", V13: partial, V14: partial}
+
+controls:
+  CTL-01: {status: implemented, evidence: EV-01 AI policy approved 2026-04-20, tested: 2026-09-15}
+  CTL-02: {status: implemented, evidence: EV-02 AI register}
+  CTL-03: {status: implemented, evidence: EV-03 AI steering group terms}
+  CTL-04: {status: partial, evidence: EV-04 store manager training}
+  CTL-05: {status: partial, evidence: EV-05 risk scoring for SYS-002}
+  CTL-06: {status: implemented, evidence: EV-06 intake checklist}
+  CTL-07: {status: partial, evidence: "EV-07 assessment for SYS-001, still a draft"}
+  CTL-08: {status: implemented, evidence: EV-08 online complaint form, tested: 2026-10-12}
+  CTL-09: {status: partial, evidence: EV-09 privacy notice review}
+  CTL-10: {status: partial, evidence: EV-10 training data notes}
+  CTL-11: {status: implemented, evidence: EV-11 DLP report}
+  CTL-13: {status: not_implemented}
+  CTL-14: {status: planned}
+  CTL-15: {status: partial, evidence: EV-15 first adverse impact check}
+  CTL-16: {status: partial, evidence: EV-16 release checklist}
+  CTL-19: {status: partial, evidence: EV-19 chatbot notice}
+  CTL-22: {status: partial, evidence: EV-22 weekly refund report}
+  CTL-23: {status: implemented, evidence: EV-23 incident exercise, tested: 2026-11-03}
+  CTL-24: {status: planned}
+  CTL-25: {status: implemented, evidence: EV-25 vendor reviews}
+  CTL-26: {status: partial, evidence: EV-26 processor contracts}
+  CTL-31: {status: implemented, evidence: EV-31 service account review}
+  CTL-32: {status: partial, evidence: EV-32 refund limit}
+
+security_tests: {}
+findings: {}

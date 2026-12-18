@@ -30,7 +30,7 @@ jobs:
         run: |
           mkdir _site
           cp site/index.html _site/
-          for c in larkmoor brindle-lending sablewing-finance; do
+          for c in larkmoor brindle-lending fernhollow-stores tamarveil-finance sablewing-finance; do
             mkdir "_site/$c"
             cp "output/$c"/*.docx "output/$c"/*.xlsx "_site/$c/"
             cp "output/$c/10_AI_Risk_Dashboard.html" "_site/$c/index.html"

@@ -76,3 +76,24 @@
   deadline: Without undue delay to consumers; check the licence rules for notice to the Central Bank
   recipient: Affected consumers; Central Bank of the UAE
   basis: secondary
+- id: CLK-12
+  when: uk and personal_data
+  regime: UK GDPR Art. 33-34
+  trigger: Personal data breach, unless unlikely to result in risk to people
+  deadline: 72 hours from awareness where feasible; affected people without undue delay if high risk
+  recipient: UK Information Commission (ICO)
+  basis: official
+- id: CLK-13
+  when: india
+  regime: India CERT-In Directions 2022
+  trigger: Cyber incident of a type listed by CERT-In
+  deadline: 6 hours from noticing it or being told about it
+  recipient: CERT-In
+  basis: secondary
+- id: CLK-14
+  when: india and personal_data
+  regime: India DPDP Rules, Rule 7 (from 13 May 2027)
+  trigger: Any personal data breach
+  deadline: Without delay to affected people and the Board; full details to the Board within 72 hours
+  recipient: Data Protection Board of India and affected people
+  basis: official

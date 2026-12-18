@@ -233,7 +233,8 @@ def impact_assessment(a, s, path):
              ["Why AI is needed", f"{TO_FILL} alternatives considered, and why they are not enough"]])
     d.h1("3. Why this assessment is needed")
     names = {"EU-GDPR-35": "GDPR data protection impact assessment", "EU-AIA-27": "EU AI Act fundamental rights impact assessment", "CA-RISK": "California privacy risk assessment",
-             "AE-PDPL-DPIA": "UAE data protection impact assessment", "DIFC-DPIA": "DIFC data protection impact assessment", "ADGM-DPIA": "ADGM data protection impact assessment"}
+             "AE-PDPL-DPIA": "UAE data protection impact assessment", "DIFC-DPIA": "DIFC data protection impact assessment", "ADGM-DPIA": "ADGM data protection impact assessment",
+             "UK-GDPR-35": "UK data protection impact assessment", "IN-DPDP-SDF": "India data protection impact assessment (Significant Data Fiduciaries)"}
     triggers = [[names[o["id"]], o["result"], f"{o['applies_from']:%d %b %Y}"] for o in duties if o["id"] in names]
     if triggers:
         d.table(["Assessment", "Result", "Applies from"], triggers, [56, 24, 20])

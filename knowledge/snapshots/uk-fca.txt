@@ -1,0 +1,103 @@
+AI
+Growth
+AI and the FCA: our approach
+First published:
+08/09/2025
+Last updated:
+01/12/2026
+See all updates
+We want to support the safe and responsible adoption of artificial intelligence in UK financial markets. Find out how our rules apply to AI.
+On this page
+On this page
+How do our current rules apply?
+Domestic and international partners
+How AI is helping us become a smarter regulator
+We’re supporting firms to experiment, develop, and test AI in a way that:
+Drives innovation.
+Benefits consumers and markets, while balancing the risks.
+Supports growth and competitiveness of UK financial services.
+Our regulatory approach is principles-based and focused on outcomes. We want to give firms flexibility to adapt to technological change and market developments, rather than detailed and prescriptive rules.
+We do not plan to introduce extra regulations for AI. Instead, we’ll rely on existing frameworks, which mitigate many of the risks associated with AI.
+We believe that with a fast-moving technology like AI, this is the best way to support UK growth and competitiveness.
+How do our current rules apply?
+Read our AI Update publication
+In 2024, we published our AI Update setting out how our existing rules apply to AI.
+The publication explains that an evidence-based view, one that balances both the benefits and risks of AI, will ensure a proportionate and effective approach to the use of AI in financial services.
+The publication highlights frameworks in place that are relevant for using AI safely. For example:
+Consumer Duty
+Accountability and governance
+Consumer Duty
+Firms must:
+Design products and services that meet the needs of their target customers and provide fair value.
+Communicate in a way that meets the information needs of customers.
+Provide support that meets the needs of customers.
+Read the Consumer Duty.
+Accountability and governance
+Our rules emphasise accountability for senior managers and are relevant to the safe use of AI.
+For example, see our
+Senior Managers and Certification Regime (SM&CR)
+.
+See examples of good practice and areas for improvement for:
+financial services firms’ adoption of AI
+personal AI agents
+For support in developing AI use cases in a safe and responsible way, visit our
+AI Lab
+.
+Domestic and international partners
+We’ve been working with fellow regulators and the international community to share findings and learn how AI is working.
+As well as co-chairing the
+AI consortium
+with the Bank of England, we’ve been involved in research on the topics below.
+Show more
++
+Consumer use of generative AI
+, Digital Regulation Cooperation Forum (April 2025)
+AI in capital markets: use cases, risks and challenges
+, International Organization of Securities Commissions (March 2025)
+Financial stability implications of AI
+, Financial Stability Board (January 2025)
+Consumer-facing AI in global financial services
+, Global Financial Innovation Network (November 2024)
+Regulatory approaches to AI in finance
+, Organisation for Economic Co-operation and Development (September 2024)
+Show less
+-
+How AI is helping us become a smarter regulator
+Making the FCA a smarter regulator is a key pillar of our strategy for 2025 to 2030.
+In our Supervision Hub, we are using predictive AI to assist our agents with real-time knowledge, and an AI voice bot to point consumers to the correct organisation when they first contact us. (This might be to the Financial Ombudsman Service, Financial Services Compensation Scheme, or to FCA staff).
+We are also experimenting with large language models (LLMs) to make our processes more efficient for authorisations and supervision.
+Our people remain integral, using their expertise for judgement, while AI focuses on pulling out facts and analysing unstructured text.
+Page updates
+01/12/2026
+:
+Link changed
+Good practice links added under 'how our rules apply'
+18/11/2026
+:
+Link added
+related content
+02/10/2026
+:
+Editorial amendment
+13/02/2026
+:
+Editorial amendment
+05/12/2025
+:
+System update
+No content change
+Print this page
+Opens in a new tab
+On this page
+On this page
+How do our current rules apply?
+Domestic and international partners
+How AI is helping us become a smarter regulator
+In this section
+Our approach to agentic AI
+Related content
+AI in financial services home
+AI Update on how our rules apply
+AI Lab
+AI in financial services: good practice and areas for improvement
+FCA Innovation Hub

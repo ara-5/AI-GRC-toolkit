@@ -10,6 +10,8 @@ standards:
 - {name: "NIST SP 800-53 AI overlays (IR 8605, 8605A)", role: Security control overlays for AI, status: "Draft; comments open to 12 February 2027", use: Track only; generative and agentic volumes planned for 2027, source: "https://csrc.nist.gov/projects/cosais", basis: official}
 - {name: "OWASP Top 10 for LLM Applications 2025", role: LLM application risk list, status: Published, use: Security test plan, source: "https://genai.owasp.org/llm-top-10/", basis: official}
 - {name: "OWASP Top 10 for Agentic Applications 2026", role: AI agent risk list, status: Published December 2025, use: Security test plan and agent standard, source: "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/", basis: official}
+- {name: "India AI Governance Guidelines", role: Voluntary AI governance principles, status: Published November 2025, use: Reference for companies in India, source: "https://www.azbpartners.com/wp-content/uploads/2026/09/India-AI-Regulatory-Tracker-2nd-Ed-Correct-Final.pdf", basis: secondary}
+- {name: "PRA SS1/23", role: Model risk expectations for UK banks with approved capital models, status: Current version April 2026, use: Reference for UK banks, source: "https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks-ss", basis: official}
 
 watchlist:
 - {topic: Federal pre-emption of US state AI laws, position: "No federal statute pre-empts state AI laws as of December 2026. A December 2025 executive order directs challenges to some state laws.", affects: [US], basis: secondary}
@@ -20,6 +22,12 @@ watchlist:
 - {topic: UAE data protection Executive Regulations, position: "Reported as not issued in December 2026. Once issued, companies have six months to comply. A new Artificial Intelligence and Data Authority was reportedly created in June 2026 to take over as regulator.", affects: [UAE], basis: secondary}
 - {topic: UAE federal AI law for government, position: "Announced on 8 December 2026. Full text, number, start date and Cabinet rules still to be checked. No general AI law for private companies was found.", affects: [UAE], basis: secondary}
 - {topic: DIFC Regulation 10 and 11 amendments, position: "Consultation closed on 18 July 2026. Would clarify certification and the Autonomous Systems Officer role. Enactment is unconfirmed.", affects: [UAE-DIFC], basis: secondary}
+- {topic: UK code of practice on AI and automated decisions, position: "The regulator is required to write one. Advisers report a consultation planned for spring 2027 and a final code in the first half of 2028.", affects: [UK], basis: secondary}
+- {topic: UK Cyber Security and Resilience Bill, position: "In its final stages in Parliament on 18 December 2026, not yet law. Would extend cyber rules to more companies, including managed service providers.", affects: [UK], basis: official}
+- {topic: UK general AI law, position: "None found, and no AI bill had been introduced by December 2026. A parliamentary committee has called for one.", affects: [UK], basis: secondary}
+- {topic: India data protection start date, position: "The government confirmed 13 May 2027 for the main duties in November 2026. A faster start for some duties was reported in January 2026, but no change was found.", affects: [INDIA], basis: official}
+- {topic: India securities regulator AI guidelines, position: "Final guidelines announced as coming, not yet issued in December 2026.", affects: [INDIA], basis: secondary}
+- {topic: India general AI law, position: "None found. National guidelines from November 2025 are voluntary.", affects: [INDIA], basis: secondary}
 
 not_covered:
 - EU Member State laws, including employment and works-council rules
@@ -30,4 +38,6 @@ not_covered:
 - Copyright, product liability, export control and contract law
 - UAE emirate laws, such as the Dubai data law, Dubai Healthcare City rules, and DFSA and FSRA financial rules
 - The binding Central Bank of the UAE standards that its AI guidance refers to
-- Countries other than the EU, the US and the UAE
+- UK Online Safety Act, financial rule detail, employment agencies, and Northern Ireland equality law
+- India's binding central bank directions, insurance regulator rules, consumer and state laws, and disability, transgender and caste protections
+- Countries other than the EU, the US, the UK, India and the UAE

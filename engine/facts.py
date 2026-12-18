@@ -15,7 +15,8 @@ ROLES = ["executive_sponsor", "ai_governance_lead", "risk_manager", "security_le
          "legal_counsel", "engineering_lead", "procurement_lead", "hr_lead", "internal_audit", "business_owner"]
 COMPANY_FACTS = ["ccpa_business", "ccpa_audit_threshold", "sells_data", "public_company",
                  "dora_entity", "nis2_entity", "hipaa_entity", "public_service",
-                 "cbuae_licensed", "uae_government_work", "uae_digital_platform"]
+                 "cbuae_licensed", "uae_government_work", "uae_digital_platform",
+                 "uk_finance_firm", "uk_public_body", "rbi_regulated", "sebi_regulated", "india_platform", "india_sdf", "india_child_data"]
 FEATURES = ["generative", "human_facing", "public_chatbot", "agentic", "retrieval", "code_generation",
             "generates_content", "profiling", "trains_on_personal_data", "gpai_provider"]
 DATA = ["personal", "special_category", "confidential"]
@@ -23,7 +24,7 @@ DECISION_DOMAINS = ["employment", "credit", "education", "housing", "healthcare"
 DOMAINS = DECISION_DOMAINS + ["biometric", "critical_infrastructure", "none"]
 DECISION_ROLES = ["decides", "influences", "supports", "none"]
 REGIONS = ["EU", "US", "US-CA", "US-CO", "US-CT", "US-IL", "US-NY", "US-NYC", "US-TX", "US-OTHER",
-           "UAE", "UAE-DIFC", "UAE-ADGM"]          # UAE = mainland and ordinary free zones; DIFC and ADGM have their own laws
+           "UK", "INDIA", "UAE", "UAE-DIFC", "UAE-ADGM"]          # UAE = mainland and ordinary free zones; DIFC and ADGM have their own laws
 CONTROL_STATUS = ["implemented", "partial", "planned", "not_implemented", "unknown"]
 ANSWERS = ["yes", "partial", "no", "unknown", "n/a"]
 TEST_RESULTS = ["pass", "fail", "not_run"]
@@ -49,7 +50,11 @@ LABELS = {
     "uae": "used in the UAE", "uae_onshore": "under UAE federal law", "difc": "under DIFC law", "adgm": "under ADGM law",
     "healthcare": "health-care decisions", "cbuae_licensed": "licensed by the Central Bank of the UAE",
     "uae_government_work": "does UAE federal government work", "uae_digital_platform": "UAE digital platform or internet provider",
-    "difc_high_risk": "DIFC high-risk processing",
+    "difc_high_risk": "DIFC high-risk processing", "uk": "used in the UK", "india": "used in India",
+    "uk_finance_firm": "UK-authorised financial firm", "uk_public_body": "UK public body or public function",
+    "rbi_regulated": "regulated by the Reserve Bank of India", "sebi_regulated": "registered with India's securities regulator",
+    "india_platform": "online platform in India", "india_sdf": "notified as a Significant Data Fiduciary in India",
+    "india_child_data": "uses data of under-18s in India",
 }
 
 
@@ -66,6 +71,13 @@ QUESTIONS = {
     "cbuae_licensed": "Is the company licensed by the Central Bank of the UAE?",
     "uae_government_work": "Is the company a UAE federal entity, or entrusted with federal government tasks?",
     "uae_digital_platform": "Is the company a digital platform or internet provider under the UAE Child Digital Safety Law?",
+    "uk_finance_firm": "Is the company authorised by the UK financial regulators?",
+    "uk_public_body": "Is the company a UK public body, or does it carry out public functions in the UK?",
+    "rbi_regulated": "Is the company a bank, lender or other firm regulated by the Reserve Bank of India?",
+    "sebi_regulated": "Is the company registered with India's securities regulator (SEBI)?",
+    "india_platform": "Does the company run an online platform in India where people create or share content?",
+    "india_sdf": "Has India's government notified the company as a Significant Data Fiduciary?",
+    "india_child_data": "Does the company use personal data of people under 18 in India?",
     "difc_high_risk": "{system}: does it use new technology in a way that raises the risk to people (DIFC high-risk processing)?",
     "replaces_human": "{system}: do reviewers truly decide for themselves, or do they mostly follow the AI result?",
     "nyc": "{system}: is it used for jobs or people in New York City?",
@@ -212,6 +224,7 @@ def system_flags(system, facts):
         **{code.lower(): nationwide or f"US-{code}" in regions for code in ["CA", "CO", "CT", "IL", "TX"]},
         # New York State without a city answer leaves the New York City question open.
         "nyc": True if nationwide or "US-NYC" in regions else (None if "US-NY" in regions else False),
+        "uk": "UK" in regions, "india": "INDIA" in regions,
         "uae": any(r.startswith("UAE") for r in regions),
         "uae_onshore": "UAE" in regions, "difc": "UAE-DIFC" in regions, "adgm": "UAE-ADGM" in regions,
         # DIFC high-risk processing is a judgement, so it stays open until someone records the answer.

@@ -1,0 +1,11 @@
+--- before
++++ after
+@@ -22,6 +22,6 @@
+ .
+-NIST will host a webinar on
++NIST hosted a webinar on
+ December 15, 2026
+ about the newly released draft. ⁠
+-Learn more and register
++View Recording
+ .

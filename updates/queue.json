@@ -34,5 +34,20 @@
       "EU-GDPR-32",
       "EU-GDPR-35"
     ]
+  },
+  {
+    "source": "us-nist-rmf",
+    "name": "NIST AI RMF",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+    "detected": "2026-12-18",
+    "added": [
+      "NIST hosted a webinar on",
+      "View Recording"
+    ],
+    "removed": [
+      "NIST will host a webinar on",
+      "Learn more and register"
+    ],
+    "obligations": []
   }
 ]

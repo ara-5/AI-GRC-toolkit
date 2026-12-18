@@ -1,0 +1,129 @@
+# India example. Tamarveil Finance is fictional, and so is every evidence reference below.
+company:
+  name: Tamarveil Finance
+  fictional: true
+  industry: Consumer and small-business lending
+  headquarters: Pune, India
+  employees: 740
+  description: Tamarveil is a non-bank lender that offers personal and small-business loans in India through an app and field staff. It has no customers outside India.
+  facts:
+    ccpa_business: false
+    ccpa_audit_threshold: false
+    sells_data: false
+    public_company: false
+    dora_entity: false
+    nis2_entity: false
+    hipaa_entity: false
+    public_service: false
+    rbi_regulated: true
+    sebi_regulated: false
+    india_platform: false
+    india_sdf: null
+    india_child_data: false
+
+roles:
+  executive_sponsor: Managing Director
+  ai_governance_lead: Chief Compliance Officer
+  risk_manager: Chief Risk Officer
+  security_lead: Chief Information Security Officer
+  privacy_officer: Data Protection Officer
+  legal_counsel: Company Secretary and Legal Head
+  engineering_lead: Chief Technology Officer
+  procurement_lead: Head of Vendor Management
+  hr_lead: Head of Human Resources
+  internal_audit: Head of Internal Audit
+  business_owner: Head of Lending
+
+systems:
+  - id: SYS-001
+    name: Loan decision model
+    purpose: Scores loan applications and approves or declines them
+    owner: Head of Lending
+    vendors: [VEN-001]
+    model: Gradient-boosted scoring model
+    role: both
+    regions: [INDIA]
+    domain: credit
+    decision_role: decides
+    features: [profiling, trains_on_personal_data]
+    data: [personal, confidential]
+    data_sources: Applications, credit bureau reports, bank statements shared with consent
+    affected_people: Loan applicants in India
+    environment: Company cloud, Mumbai region
+    status: production
+    prohibited_practice: false
+
+  - id: SYS-002
+    name: Voice and chat assistant
+    purpose: Answers borrowers in Hindi, Marathi and English and reminds them about repayments
+    owner: Head of Customer Service
+    vendors: [VEN-002]
+    model: Hosted large language model with speech and document retrieval
+    role: deployer
+    regions: [INDIA]
+    domain: none
+    decision_role: none
+    features: [generative, human_facing, public_chatbot, retrieval, generates_content]
+    data: [personal, confidential]
+    data_sources: Loan accounts, product pages, call recordings
+    affected_people: Borrowers and app users
+    environment: Vendor cloud outside India
+    status: production
+    prohibited_practice: false
+
+  - id: SYS-003
+    name: Field staff hiring screener
+    purpose: Ranks applicants for field sales and collections jobs
+    owner: Head of Human Resources
+    vendors: [VEN-003]
+    model: Vendor ranking model
+    role: deployer
+    regions: [INDIA]
+    domain: employment
+    decision_role: influences
+    features: [profiling]
+    data: [personal]
+    data_sources: Application forms and assessment scores
+    affected_people: Job applicants
+    environment: Vendor cloud, Mumbai region
+    status: pilot
+    prohibited_practice: false
+
+vendors:
+  - id: VEN-001
+    name: Scoring supplier L (fictional)
+    service: Credit scoring platform
+    answers: {V01: "yes", V02: "yes", V03: "yes", V04: n/a, V05: "yes", V06: "yes", V07: partial, V08: n/a, V09: partial, V10: "yes", V11: partial, V12: "yes", V13: partial, V14: partial}
+  - id: VEN-002
+    name: Voice assistant provider M (fictional)
+    service: Speech and large language model service
+    answers: {V01: "yes", V02: partial, V03: partial, V04: "yes", V05: "yes", V06: partial, V07: partial, V08: partial, V09: n/a, V10: partial, V11: unknown, V12: partial, V13: "no", V14: "no"}
+  - id: VEN-003
+    name: Hiring tool supplier N (fictional)
+    service: Candidate ranking
+    answers: {V01: partial, V02: partial, V03: "yes", V04: "yes", V05: "yes", V06: "yes", V07: unknown, V08: partial, V09: "no", V10: partial}
+
+controls:
+  CTL-01: {status: partial, evidence: EV-01 draft model risk policy}
+  CTL-02: {status: implemented, evidence: EV-02 model inventory, tested: 2026-09-28}
+  CTL-03: {status: partial, evidence: EV-03 risk committee minutes}
+  CTL-05: {status: implemented, evidence: EV-05 model risk tiers}
+  CTL-07: {status: planned}
+  CTL-09: {status: partial, evidence: EV-09 consent screens}
+  CTL-10: {status: implemented, evidence: EV-10 credit bureau data checks}
+  CTL-11: {status: implemented, evidence: EV-11 DLP report}
+  CTL-12: {status: partial, evidence: EV-12 log retention setting of 90 days}
+  CTL-13: {status: partial, evidence: EV-13 manual review of appeals}
+  CTL-14: {status: planned}
+  CTL-15: {status: not_implemented}
+  CTL-16: {status: implemented, evidence: EV-16 validation report for SYS-001, tested: 2026-08-19}
+  CTL-18: {status: partial, evidence: EV-18 assistant quality review}
+  CTL-19: {status: partial, evidence: EV-19 app notice in English and Hindi}
+  CTL-22: {status: implemented, evidence: EV-22 monthly model monitoring}
+  CTL-23: {status: partial, evidence: EV-23 cyber incident plan without the six-hour deadline}
+  CTL-24: {status: partial, evidence: EV-24 grievance procedure}
+  CTL-25: {status: partial, evidence: EV-25 one vendor review}
+  CTL-26: {status: partial, evidence: EV-26 outsourcing contracts}
+
+security_tests: {}
+findings: {}

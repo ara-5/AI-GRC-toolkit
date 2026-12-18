@@ -6,6 +6,7 @@
 # basis:         official  = read on a government or EU institution page
 #                secondary = law-firm or similar summary; confirm against the legal text
 #                general   = settled law written from general knowledge, not re-read on last_verified
+# applies_until: optional last day, for a rule that another one replaces. Reports leave it out after that.
 # watch:         ids in sources.yaml. A change there flags this entry for review.
 # Summaries are paraphrased. This file is a screening aid, not legal advice.
 
@@ -807,3 +808,331 @@
   last_verified: 2026-12-18
   watch: [ae-adgm-breach]
   note: The date is when existing ADGM companies had to comply. It was not re-checked.
+
+- id: UK-GDPR-05
+  instrument: UK GDPR
+  citation: Art. 5 and 13
+  jurisdiction: UK
+  title: Lawful, transparent and minimised processing
+  summary: Personal data used in AI must be processed lawfully, fairly and transparently, for set purposes, kept accurate and limited to what is needed. Privacy notices must explain automated decisions that need safeguards, including the logic involved and the likely effect.
+  when: uk and personal_data
+  applies_from: 2021-01-01
+  controls: [CTL-09, CTL-19]
+  source: https://www.legislation.gov.uk/eur/2016/679/article/5
+  basis: official
+  last_verified: 2026-12-18
+  watch: [uk-art5, uk-duaa, uk-ico]
+  note: The start date is when the UK version of the GDPR took over from the EU one. It was not re-checked.
+
+- id: UK-GDPR-22
+  instrument: UK GDPR
+  citation: Art. 22A-22C
+  jurisdiction: UK
+  title: Safeguards for solely automated decisions
+  summary: A significant decision with no meaningful human involvement is allowed, but people must be told about it, be able to comment, get human intervention and contest it. Decisions that use sensitive data need explicit consent or a narrow legal ground. How far profiling drives the decision counts when judging human involvement.
+  when: uk and personal_data and consequential and replaces_human
+  applies_from: 2026-02-05
+  controls: [CTL-13, CTL-19, CTL-24]
+  source: https://www.legislation.gov.uk/eur/2016/679/article/22C
+  basis: official
+  last_verified: 2026-12-18
+  watch: [uk-art22b, uk-art22c, uk-duaa, uk-ico]
+  note: Advisers report that the regulator's final guidance of 9 December 2026 does not count a rubber-stamp review as human involvement, and can treat scoring or ranking people as a decision. The guidance page blocks scripts, so it was not read directly.
+
+- id: UK-GDPR-35
+  instrument: UK GDPR
+  citation: Art. 35
+  jurisdiction: UK
+  title: Data protection impact assessment
+  summary: Assess the impact before processing that is likely to result in a high risk to people, in particular with new technologies. It is required for systematic and extensive profiling that leads to significant decisions, and for large-scale use of sensitive data.
+  when: uk and personal_data and (consequential or profiling or special_category)
+  applies_from: 2021-01-01
+  controls: [CTL-07, CTL-09]
+  source: https://www.legislation.gov.uk/eur/2016/679/article/35
+  basis: official
+  last_verified: 2026-12-18
+  watch: [uk-art35, uk-ico]
+  note: The start date is when the UK version of the GDPR took over from the EU one. It was not re-checked.
+
+- id: UK-GDPR-32
+  instrument: UK GDPR
+  citation: Art. 32-33
+  jurisdiction: UK
+  title: Security and breach notification
+  summary: Apply security that fits the risk and test it regularly. Report personal data breaches to the regulator within 72 hours where feasible, unless a risk to people is unlikely.
+  when: uk and personal_data
+  applies_from: 2021-01-01
+  controls: [CTL-11, CTL-14, CTL-23]
+  source: https://www.legislation.gov.uk/eur/2016/679/article/33
+  basis: official
+  last_verified: 2026-12-18
+  watch: [uk-art33]
+  note: The start date is when the UK version of the GDPR took over from the EU one. It was not re-checked.
+
+- id: UK-GDPR-28
+  instrument: UK GDPR
+  citation: Art. 28
+  jurisdiction: UK
+  title: Contracts with AI vendors that process personal data
+  summary: Use only processors that give sufficient guarantees, under a binding contract that sets out the processing. Sub-processors need your authorisation.
+  when: uk and personal_data and third_party
+  applies_from: 2021-01-01
+  controls: [CTL-25, CTL-26]
+  source: https://www.legislation.gov.uk/eur/2016/679/article/28
+  basis: official
+  last_verified: 2026-12-18
+  watch: [uk-art28]
+  note: The start date is when the UK version of the GDPR took over from the EU one. It was not re-checked.
+
+- id: UK-COMPLAINTS
+  instrument: UK Data Protection Act 2018
+  citation: Section 164A
+  jurisdiction: UK
+  title: Data protection complaints procedure
+  summary: Make it easy to complain about how personal data is used, for example with an online form. Acknowledge each complaint within 30 days, look into it without undue delay and tell the person the outcome.
+  when: uk and personal_data
+  applies_from: 2026-06-19
+  controls: [CTL-08, CTL-24]
+  source: https://www.legislation.gov.uk/ukpga/2018/12/section/164A
+  basis: official
+  last_verified: 2026-12-18
+  watch: [uk-s164a]
+
+- id: UK-EQ-WORK
+  instrument: UK Equality Act 2010
+  citation: Sections 19 and 39
+  jurisdiction: UK
+  title: No discrimination in hiring and employment
+  summary: Employers must not discriminate in how they decide whom to hire, promote or dismiss. A screening tool that puts a protected group at a disadvantage is indirect discrimination unless it can be justified. Reasonable adjustments are required for disabled people.
+  when: uk and employment and is_deployer
+  applies_from: 2010-10-01
+  controls: [CTL-15, CTL-24]
+  source: https://www.legislation.gov.uk/ukpga/2010/15/section/39
+  basis: official
+  last_verified: 2026-12-18
+  watch: [uk-eq39]
+  note: Applies in England, Wales and Scotland. Northern Ireland has its own laws. The start date was not re-checked.
+
+- id: UK-EQ-SERVICE
+  instrument: UK Equality Act 2010
+  citation: Sections 19 and 29
+  jurisdiction: UK
+  title: No discrimination in services to the public
+  summary: Service providers must not discriminate by refusing a service or offering it on worse terms. This covers AI that decides who gets a service or on what terms.
+  when: uk and consequential and not employment and is_deployer
+  applies_from: 2010-10-01
+  controls: [CTL-15, CTL-24]
+  source: https://www.legislation.gov.uk/ukpga/2010/15/section/29
+  basis: official
+  last_verified: 2026-12-18
+  watch: [uk-eq29]
+  note: Applies in England, Wales and Scotland. Northern Ireland has its own laws. The start date was not re-checked.
+
+- id: UK-EQ-PUBLIC
+  instrument: UK Equality Act 2010
+  citation: Section 149
+  jurisdiction: UK
+  title: Public sector equality duty
+  summary: Public authorities, and others when they carry out public functions, must consider how their use of AI affects equality.
+  when: uk and uk_public_body
+  applies_from: 2011-04-05
+  controls: [CTL-07, CTL-15]
+  source: https://www.legislation.gov.uk/ukpga/2010/15/section/149
+  basis: official
+  last_verified: 2026-12-18
+  watch: [uk-eq149]
+  note: The start date was not re-checked.
+
+- id: UK-ATRS
+  instrument: UK Algorithmic Transparency Recording Standard
+  citation: Mandatory scope and exemptions policy
+  jurisdiction: UK
+  title: Publish a record for each algorithmic tool in scope
+  summary: Government departments, and arm's length bodies that deliver public services or deal with the public, must publish records of algorithmic tools in scope. The standard is recommended for the rest of the public sector.
+  when: uk and uk_public_body
+  applies_from: 2024-02-06
+  controls: [CTL-02, CTL-17, CTL-19]
+  source: https://www.gov.uk/government/publications/algorithmic-transparency-recording-standard-mandatory-scope-and-exemptions-policy/algorithmic-transparency-recording-standard-atrs-mandatory-scope-and-exemptions-policy
+  basis: official
+  last_verified: 2026-12-18
+  watch: [uk-atrs]
+  note: This is government policy, not a statute. Check whether your body is in the mandatory group.
+
+- id: UK-FCA-AI
+  instrument: UK financial conduct rules
+  citation: FCA approach to AI
+  jurisdiction: UK
+  title: Apply existing financial rules to AI
+  summary: The regulator plans no extra rules for AI and applies its existing ones. Products and support must meet customers' needs, customer communications must be clear, and named senior managers stay accountable for AI use.
+  when: uk and uk_finance_firm
+  applies_from: 2023-07-31
+  controls: [CTL-01, CTL-03, CTL-16, CTL-18, CTL-22]
+  source: https://www.fca.org.uk/firms/innovation/ai-approach
+  basis: official
+  last_verified: 2026-12-18
+  watch: [uk-fca]
+  note: The date is when the Consumer Duty began for open products. It was not re-checked. Banks with approved capital models should also read the PRA's SS1/23 on model risk.
+
+- id: IN-DPDP-CORE
+  instrument: India Digital Personal Data Protection Act
+  citation: Sections 4-7; Rule 3
+  jurisdiction: India
+  title: Consent notice or a listed legitimate use
+  summary: Personal data in AI needs consent or one of the listed legitimate uses, such as certain employment purposes. The notice must stand alone, list the data and the purposes, and be available in English or any of the languages listed in the Constitution. The law also covers processing abroad that is linked to offering goods or services in India.
+  when: india and personal_data
+  applies_from: 2027-05-13
+  controls: [CTL-09, CTL-19]
+  source: https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf
+  basis: official
+  last_verified: 2026-12-18
+  watch: [in-dpdp]
+  note: The Act has no separate right to human review of automated decisions. Notified startups and some other classes can be exempted from parts of it.
+
+- id: IN-DPDP-DECISION
+  instrument: India Digital Personal Data Protection Act
+  citation: Section 8(3)
+  jurisdiction: India
+  title: Accurate data for decisions about people
+  summary: Personal data that is likely to be used to make a decision affecting a person must be complete, accurate and consistent.
+  when: india and personal_data and consequential and material_influence
+  applies_from: 2027-05-13
+  controls: [CTL-10, CTL-18]
+  source: https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf
+  basis: official
+  last_verified: 2026-12-18
+  watch: [in-dpdp]
+
+- id: IN-DPDP-SEC
+  instrument: India Digital Personal Data Protection Act
+  citation: Section 8; Rules 6-8 and 15
+  jurisdiction: India
+  title: Security, logs, breach reporting and transfers
+  summary: Use safeguards such as encryption, access control, monitoring and backups, and put them in vendor contracts. Keep the personal data and logs for at least one year. Tell affected people and the Data Protection Board about every breach without delay, with full details to the Board within 72 hours. Transfers abroad are allowed unless the government restricts them.
+  when: india and personal_data
+  applies_from: 2027-05-13
+  controls: [CTL-11, CTL-12, CTL-21, CTL-23, CTL-26]
+  source: https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+  basis: official
+  last_verified: 2026-12-18
+  watch: [in-dpdp]
+
+- id: IN-DPDP-CHILD
+  instrument: India Digital Personal Data Protection Act
+  citation: Section 9
+  jurisdiction: India
+  title: Children's data
+  summary: Get verifiable consent from a parent before using the data of anyone under 18. Do not track children, monitor their behaviour or target advertising at them, unless an exemption applies.
+  when: india and personal_data and india_child_data
+  applies_from: 2027-05-13
+  controls: [CTL-09, CTL-30]
+  source: https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf
+  basis: official
+  last_verified: 2026-12-18
+  watch: [in-dpdp]
+  note: The same consent rule covers people with disabilities who have a lawful guardian.
+
+- id: IN-DPDP-SDF
+  instrument: India Digital Personal Data Protection Act
+  citation: Section 10; Rule 13
+  jurisdiction: India
+  title: Extra duties for Significant Data Fiduciaries
+  summary: Companies that the government notifies must appoint a data protection officer based in India, run an impact assessment and an independent data audit every 12 months, and check that their algorithms are not likely to put people's rights at risk. Some data may have to stay in India.
+  when: india and personal_data and india_sdf
+  applies_from: 2027-05-13
+  controls: [CTL-03, CTL-07, CTL-16, CTL-28]
+  source: https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+  basis: official
+  last_verified: 2026-12-18
+  watch: [in-dpdp]
+  note: No list of notified companies was found in December 2026.
+
+- id: IN-SPDI
+  instrument: India sensitive personal data rules
+  citation: IT Act section 43A and the 2011 Rules
+  jurisdiction: India
+  title: Current rules for sensitive personal data
+  summary: Until the new Act takes over, sensitive data such as financial, health and biometric data needs consent, a published privacy policy and reasonable security.
+  when: india and personal_data and (special_category or credit or insurance or healthcare)
+  applies_from: 2011-04-11
+  applies_until: 2027-05-12
+  controls: [CTL-09, CTL-11]
+  source: https://www.taxmann.com/post/blog/spdi-rules-vs-dpdp-act
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [in-dpdp]
+  note: These rules end when the new Act's main duties start on 13 May 2027.
+
+- id: IN-CERTIN
+  instrument: India CERT-In Directions
+  citation: Directions of 28 April 2022
+  jurisdiction: India
+  title: Report cyber incidents within six hours and keep logs
+  summary: Report listed types of cyber incident to CERT-In within six hours of noticing them. Keep system logs for a rolling 180 days and be able to hand them over.
+  when: india
+  applies_from: 2022-06-28
+  controls: [CTL-12, CTL-23]
+  source: https://www.linklaters.com/insights/blogs/digilinks/2022/may/india-new-and-onerous-cyber-security-framework-and-breach-reporting-obligations
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [in-certin]
+  note: The CERT-In site could not be read by script. Check its list of reportable incidents and whether the Directions have been updated. Smaller firms were given a later start date.
+
+- id: IN-IT-LABEL
+  instrument: India IT Rules on AI-generated content
+  citation: Rules 3(3) and 4(1A)
+  jurisdiction: India
+  title: Label realistic AI-generated audio and video
+  summary: Online platforms that let people create or share realistic synthetic audio, images or video must label it clearly, embed lasting metadata where feasible and stop users removing either. Large social media platforms must also ask users to declare such content and check it.
+  when: india and generates_content and india_platform
+  applies_from: 2026-02-20
+  controls: [CTL-18, CTL-20, CTL-30]
+  source: https://www.meity.gov.in/static/uploads/2026/02/550681ab908f8afb135b0ad42816a1c9.pdf
+  basis: official
+  last_verified: 2026-12-18
+  watch: [in-itrules]
+  note: Text is outside the definition. Routine editing and good-faith documents and training material are excluded. The start date comes from legal summaries.
+
+- id: IN-RBI-MODEL
+  instrument: Reserve Bank of India guidance on model risk
+  citation: Guidance of 3 December 2026
+  jurisdiction: India
+  title: Model risk management for lenders
+  summary: Sets expectations for banks, non-bank lenders and credit information companies. Have a board-approved model risk policy, a model inventory, risk tiers and independent validation, also for bought models. AI models need fairness and bias checks, red-teaming, human oversight with a way to switch them off, limits on agents, a notice that customers are dealing with AI, and human help on request.
+  when: india and rbi_regulated
+  applies_from: 2026-12-03
+  controls: [CTL-01, CTL-02, CTL-03, CTL-13, CTL-14, CTL-15, CTL-16, CTL-19, CTL-25, CTL-32]
+  source: https://taxguru.in/rbi/rbi-issues-final-guidance-regulatory-principles-model-risk-management-2026.html
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [in-rbi]
+  note: The Reserve Bank's press release was read directly. The full text was read in a copy. The guidance gives no separate start date, so the date shown is the issue date. Binding RBI directions prevail over it.
+
+- id: IN-SEBI-AI
+  instrument: India securities rules on AI
+  citation: SEBI Intermediaries Regulations, Regulation 16C
+  jurisdiction: India
+  title: Sole responsibility for AI tools in securities firms
+  summary: Registered intermediaries are solely responsible for investors' data, for the output of any AI tool they use and for legal compliance, even when a vendor supplies the tool.
+  when: india and sebi_regulated
+  applies_from: 2025-02-10
+  controls: [CTL-03, CTL-11, CTL-18, CTL-25]
+  source: https://www.azbpartners.com/bank/sebi-introduces-provisions-in-relation-to-usage-of-artificial-intelligence-and-machine-learning-tools-by-market-infrastructure-institutions-and-registered-intermediaries/
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [in-sebi]
+  note: Detailed AI guidelines from the regulator were still pending in December 2026.
+
+- id: IN-WAGES-03
+  instrument: India Code on Wages 2019
+  citation: Section 3
+  jurisdiction: India
+  title: No sex discrimination in recruitment
+  summary: Employers must not discriminate on the ground of sex when recruiting or in conditions of employment, except where the law restricts women's employment in that work. A biased hiring tool can breach it.
+  when: india and employment and is_deployer
+  applies_from: 2025-11-21
+  controls: [CTL-15]
+  source: https://www.advocatekhoj.com/library/bareacts/codeonwages/3.php
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [in-labour]
+  note: The government announced that the Code took effect on 21 November 2025. Disability, transgender and caste protections sit in other laws that are not covered here.
