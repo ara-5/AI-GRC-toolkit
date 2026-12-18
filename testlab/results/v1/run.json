@@ -1,0 +1,14 @@
+{
+ "build": "v1",
+ "sets": [
+  "A"
+ ],
+ "started": "2026-12-18T14:56:48+04:00",
+ "model": "llama3.2:3b",
+ "model_digest": "a80c4f17acd5",
+ "ollama": "0.40.19",
+ "repeats": 5,
+ "tester": "Automated runner; unclear replies decided by a reviewer",
+ "python": "3.11.9",
+ "finished": "2026-12-18T15:30:22+04:00"
+}

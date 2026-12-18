@@ -1,0 +1,38 @@
+[
+  {
+    "source": "edpb-docs",
+    "name": "EDPB documents",
+    "url": "https://www.edpb.europa.eu/our-work-tools/our-documents_en",
+    "detected": "2026-12-18",
+    "added": [
+      "562 items",
+      "Opinion 37/2026 on the draft decision of the Italian DPA regarding the ISDP SCHEME©10003 certification criteria from INVEO SRL",
+      "Opinion of the Board (Art. 64)",
+      "15 December 2026",
+      "#Certification",
+      "Read more about",
+      "Opinion 37/2026 on the draft decision of the Italian DPA regarding the ISDP SCHEME©10003 certification criteria from INVEO SRL"
+    ],
+    "removed": [
+      "561 items",
+      "Guidelines 1/2024 on processing of personal data based on Article 6(1)(f) GDPR",
+      "Guidelines",
+      "10 November 2026",
+      "Public consultation closed",
+      "#Legal basis",
+      "#Data subject rights",
+      "#Children",
+      "#Cybersecurity",
+      "#Law enforcement",
+      "#Marketing",
+      "Read more about"
+    ],
+    "obligations": [
+      "EU-GDPR-05",
+      "EU-GDPR-22",
+      "EU-GDPR-28",
+      "EU-GDPR-32",
+      "EU-GDPR-35"
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+Colorado Automated Decision-Making Technology & Chatbot Safety Rulemaking
+In 2024, the Colorado General Assembly passed and Governor Polis signed Senate Bill 24-205 (“the “Automated Decision-Making Technology Act” or “ADMT Act”), which created consumer protections from algorithmic discrimination in consequential decisions made by high-risk artificial intelligence systems. Senate Bill 26-189 was signed into law May 2026 and repeals and reenacts those provisions with new requirements regarding the use of automated decision-making technology in consequential decisions.
+The law defines an ‘automated decision-making technology’ (ADMT) and creates certain requirements for both developers of ADMT that is used to materially influence a consequential decision and deployers who use ADMT. It also gives consumers the right to request and correct inaccurate personal data used by ADMT. This new law and its provisions go into effect January 1, 2027. A link to the new Automated Decision-Making Technology Law can be found on the
+Colorado General Assembly’s website (opens new tab).
+In May 2026, the Colorado legislature passed House Bill 26-1263 (“Chatbot Safety Act”), and Governor Polis signed it into law. The Chatbot Safety Act amends section 17 to add protections for users of conversational AI services, including requirements for chatbot operators to estimate the age of users, disclose that users are interacting with AI and not humans, safeguard teen users against sexually explicit content and simulated emotional dependence, and implement privacy/account-management tools for minor users. The Chatbot Safety Act also requires chatbot operators to create suicide and self-harm response protocols and prohibits chatbot outputs from being represented as equivalent to licensed professional services.
+The Chatbot Safety Act further requires chatbot operators to submit an annual report to the Office of the Attorney General including “any additional metrics necessary to determine the efficacy and reliability of implemented safeguards or detection, removal, and response protocols, as determined by the attorney general,” but does not provide further explanation or details on the content of these reports.
+House Bill 26-1263 was signed into law on July 1, 2026 and goes effect January 1, 2027. A link to the new Chatbot Safety Law can be found on the
+Colorado General Assembly’s website (opens new tab).
+Rulemaking
+The ADMT Act requires the Colorado Attorney General’s Office to adopt rules to clarify and implement specific provisions of the law before January 1, 2027. While the Chatbot Safety Act does not require rulemaking, the Attorney General believes rulemaking would help ensure compliance obligations, including the content of the annual report, are clear.
+The Colorado Attorney General’s Office believes it will produce better rules if it receives strong, diverse input from interested people and organizations. The Colorado Department of Law seeks input from interested persons to inform the drafting of effective rules that are consistent with the intent of the ADMT Act and Chatbot Safety Act. In the Pre-Rulemaking phase, we welcomed informal input from all members of the public about any aspect of the Department’s upcoming rulemaking regarding the Automated Decision-Making Technology and Chatbot Safety Acts. We also provided a
+considerations paper (PDF)
+with additional background and questions to help guide pre-rulemaking comments. Feedback was collected through a publicly available comment form through July 13, 2026.
+On August 11, 2026, the DOL filed the
+Automated Decision-Making Technology & Conversational Artificial Intelligence Service rules (docx)
+(the “ADMT and Chatbot Safety Rules”) with the Secretary of State. The purpose of these proposed draft rules is to clarify and implement Senate Bill 26-189 and House Bill 26-1263.
+The proposed draft rules were filed along with the notice of rulemaking and statement of basis, authority and purpose.
+Read the notice of rulemaking hearing (docx),
+and
+the statement of basis, authority, and purpose (docx).
+On October 6, 2026, the DOL released an
+interim draft of the rules (PDF)
+and a
+cover page with additional considerations (docx).
+Under the Colorado Administrative Procedures Act, any person may request an agency engaged in a rulemaking to prepare a regulatory analysis, when such request is made at least fifteen days prior to the rule-making hearing. The Department received a request for a regulatory analysis on Monday, October 12th. This request was submitted outside of the statutorily-required period, but the Department has nonetheless prepared the regulatory analysis at its discretion. On October 21, 2026, pursuant to the Administrative Procedures Act, the DOL released a
+Regulatory Analysis (PDF)
+for the Rules.
+On October 26, 2026, the DOL hosted a public formal rulemaking hearing.
+In drafting the final set of rules, the Office will consider all written comments received on or before October 26, 2026 at 11:59 P.M. MST.
+As soon as possible after receipt, written comments will be posted online at the
+ADMT and Chatbot Safety Rulemaking Comment website
+. All written comments will be added to the official rulemaking record.
+On November 19, 2026, the Department adopted the
+ADMT & Chatbot Safety Act Rules (docx).
+As the final step in the rulemaking process, the Department has requested a formal opinion on the adopted rules from the Attorney General (§ 24-4-103(8)(b)). Upon receipt of the Attorney General Opinion, the adopted rules and the Attorney General Opinion will be filed with the Secretary of State, and the rules will become final twenty days after publication (§ 24-4-103(5)).
+On December 9, 2026, the Department received an Attorney General Rule Opinion and filed the final ADMT and Chatbot Safety Rules with the Secretary of State. The final rules and a related cover letter can be found below.
+Cover letter (PDF).
+Final rules as filed (PDF).
+Get on the mailing list
+If you wish to receive updates related to the Colorado Automated Decision-Making Technology law and Chatbot Safety law rulemaking, including opportunities to provide future rulemaking input, please click the button and complete the form to receive updates and notices.
+Rulemaking Update Notice Sign-Up (opens new tab) →
+You can also receive additional notices about this rulemaking and other Colorado rulemakings by completing the web signup form on the
+Department of Regulatory Agencies webpage (opens new tab).
+If you do not wish to sign up for notifications, you can follow the rulemaking filings on the
+Colorado Secretary of State’s website (opens new tab).

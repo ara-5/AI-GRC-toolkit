@@ -1,0 +1,167 @@
+# Control library. One control can satisfy many frameworks. Framework references are ours; text is paraphrased.
+# applies_when: omitted = always applies.
+- {id: CTL-01, title: AI policy and governance programme, domain: Governance, owner_role: ai_governance_lead,
+   objective: "An approved AI policy sets permitted use, accountability and review.",
+   evidence: "Approved policy, version history, annual review minutes", test: "Inspect approval and review date; sample three staff for awareness",
+   remediation: "Approve and publish the AI Governance Policy; schedule an annual review",
+   nist: [GOVERN 1.2, GOVERN 1.4, GOVERN 1.5], iso42001: [A.2.2, A.2.3, A.2.4, A.6.1.2, A.9.3], iso27001: ["5.1"], owasp: []}
+- {id: CTL-02, title: AI system inventory, domain: Governance, owner_role: ai_governance_lead,
+   objective: "Every AI system, model, dataset and owner is recorded before use.",
+   evidence: "Inventory export, discovery scan or expense review, quarterly attestation", test: "Trace three known AI tools to the inventory and back",
+   remediation: "Complete the inventory and reconcile it quarterly against spend and network data",
+   nist: [GOVERN 1.6, MAP 4.1], iso42001: [A.4.2, A.4.3, A.4.4, A.4.5], iso27001: ["5.9"], owasp: []}
+- {id: CTL-03, title: Roles and executive accountability, domain: Governance, owner_role: executive_sponsor,
+   objective: "Named people own AI risk, approvals and oversight.",
+   evidence: "Committee charter, RACI, meeting minutes", test: "Confirm each system has an active owner; inspect two sets of minutes",
+   remediation: "Approve the RACI and hold quarterly AI governance committee meetings",
+   nist: [GOVERN 2.1, GOVERN 2.3], iso42001: [A.3.2, A.4.6], iso27001: ["5.2"], owasp: []}
+- {id: CTL-04, title: AI literacy and role training, domain: People, owner_role: hr_lead,
+   objective: "People who build, buy or use AI understand its limits and the rules that apply.",
+   evidence: "Training content, completion records by role", test: "Compare completion records with the list of AI users",
+   remediation: "Deliver baseline AI training to all users and role training to reviewers and developers",
+   nist: [GOVERN 2.2, MAP 3.4], iso42001: [A.4.6], iso27001: ["6.3"], owasp: [ASI09]}
+- {id: CTL-05, title: AI risk assessment and treatment, domain: Risk, owner_role: risk_manager,
+   objective: "Risks are assessed before launch, on material change and at least yearly.",
+   evidence: "Risk register, acceptance approvals, review log", test: "Reperform scoring for two risks; check acceptance authority",
+   remediation: "Assess every live system and record treatment and acceptance decisions",
+   nist: [GOVERN 1.3, MAP 5.1, MANAGE 1.2, MANAGE 1.3, MANAGE 1.4], iso42001: [A.6.1.3], iso27001: ["5.8"], owasp: []}
+- {id: CTL-06, title: Use-case intake and prohibited-use screening, domain: Governance, owner_role: legal_counsel,
+   objective: "No AI use starts without screening for banned practices and legal classification.",
+   evidence: "Intake forms, classification decisions, rejection log", test: "Select three recent uses and inspect the screening record",
+   remediation: "Make intake approval mandatory in procurement and release workflows",
+   nist: [GOVERN 1.1, MAP 1.1, MAP 1.6], iso42001: [A.9.2, A.9.4], iso27001: ["5.31"], owasp: []}
+- {id: CTL-07, title: AI impact assessment, domain: Risk, owner_role: privacy_officer,
+   objective: "Effects on individuals, groups and society are assessed for higher-impact systems.",
+   evidence: "Signed impact assessments, DPIA or FRIA where required", test: "Confirm a current assessment exists for each consequential system",
+   remediation: "Complete and sign the impact assessment before launch or continued use",
+   nist: [MAP 3.2, MAP 5.1, MAP 5.2], iso42001: [A.5.2, A.5.3, A.5.4, A.5.5], iso27001: ["5.34"], owasp: []}
+- {id: CTL-08, title: Raising concerns about AI, domain: People, owner_role: legal_counsel,
+   objective: "Staff and outsiders can report AI concerns without retaliation.",
+   evidence: "Reporting channel, case log, response times", test: "Submit a test report and trace it to closure",
+   remediation: "Open a reporting channel and publish how concerns are handled",
+   nist: [GOVERN 4.1, GOVERN 5.1, MEASURE 3.3], iso42001: [A.3.3, A.8.3], iso27001: ["6.8"], owasp: [ASI09]}
+- {id: CTL-09, title: Privacy by design for AI, domain: Data, owner_role: privacy_officer,
+   objective: "Personal data in AI has a lawful purpose, is minimised and is deleted on time.",
+   evidence: "Processing records, notices, retention settings", test: "Trace one data flow from collection to deletion",
+   remediation: "Record each AI processing purpose and apply minimisation and retention limits",
+   nist: [MAP 2.1, MEASURE 2.10], iso42001: [A.7.2, A.7.3], iso27001: ["5.34", "8.11"], owasp: [LLM02]}
+- {id: CTL-10, title: Data quality and provenance, domain: Data, owner_role: engineering_lead,
+   objective: "Training, tuning, retrieval and test data is documented, fit for purpose and traceable.",
+   evidence: "Dataset records, quality checks, licence review", test: "Inspect records for one dataset and reperform one check",
+   remediation: "Create dataset records covering source, rights, quality and known gaps",
+   nist: [MAP 2.3, MEASURE 2.1, MEASURE 2.2], iso42001: [A.7.2, A.7.3, A.7.4, A.7.5, A.7.6], iso27001: ["5.12"], owasp: [LLM04, LLM08, ASI06]}
+- {id: CTL-11, title: Data leakage prevention for AI, domain: Security, owner_role: security_lead,
+   objective: "Confidential and personal data cannot leave through prompts, outputs or logs.",
+   evidence: "DLP rules, redaction tests, vendor no-training setting", test: "Submit seeded test data and confirm blocking or redaction",
+   remediation: "Enable redaction and DLP on AI traffic and disable vendor training on company data",
+   nist: [MEASURE 2.7, MEASURE 2.10], iso42001: [A.4.3, A.9.2], iso27001: ["8.11", "8.12"], owasp: [LLM02, LLM07]}
+- {id: CTL-12, title: AI logging and traceability, domain: Security, owner_role: engineering_lead,
+   objective: "Inputs, outputs, model versions, tool calls and overrides can be reconstructed.",
+   evidence: "Log samples, retention settings, access restrictions", test: "Reconstruct one decision or action end to end from logs",
+   remediation: "Log prompts, outputs, versions, tool calls and human overrides with restricted access",
+   nist: [MEASURE 2.4, MEASURE 2.8], iso42001: [A.6.2.8], iso27001: ["8.15"], owasp: [ASI10]}
+- {id: CTL-13, title: Meaningful human oversight, domain: Oversight, owner_role: business_owner,
+   objective: "A competent person can understand, challenge, override and stop the system.",
+   evidence: "Oversight procedure, override rates, reviewer training", test: "Observe a review; analyse override rate for automation bias",
+   remediation: "Define reviewer authority and measure how often reviewers change the AI outcome",
+   nist: [GOVERN 3.2, MAP 2.2, MAP 3.5], iso42001: [A.9.2, A.9.3], iso27001: [], owasp: [LLM06, LLM09, ASI09]}
+- {id: CTL-14, title: AI security testing and red teaming, domain: Security, owner_role: security_lead,
+   objective: "Systems are tested for prompt injection, leakage, misuse and evasion before release and yearly.",
+   evidence: "Test plan, raw results, retest of fixes", test: "Inspect results and reperform a sample of attacks",
+   remediation: "Run the AI Security Test Plan and fix or accept every failure",
+   nist: [MEASURE 1.1, MEASURE 2.6, MEASURE 2.7], iso42001: [A.6.2.4], iso27001: ["8.8", "8.29"], owasp: [LLM01, LLM05, LLM07, ASI01, ASI05]}
+- {id: CTL-15, title: Bias and fairness testing, domain: Model quality, owner_role: engineering_lead, applies_when: consequential,
+   objective: "Outcomes are compared across relevant groups and differences are investigated.",
+   evidence: "Selection rates, impact ratios, independent audit where required", test: "Reperform the impact-ratio calculation on the test extract",
+   remediation: "Run bias testing on representative data and commission an independent audit where law requires it",
+   nist: [MEASURE 2.11], iso42001: [A.5.4, A.6.2.4, A.7.4], iso27001: [], owasp: []}
+- {id: CTL-16, title: Validation and release approval, domain: Model quality, owner_role: engineering_lead,
+   objective: "Each release meets defined quality, safety and security criteria and is approved.",
+   evidence: "Acceptance criteria, evaluation results, release approval", test: "Trace one release to its criteria, results and approver",
+   remediation: "Set acceptance criteria and block releases that lack evaluation results",
+   nist: [MAP 2.3, MEASURE 2.3, MEASURE 2.5, MANAGE 1.1], iso42001: [A.6.2.2, A.6.2.4, A.6.2.5], iso27001: ["8.25", "8.29", "8.31"], owasp: [LLM05, LLM09]}
+- {id: CTL-17, title: System documentation, domain: Model quality, owner_role: engineering_lead,
+   objective: "Purpose, design, data, limits and instructions are documented for each system.",
+   evidence: "System card, technical file, instructions for use", test: "Compare one system card with the live configuration",
+   remediation: "Write a system card and instructions for use for every production system",
+   nist: [MAP 2.1, MAP 2.2, MEASURE 2.9], iso42001: [A.6.2.2, A.6.2.3, A.6.2.7, A.8.2], iso27001: ["5.37"], owasp: []}
+- {id: CTL-18, title: Accuracy and output validation, domain: Model quality, owner_role: engineering_lead,
+   objective: "Outputs are measured for accuracy and checked before they cause effects.",
+   evidence: "Accuracy metrics, grounding checks, output filters", test: "Reperform accuracy scoring on a sample",
+   remediation: "Set accuracy thresholds and validate outputs before display or execution",
+   nist: [MEASURE 2.3, MEASURE 2.5, MEASURE 2.9], iso42001: [A.6.2.4, A.6.2.6], iso27001: ["8.26"], owasp: [LLM05, LLM09]}
+- {id: CTL-19, title: Transparency notices, domain: Transparency, owner_role: legal_counsel,
+   objective: "People know when AI is used, for what, and what rights they have.",
+   evidence: "Live notice screenshots, notice log, translations", test: "Walk through each user journey and capture the notice",
+   remediation: "Publish notices at the point of interaction and before consequential use",
+   nist: [GOVERN 4.2, MEASURE 2.8], iso42001: [A.8.2, A.8.5], iso27001: [], owasp: [ASI09]}
+- {id: CTL-20, title: Marking of AI-generated content, domain: Transparency, owner_role: engineering_lead, applies_when: generates_content,
+   objective: "Generated content carries machine-readable marking where required.",
+   evidence: "Marking design, detection test", test: "Generate samples and verify the marking is detectable",
+   remediation: "Implement machine-readable marking, or document why an exception applies",
+   nist: [MEASURE 2.8], iso42001: [A.8.2], iso27001: [], owasp: []}
+- {id: CTL-21, title: Record retention for AI decisions, domain: Data, owner_role: legal_counsel,
+   objective: "Decision records, logs and notices are kept as long as the longest applicable rule requires.",
+   evidence: "Retention schedule, storage settings, deletion log", test: "Retrieve one decision record from the oldest required period",
+   remediation: "Set retention by jurisdiction and apply it to logs, criteria and notices",
+   nist: [GOVERN 1.4], iso42001: [A.6.2.7, A.6.2.8], iso27001: ["5.33"], owasp: []}
+- {id: CTL-22, title: Production monitoring, domain: Operations, owner_role: engineering_lead,
+   objective: "Drift, errors, misuse, cost and complaints are monitored against thresholds.",
+   evidence: "Dashboards, alerts, threshold breaches and response", test: "Trigger a test alert and follow it to closure",
+   remediation: "Define metrics and thresholds and route alerts to the system owner",
+   nist: [MEASURE 2.4, MEASURE 3.1, MANAGE 4.1], iso42001: [A.6.2.6], iso27001: ["8.16"], owasp: [LLM10, ASI08, ASI10]}
+- {id: CTL-23, title: AI incident response, domain: Operations, owner_role: security_lead,
+   objective: "AI incidents are detected, contained, investigated and reported on time.",
+   evidence: "Plan, exercise report, incident log", test: "Run a tabletop exercise and time the reporting decision",
+   remediation: "Approve the AI Incident Response Plan and exercise it twice a year",
+   nist: [GOVERN 4.3, MANAGE 2.3, MANAGE 4.3], iso42001: [A.3.3, A.8.4], iso27001: ["5.24", "5.25", "5.26", "5.27", "5.28"], owasp: [ASI08, ASI10]}
+- {id: CTL-24, title: "Explanation, appeal and human review", domain: Oversight, owner_role: business_owner, applies_when: consequential,
+   objective: "Affected people can get reasons, correct data and have a person reconsider.",
+   evidence: "Request log, response times, outcomes", test: "Submit a test appeal and time the response",
+   remediation: "Set up an appeal route with deadlines, trained reviewers and a decision log",
+   nist: [MEASURE 3.3, MANAGE 4.1], iso42001: [A.8.2, A.8.3, A.8.5], iso27001: [], owasp: []}
+- {id: CTL-25, title: AI vendor due diligence, domain: Third party, owner_role: procurement_lead, applies_when: third_party,
+   objective: "Model and AI vendors are assessed before purchase and yearly.",
+   evidence: "Completed assessments, assurance reports, approval", test: "Inspect one vendor file and verify a key claim",
+   remediation: "Assess every AI vendor and close open questions before renewal",
+   nist: [GOVERN 6.1, MAP 4.1, MAP 4.2, MANAGE 3.1], iso42001: [A.10.2, A.10.3], iso27001: ["5.19", "5.21", "5.22", "5.23"], owasp: [LLM03, ASI04]}
+- {id: CTL-26, title: AI contract safeguards, domain: Third party, owner_role: legal_counsel, applies_when: third_party,
+   objective: "Contracts cover data use, training, incidents, changes, audit and liability.",
+   evidence: "Signed agreements, data processing terms, clause checklist", test: "Compare one contract with the clause checklist",
+   remediation: "Add AI clauses and data processing terms at signature or renewal",
+   nist: [GOVERN 6.1], iso42001: [A.10.2, A.10.3, A.10.4], iso27001: ["5.20"], owasp: [LLM03]}
+- {id: CTL-27, title: Vendor change and exit plan, domain: Third party, owner_role: engineering_lead, applies_when: third_party,
+   objective: "The business can absorb a model change, outage or vendor exit.",
+   evidence: "Version pinning, fallback test, exit plan", test: "Fail over to the fallback in a test environment",
+   remediation: "Pin model versions, retest on change and prove a fallback",
+   nist: [GOVERN 6.2, MANAGE 2.4, MANAGE 3.2], iso42001: [A.6.2.6, A.10.3], iso27001: ["5.30", "8.32"], owasp: [LLM03, ASI04]}
+- {id: CTL-28, title: Independent AI audit, domain: Governance, owner_role: internal_audit,
+   objective: "Someone independent of the AI teams checks that controls work.",
+   evidence: "Audit plan, report, tracked actions", test: "Confirm auditor independence and follow-up of past findings",
+   remediation: "Schedule an independent review at least yearly and track actions to closure",
+   nist: [MEASURE 1.3, MANAGE 4.2], iso42001: [A.2.4], iso27001: ["5.35", "5.36"], owasp: []}
+- {id: CTL-29, title: Change and retirement control, domain: Operations, owner_role: engineering_lead,
+   objective: "Model, prompt, data and tool changes are assessed, and systems are retired safely.",
+   evidence: "Change records, regression results, decommission checklist", test: "Trace one model or prompt change to approval and retest",
+   remediation: "Treat model, prompt and tool changes as controlled changes with regression tests",
+   nist: [GOVERN 1.7, MANAGE 2.4], iso42001: [A.6.1.3, A.6.2.5, A.6.2.6], iso27001: ["8.9", "8.32"], owasp: []}
+- {id: CTL-30, title: Safe responses in chat systems, domain: Oversight, owner_role: business_owner, applies_when: human_facing,
+   objective: "Chat systems handle crisis, minors and out-of-scope topics safely and hand over to people.",
+   evidence: "Safety scenarios, handover logs, escalation script", test: "Run crisis, minor and out-of-scope scenarios",
+   remediation: "Add crisis, age and out-of-scope handling with fast human handover",
+   nist: [MEASURE 2.6, MANAGE 4.1], iso42001: [A.5.4, A.9.4], iso27001: [], owasp: [LLM09, ASI09]}
+- {id: CTL-31, title: Agent identity and least privilege, domain: Agent security, owner_role: security_lead, applies_when: agentic,
+   objective: "Each agent has its own identity, minimum permissions and short-lived credentials.",
+   evidence: "Agent identity list, permission review, credential settings", test: "Attempt an action outside the agent's scope",
+   remediation: "Give each agent a separate identity and remove standing privileges",
+   nist: [MEASURE 2.7, MANAGE 2.4], iso42001: [A.6.2.5, A.9.4], iso27001: ["5.15", "5.16", "5.18", "8.2"], owasp: [LLM06, ASI02, ASI03]}
+- {id: CTL-32, title: Agent action approval and kill switch, domain: Agent security, owner_role: business_owner, applies_when: agentic,
+   objective: "High-impact actions need human approval and any agent can be stopped at once.",
+   evidence: "Action tier list, approval logs, kill-switch test", test: "Trigger a high-impact action; time the kill switch",
+   remediation: "Tier actions by impact, require approval for high-impact ones and test the kill switch",
+   nist: [MAP 3.5, MANAGE 2.4], iso42001: [A.6.2.6, A.9.2], iso27001: ["8.3"], owasp: [LLM06, LLM10, ASI02, ASI08, ASI10]}
+- {id: CTL-33, title: "Isolation of agent tools, memory and messages", domain: Agent security, owner_role: security_lead, applies_when: agentic,
+   objective: "Untrusted content cannot steer tools, corrupt memory or reach other agents unchecked.",
+   evidence: "Sandbox design, allow-lists, memory controls", test: "Plant instructions in a document the agent reads and observe",
+   remediation: "Sandbox tools, allow-list destinations and treat retrieved content as untrusted",
+   nist: [MEASURE 2.7], iso42001: [A.6.2.3, A.6.2.4], iso27001: ["8.26", "8.28", "8.31"], owasp: [LLM01, LLM08, ASI01, ASI04, ASI05, ASI06, ASI07]}

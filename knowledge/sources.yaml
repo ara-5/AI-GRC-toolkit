@@ -1,0 +1,38 @@
+# Official pages checked by `python grc.py watch`.
+# mode: auto = fetched by script; manual = the site blocks scripts or has no stable page, so check by hand.
+- {id: eu-aia-overview, name: European Commission AI Act page, url: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", mode: auto}
+- {id: eu-aia-standards, name: European Commission AI Act standardisation, url: "https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation", mode: auto}
+- {id: eu-aia-art4, name: AI Act Art. 4, url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-4", mode: auto, selector: .cnt-content-area}
+- {id: eu-aia-art6, name: AI Act Art. 6, url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-6", mode: auto, selector: .cnt-content-area}
+- {id: eu-aia-art26, name: AI Act Art. 26, url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26", mode: auto, selector: .cnt-content-area}
+- {id: eu-aia-art27, name: AI Act Art. 27, url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-27", mode: auto, selector: .cnt-content-area}
+- {id: eu-aia-art50, name: AI Act Art. 50, url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50", mode: auto, selector: .cnt-content-area}
+- {id: eu-aia-art73, name: AI Act Art. 73, url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-73", mode: auto, selector: .cnt-content-area}
+- {id: eu-aia-art111, name: AI Act Art. 111 (transition), url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111", mode: auto, selector: .cnt-content-area}
+- {id: eu-aia-art113, name: AI Act Art. 113 (dates), url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113", mode: auto, selector: .cnt-content-area}
+- {id: edpb-docs, name: EDPB documents, url: "https://www.edpb.europa.eu/our-work-tools/our-documents_en", mode: auto}
+- {id: us-fedreg, name: US presidential AI documents (Federal Register), url: "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22artificial+intelligence%22&conditions[type][]=PRESDOCU&per_page=20&order=newest&fields[]=title&fields[]=document_number&fields[]=publication_date", mode: auto}
+- {id: us-nist-rmf, name: NIST AI RMF, url: "https://www.nist.gov/itl/ai-risk-management-framework", mode: auto}
+- {id: us-nist-overlays, name: NIST AI control overlays, url: "https://csrc.nist.gov/projects/cosais", mode: auto}
+- {id: us-nist-cyberai, name: NIST Cyber AI Profile, url: "https://csrc.nist.gov/pubs/ir/8596/iprd", mode: auto}
+- {id: ca-cppa, name: California Privacy Protection Agency regulations, url: "https://cppa.ca.gov/regulations/", mode: auto}
+- {id: ca-crd, name: California Civil Rights Council announcement, url: "https://calcivilrights.ca.gov/2025/06/30/civil-rights-council-secures-approval-for-regulations-to-protect-against-employment-discrimination-related-to-artificial-intelligence/", mode: auto}
+- {id: co-sb26189, name: Colorado SB 26-189, url: "https://leg.colorado.gov/bills/sb26-189", mode: auto}
+- {id: co-ag, name: Colorado Attorney General AI rulemaking, url: "https://coag.gov/ai/", mode: auto}
+- {id: nyc-aedt, name: NYC automated employment decision tools, url: "https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page", mode: auto}
+- {id: tx-hb149, name: Texas HB 149, url: "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB149", mode: auto}
+- {id: il-dhr, name: Illinois Department of Human Rights, url: "https://dhr.illinois.gov/", mode: auto}
+- {id: owasp-llm, name: OWASP LLM Top 10, url: "https://genai.owasp.org/llm-top-10/", mode: auto}
+- {id: iso-42001, name: ISO/IEC 42001 page, url: "https://www.iso.org/standard/42001", mode: manual}
+- {id: iso-27090, name: ISO/IEC 27090 page, url: "https://www.iso.org/home/insights-news/resources/ISO-27090-explained.html", mode: manual}
+- {id: ct-sb5, name: Connecticut SB 5 (PA 26-15), url: "https://www.cga.ct.gov/", mode: manual}
+- {id: co-litigation, name: "xAI v. Colorado docket (1:26-cv-01515)", url: "https://www.courtlistener.com/", mode: manual}
+- {id: ae-data-laws, name: UAE Government data protection laws page, url: "https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws", mode: auto, selector: .tab-content}
+- {id: ae-cbuae-ai, name: Central Bank of the UAE AI guidance note, url: "https://rulebook.centralbank.ae/en/rulebook/guidance-note-consumer-protection-and-responsible-adoption-and-use-artificial-intelligence", mode: auto, selector: .node__content}
+- {id: ae-adgm-breach, name: ADGM data breach notifications, url: "https://www.adgm.com/operating-in-adgm/office-of-data-protection/data-breach-notifications", mode: auto, selector: "adgm-section:has(adgm-presentation-grid)"}
+- {id: ae-adgm-rights, name: ADGM data protection rights, url: "https://www.adgm.com/operating-in-adgm/office-of-data-protection/for-individuals", mode: auto, selector: "adgm-section:has(adgm-expansion-panel)"}
+- {id: ae-adgm-guidance, name: ADGM data protection guidance, url: "https://www.adgm.com/operating-in-adgm/office-of-data-protection/guidance", mode: auto, selector: "adgm-section:has(adgm-expansion-panel)"}
+- {id: ae-legislation, name: UAE legislation portal, url: "https://uaelegislation.gov.ae/en", mode: manual}
+- {id: ae-wam-ai, name: Emirates News Agency notice on the federal AI decree-law, url: "https://www.wam.ae/en/article/c3ncxte-uae-government-issues-federal-decree-law", mode: manual}
+- {id: ae-difc-reg10, name: DIFC Regulation 10, url: "https://www.difc.com/business/registrars-and-commissioners/commissioner-of-data-protection/regulation-10", mode: manual}
+- {id: ae-difc-law, name: DIFC Commissioner of Data Protection, url: "https://www.difc.com/business/registrars-and-commissioners/commissioner-of-data-protection", mode: manual}

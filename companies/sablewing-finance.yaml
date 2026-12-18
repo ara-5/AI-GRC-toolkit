@@ -1,0 +1,128 @@
+# UAE example. Sablewing Finance is fictional, and so is every evidence reference below.
+company:
+  name: Sablewing Finance
+  fictional: true
+  industry: Consumer finance and investment advice
+  headquarters: Dubai, United Arab Emirates
+  employees: 260
+  description: Sablewing offers personal finance on the UAE mainland and investment advice from a DIFC office. It has a small team in ADGM and no customers in the EU or US.
+  facts:
+    ccpa_business: false
+    ccpa_audit_threshold: false
+    sells_data: false
+    public_company: false
+    dora_entity: false
+    nis2_entity: false
+    hipaa_entity: false
+    public_service: false
+    cbuae_licensed: true
+    uae_government_work: false
+    uae_digital_platform: null
+
+roles:
+  executive_sponsor: Chief Executive Officer
+  ai_governance_lead: Head of Compliance
+  risk_manager: Chief Risk Officer
+  security_lead: Head of Information Security
+  privacy_officer: Data Protection Officer
+  legal_counsel: General Counsel
+  engineering_lead: Chief Technology Officer
+  procurement_lead: Head of Procurement
+  hr_lead: Head of People
+  internal_audit: Head of Internal Audit
+  business_owner: Head of Consumer Finance
+
+systems:
+  - id: SYS-001
+    name: Finance approval model
+    purpose: Scores personal finance applications and declines those below a cut-off
+    owner: Head of Consumer Finance
+    vendors: [VEN-001]
+    model: Gradient-boosted scoring model
+    role: deployer
+    regions: [UAE]
+    domain: credit
+    decision_role: decides
+    features: [profiling, trains_on_personal_data]
+    data: [personal, confidential]
+    data_sources: Applications, credit bureau reports, salary records
+    affected_people: Finance applicants in the UAE
+    environment: UAE data centre
+    status: production
+    prohibited_practice: false
+
+  - id: SYS-002
+    name: Client messaging assistant
+    purpose: Answers client questions in Arabic and English about products and account status
+    owner: Head of Client Service
+    vendors: [VEN-002]
+    model: Hosted large language model with document retrieval
+    role: deployer
+    regions: [UAE, UAE-DIFC]
+    domain: none
+    decision_role: none
+    features: [generative, human_facing, public_chatbot, retrieval]
+    data: [personal, confidential]
+    data_sources: Product pages, client records
+    affected_people: Clients and website visitors
+    environment: Vendor cloud outside the UAE
+    status: production
+    prohibited_practice: false
+    difc_high_risk: null
+
+  - id: SYS-003
+    name: Candidate shortlisting tool
+    purpose: Ranks job applicants for recruiters in all three offices
+    owner: Head of People
+    vendors: [VEN-003]
+    model: Vendor ranking model
+    role: deployer
+    regions: [UAE, UAE-DIFC, UAE-ADGM]
+    domain: employment
+    decision_role: influences
+    features: [profiling]
+    data: [personal, special_category]
+    data_sources: CVs and application forms
+    affected_people: Job applicants
+    environment: Vendor cloud, EU region
+    status: pilot
+    prohibited_practice: false
+    difc_high_risk: true
+
+vendors:
+  - id: VEN-001
+    name: Scoring supplier F (fictional)
+    service: Credit scoring platform
+    answers: {V01: "yes", V02: "yes", V03: "yes", V04: n/a, V05: "yes", V06: "yes", V07: "yes", V08: n/a, V09: partial, V10: partial, V11: "yes", V12: "yes", V13: partial, V14: partial}
+  - id: VEN-002
+    name: Model provider G (fictional)
+    service: Large language model API
+    answers: {V01: "yes", V02: "yes", V03: partial, V04: "yes", V05: "yes", V06: "yes", V07: partial, V08: partial, V09: n/a, V10: "yes", V11: partial, V12: partial, V13: partial, V14: "no"}
+  - id: VEN-003
+    name: Hiring tool supplier H (fictional)
+    service: Candidate ranking
+    answers: {V01: partial, V02: partial, V03: "yes", V04: unknown, V05: "yes", V06: "yes", V07: partial, V08: unknown, V09: "no", V10: partial}
+
+controls:
+  CTL-01: {status: implemented, evidence: EV-01 AI policy approved 2026-06-02, tested: 2026-10-05}
+  CTL-02: {status: implemented, evidence: EV-02 model inventory, tested: 2026-10-05}
+  CTL-03: {status: partial, evidence: EV-03 board risk committee minutes}
+  CTL-04: {status: partial, evidence: EV-04 training plan}
+  CTL-05: {status: implemented, evidence: EV-05 model risk ratings}
+  CTL-06: {status: partial, evidence: EV-06 intake form}
+  CTL-07: {status: partial, evidence: EV-07 assessment for SYS-001}
+  CTL-09: {status: partial, evidence: EV-09 consent wording review}
+  CTL-11: {status: implemented, evidence: EV-11 DLP report}
+  CTL-13: {status: partial, evidence: EV-13 manual review of borderline cases}
+  CTL-14: {status: planned}
+  CTL-15: {status: not_implemented}
+  CTL-16: {status: implemented, evidence: EV-16 model validation report}
+  CTL-19: {status: partial, evidence: EV-19 Arabic and English notice draft}
+  CTL-22: {status: implemented, evidence: EV-22 monitoring report}
+  CTL-23: {status: partial, evidence: EV-23 cyber incident plan}
+  CTL-24: {status: partial, evidence: EV-24 complaints procedure}
+  CTL-25: {status: partial, evidence: EV-25 two vendor reviews}
+  CTL-28: {status: planned}
+
+security_tests: {}
+findings: {}

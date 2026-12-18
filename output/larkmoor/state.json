@@ -1,0 +1,706 @@
+{
+ "built": "2026-12-18",
+ "rules": {
+  "EU-AIA-04 / SYS-001": [
+   "Support AI literacy of staff",
+   "Applies",
+   "2025-02-02",
+   "Partly met",
+   "Current"
+  ],
+  "EU-AIA-04 / SYS-002": [
+   "Support AI literacy of staff",
+   "Applies",
+   "2025-02-02",
+   "Partly met",
+   "Current"
+  ],
+  "EU-AIA-04 / SYS-003": [
+   "Support AI literacy of staff",
+   "Applies",
+   "2025-02-02",
+   "Partly met",
+   "Current"
+  ],
+  "EU-AIA-04 / SYS-004": [
+   "Support AI literacy of staff",
+   "Applies",
+   "2025-02-02",
+   "Partly met",
+   "Current"
+  ],
+  "EU-AIA-05 / SYS-001": [
+   "Do not use prohibited AI practices",
+   "Applies",
+   "2025-02-02",
+   "Partly met",
+   "Current"
+  ],
+  "EU-AIA-05 / SYS-002": [
+   "Do not use prohibited AI practices",
+   "Applies",
+   "2025-02-02",
+   "Partly met",
+   "Current"
+  ],
+  "EU-AIA-05 / SYS-003": [
+   "Do not use prohibited AI practices",
+   "Applies",
+   "2025-02-02",
+   "Partly met",
+   "Current"
+  ],
+  "EU-AIA-05 / SYS-004": [
+   "Do not use prohibited AI practices",
+   "Applies",
+   "2025-02-02",
+   "Partly met",
+   "Current"
+  ],
+  "EU-AIA-09 / SYS-002": [
+   "Risk management system for high-risk AI",
+   "Applies",
+   "2027-12-02",
+   "Met",
+   "Current"
+  ],
+  "EU-AIA-10 / SYS-002": [
+   "Data governance and bias examination",
+   "Applies",
+   "2027-12-02",
+   "Partly met",
+   "Current"
+  ],
+  "EU-AIA-11 / SYS-002": [
+   "Technical documentation, logs and instructions for use",
+   "Applies",
+   "2027-12-02",
+   "Partly met",
+   "Current"
+  ],
+  "EU-AIA-14 / SYS-002": [
+   "Human oversight, accuracy, robustness and cybersecurity",
+   "Applies",
+   "2027-12-02",
+   "Partly met",
+   "Current"
+  ],
+  "EU-AIA-17 / SYS-002": [
+   "Quality management, conformity assessment and registration",
+   "Applies",
+   "2027-12-02",
+   "Partly met",
+   "Current"
+  ],
+  "EU-AIA-26 / SYS-002": [
+   "Deployer duties for high-risk AI",
+   "Applies",
+   "2027-12-02",
+   "Partly met",
+   "Current"
+  ],
+  "EU-AIA-50-1 / SYS-001": [
+   "Tell people they are interacting with AI",
+   "Applies",
+   "2026-08-02",
+   "Partly met",
+   "Current"
+  ],
+  "EU-AIA-50-2 / SYS-001": [
+   "Machine-readable marking of AI-generated content",
+   "Applies",
+   "2026-08-02",
+   "Not met",
+   "Current"
+  ],
+  "EU-AIA-73 / SYS-002": [
+   "Report serious incidents",
+   "Applies",
+   "2027-12-02",
+   "Not met",
+   "Current"
+  ],
+  "EU-AIA-86 / SYS-002": [
+   "Right to an explanation of individual decisions",
+   "Applies",
+   "2027-12-02",
+   "Not met",
+   "Current"
+  ],
+  "EU-GDPR-05 / SYS-001": [
+   "Lawful, transparent and documented processing",
+   "Applies",
+   "2018-05-25",
+   "Partly met",
+   "Source changed"
+  ],
+  "EU-GDPR-05 / SYS-002": [
+   "Lawful, transparent and documented processing",
+   "Applies",
+   "2018-05-25",
+   "Partly met",
+   "Source changed"
+  ],
+  "EU-GDPR-05 / SYS-004": [
+   "Lawful, transparent and documented processing",
+   "Applies",
+   "2018-05-25",
+   "Partly met",
+   "Source changed"
+  ],
+  "EU-GDPR-22 / SYS-002": [
+   "Safeguards for solely automated decisions",
+   "Applies",
+   "2018-05-25",
+   "Partly met",
+   "Source changed"
+  ],
+  "EU-GDPR-28 / SYS-001": [
+   "Processor contracts and international transfers",
+   "Applies",
+   "2018-05-25",
+   "Partly met",
+   "Source changed"
+  ],
+  "EU-GDPR-28 / SYS-002": [
+   "Processor contracts and international transfers",
+   "Applies",
+   "2018-05-25",
+   "Partly met",
+   "Source changed"
+  ],
+  "EU-GDPR-28 / SYS-004": [
+   "Processor contracts and international transfers",
+   "Applies",
+   "2018-05-25",
+   "Partly met",
+   "Source changed"
+  ],
+  "EU-GDPR-32 / SYS-001": [
+   "Security of processing and breach notification",
+   "Applies",
+   "2018-05-25",
+   "Partly met",
+   "Source changed"
+  ],
+  "EU-GDPR-32 / SYS-002": [
+   "Security of processing and breach notification",
+   "Applies",
+   "2018-05-25",
+   "Partly met",
+   "Source changed"
+  ],
+  "EU-GDPR-32 / SYS-004": [
+   "Security of processing and breach notification",
+   "Applies",
+   "2018-05-25",
+   "Partly met",
+   "Source changed"
+  ],
+  "EU-GDPR-35 / SYS-002": [
+   "Data protection impact assessment",
+   "Applies",
+   "2018-05-25",
+   "Partly met",
+   "Source changed"
+  ],
+  "EU-NIS2 / SYS-001": [
+   "Cybersecurity risk management and incident reporting",
+   "Needs confirmation",
+   "2024-10-18",
+   "Confirm scope first",
+   "Current"
+  ],
+  "EU-NIS2 / SYS-002": [
+   "Cybersecurity risk management and incident reporting",
+   "Needs confirmation",
+   "2024-10-18",
+   "Confirm scope first",
+   "Current"
+  ],
+  "EU-NIS2 / SYS-003": [
+   "Cybersecurity risk management and incident reporting",
+   "Needs confirmation",
+   "2024-10-18",
+   "Confirm scope first",
+   "Current"
+  ],
+  "EU-NIS2 / SYS-004": [
+   "Cybersecurity risk management and incident reporting",
+   "Needs confirmation",
+   "2024-10-18",
+   "Confirm scope first",
+   "Current"
+  ],
+  "US-FTC-5 / SYS-001": [
+   "No unfair or deceptive AI practices or claims",
+   "Applies",
+   "1938-03-21",
+   "Partly met",
+   "Current"
+  ],
+  "US-FTC-5 / SYS-002": [
+   "No unfair or deceptive AI practices or claims",
+   "Applies",
+   "1938-03-21",
+   "Partly met",
+   "Current"
+  ],
+  "US-FTC-5 / SYS-004": [
+   "No unfair or deceptive AI practices or claims",
+   "Applies",
+   "1938-03-21",
+   "Partly met",
+   "Current"
+  ],
+  "US-EEO / SYS-002": [
+   "Employment selection must not discriminate",
+   "Applies",
+   "1965-07-02",
+   "Partly met",
+   "Current"
+  ],
+  "CA-ADMT / SYS-002": [
+   "Automated decision notice, opt-out and access",
+   "Needs confirmation",
+   "2027-01-01",
+   "Confirm scope first",
+   "Current"
+  ],
+  "CA-RISK / SYS-002": [
+   "Privacy risk assessments",
+   "Applies",
+   "2026-01-01",
+   "Partly met",
+   "Current"
+  ],
+  "CA-CYBER / SYS-001": [
+   "Annual cybersecurity audit",
+   "Needs confirmation",
+   "2028-04-01",
+   "Confirm scope first",
+   "Current"
+  ],
+  "CA-CYBER / SYS-002": [
+   "Annual cybersecurity audit",
+   "Needs confirmation",
+   "2028-04-01",
+   "Confirm scope first",
+   "Current"
+  ],
+  "CA-CYBER / SYS-004": [
+   "Annual cybersecurity audit",
+   "Needs confirmation",
+   "2028-04-01",
+   "Confirm scope first",
+   "Current"
+  ],
+  "CA-CRD / SYS-002": [
+   "Employment automated-decision rules and records",
+   "Applies",
+   "2025-10-01",
+   "Not met",
+   "Current"
+  ],
+  "CO-ADMT-DEV / SYS-002": [
+   "Documentation for deployers of covered ADMT",
+   "Applies",
+   "2027-01-01",
+   "Partly met",
+   "Current"
+  ],
+  "CO-ADMT-DEP / SYS-002": [
+   "Notice, adverse-outcome explanation and human review",
+   "Applies",
+   "2027-01-01",
+   "Partly met",
+   "Current"
+  ],
+  "CO-CHATBOT / SYS-001": [
+   "Conversational AI disclosure and minor safeguards",
+   "Applies",
+   "2027-01-01",
+   "Partly met",
+   "Current"
+  ],
+  "IL-HB3773 / SYS-002": [
+   "Notice and non-discrimination for AI in employment",
+   "Applies",
+   "2026-01-01",
+   "Partly met",
+   "Current"
+  ],
+  "NYC-LL144 / SYS-002": [
+   "Independent bias audit and candidate notice",
+   "Applies",
+   "2023-07-05",
+   "Partly met",
+   "Current"
+  ],
+  "CT-SB5 / SYS-002": [
+   "Notice of automated employment decision technology",
+   "Applies",
+   "2027-10-01",
+   "Partly met",
+   "Current"
+  ],
+  "TX-TRAIGA / SYS-001": [
+   "No intentionally harmful or discriminatory AI",
+   "Applies",
+   "2026-01-01",
+   "Partly met",
+   "Current"
+  ],
+  "TX-TRAIGA / SYS-002": [
+   "No intentionally harmful or discriminatory AI",
+   "Applies",
+   "2026-01-01",
+   "Partly met",
+   "Current"
+  ],
+  "TX-TRAIGA / SYS-003": [
+   "No intentionally harmful or discriminatory AI",
+   "Applies",
+   "2026-01-01",
+   "Partly met",
+   "Current"
+  ],
+  "TX-TRAIGA / SYS-004": [
+   "No intentionally harmful or discriminatory AI",
+   "Applies",
+   "2026-01-01",
+   "Partly met",
+   "Current"
+  ]
+ },
+ "findings": {
+  "FND-21": [
+   "Record retention for AI decisions",
+   "High",
+   "Open"
+  ],
+  "FND-24": [
+   "Explanation, appeal and human review",
+   "High",
+   "Open"
+  ],
+  "FND-15": [
+   "Bias and fairness testing",
+   "High",
+   "Open"
+  ],
+  "FND-20": [
+   "Marking of AI-generated content",
+   "High",
+   "Open"
+  ],
+  "FND-23": [
+   "AI incident response",
+   "High",
+   "Open"
+  ],
+  "FND-28": [
+   "Independent AI audit",
+   "High",
+   "Open"
+  ],
+  "FND-33": [
+   "Isolation of agent tools, memory and messages",
+   "High",
+   "Open"
+  ],
+  "FND-12": [
+   "AI logging and traceability",
+   "Medium",
+   "Open"
+  ],
+  "FND-13": [
+   "Meaningful human oversight",
+   "Medium",
+   "Open"
+  ],
+  "FND-17": [
+   "System documentation",
+   "Medium",
+   "Open"
+  ],
+  "FND-19": [
+   "Transparency notices",
+   "Medium",
+   "In progress"
+  ],
+  "FND-30": [
+   "Safe responses in chat systems",
+   "Medium",
+   "Open"
+  ],
+  "FND-04": [
+   "AI literacy and role training",
+   "Medium",
+   "Open"
+  ],
+  "FND-06": [
+   "Use-case intake and prohibited-use screening",
+   "Medium",
+   "Open"
+  ],
+  "FND-07": [
+   "AI impact assessment",
+   "Medium",
+   "In progress"
+  ],
+  "FND-09": [
+   "Privacy by design for AI",
+   "Medium",
+   "Open"
+  ],
+  "FND-10": [
+   "Data quality and provenance",
+   "Medium",
+   "Open"
+  ],
+  "FND-14": [
+   "AI security testing and red teaming",
+   "Medium",
+   "Open"
+  ],
+  "FND-18": [
+   "Accuracy and output validation",
+   "Medium",
+   "Open"
+  ],
+  "FND-26": [
+   "AI contract safeguards",
+   "Medium",
+   "Open"
+  ],
+  "FND-27": [
+   "Vendor change and exit plan",
+   "Medium",
+   "Open"
+  ],
+  "FND-31": [
+   "Agent identity and least privilege",
+   "Medium",
+   "Open"
+  ],
+  "FND-32": [
+   "Agent action approval and kill switch",
+   "Medium",
+   "Open"
+  ],
+  "FND-08": [
+   "Raising concerns about AI",
+   "Low",
+   "Open"
+  ],
+  "FND-22": [
+   "Production monitoring",
+   "Low",
+   "Open"
+  ]
+ },
+ "risks": {
+  "RSK-004-13": [
+   "Agent performs an unauthorised or harmful action",
+   "High"
+  ],
+  "RSK-002-05": [
+   "Human review becomes a rubber stamp",
+   "High"
+  ],
+  "RSK-004-01": [
+   "Prompt injection changes system behaviour",
+   "High"
+  ],
+  "RSK-002-03": [
+   "Discriminatory outcomes",
+   "High"
+  ],
+  "RSK-001-12": [
+   "Incident cannot be investigated or reported on time",
+   "High"
+  ],
+  "RSK-002-12": [
+   "Incident cannot be investigated or reported on time",
+   "High"
+  ],
+  "RSK-004-12": [
+   "Incident cannot be investigated or reported on time",
+   "High"
+  ],
+  "RSK-002-06": [
+   "Affected people are not told or cannot contest",
+   "Medium"
+  ],
+  "RSK-004-14": [
+   "Agent credentials or privileges are abused",
+   "Medium"
+  ],
+  "RSK-002-07": [
+   "System is misclassified or non-compliant",
+   "Medium"
+  ],
+  "RSK-002-02": [
+   "Confidential or personal data leaks through AI",
+   "Medium"
+  ],
+  "RSK-003-12": [
+   "Incident cannot be investigated or reported on time",
+   "Medium"
+  ],
+  "RSK-001-01": [
+   "Prompt injection changes system behaviour",
+   "Medium"
+  ],
+  "RSK-003-01": [
+   "Prompt injection changes system behaviour",
+   "Medium"
+  ],
+  "RSK-004-15": [
+   "Agent failure cascades across systems",
+   "Medium"
+  ],
+  "RSK-001-20": [
+   "AI-generated content is not identified",
+   "Medium"
+  ],
+  "RSK-001-02": [
+   "Confidential or personal data leaks through AI",
+   "Medium"
+  ],
+  "RSK-001-04": [
+   "Inaccurate or fabricated output is relied on",
+   "Medium"
+  ],
+  "RSK-003-02": [
+   "Confidential or personal data leaks through AI",
+   "Medium"
+  ],
+  "RSK-003-04": [
+   "Inaccurate or fabricated output is relied on",
+   "Medium"
+  ],
+  "RSK-003-16": [
+   "Generated code introduces vulnerabilities or licence issues",
+   "Medium"
+  ],
+  "RSK-004-02": [
+   "Confidential or personal data leaks through AI",
+   "Medium"
+  ],
+  "RSK-004-04": [
+   "Inaccurate or fabricated output is relied on",
+   "Medium"
+  ],
+  "RSK-001-06": [
+   "Affected people are not told or cannot contest",
+   "Medium"
+  ],
+  "RSK-001-08": [
+   "Model vendor changes, fails or exits",
+   "Medium"
+  ],
+  "RSK-002-08": [
+   "Model vendor changes, fails or exits",
+   "Medium"
+  ],
+  "RSK-003-08": [
+   "Model vendor changes, fails or exits",
+   "Medium"
+  ],
+  "RSK-004-08": [
+   "Model vendor changes, fails or exits",
+   "Medium"
+  ],
+  "RSK-001-10": [
+   "Training or retrieval data is poisoned",
+   "Medium"
+  ],
+  "RSK-001-17": [
+   "Unsafe conversation with a vulnerable user",
+   "Medium"
+  ],
+  "RSK-002-10": [
+   "Training or retrieval data is poisoned",
+   "Medium"
+  ],
+  "RSK-004-10": [
+   "Training or retrieval data is poisoned",
+   "Medium"
+  ],
+  "RSK-002-11": [
+   "Performance drifts after release",
+   "Medium"
+  ],
+  "RSK-002-19": [
+   "No one is accountable for the system",
+   "Low"
+  ],
+  "RSK-004-09": [
+   "Compromised model, library or plug-in",
+   "Low"
+  ],
+  "RSK-001-11": [
+   "Performance drifts after release",
+   "Low"
+  ],
+  "RSK-003-11": [
+   "Performance drifts after release",
+   "Low"
+  ],
+  "RSK-004-11": [
+   "Performance drifts after release",
+   "Low"
+  ],
+  "RSK-001-09": [
+   "Compromised model, library or plug-in",
+   "Low"
+  ],
+  "RSK-002-09": [
+   "Compromised model, library or plug-in",
+   "Low"
+  ],
+  "RSK-003-09": [
+   "Compromised model, library or plug-in",
+   "Low"
+  ],
+  "RSK-001-19": [
+   "No one is accountable for the system",
+   "Low"
+  ],
+  "RSK-003-19": [
+   "No one is accountable for the system",
+   "Low"
+  ],
+  "RSK-004-19": [
+   "No one is accountable for the system",
+   "Low"
+  ],
+  "RSK-001-18": [
+   "Uncontrolled use or cost",
+   "Low"
+  ],
+  "RSK-003-18": [
+   "Uncontrolled use or cost",
+   "Low"
+  ],
+  "RSK-004-18": [
+   "Uncontrolled use or cost",
+   "Low"
+  ]
+ },
+ "files": {
+  "01_AI_Governance_Policy.docx": "977eb7a0633ca261f1b9a56e0f4dc1c4cc757f0ae6b0f2b9ba02228b0c44c8b4",
+  "02_AI_GRC_Workbook.xlsx": "5400ba970ed278189e564ae0e15ad63e59fd513621e447d479d0d8ddc8c0ccb1",
+  "03_AI_Impact_Assessment_SYS-002.docx": "8cb8e2ad39edb148a73e11a427f88f67a7e535486d8bc271cf4b7755f5b6b66a",
+  "03_AI_Impact_Assessment_SYS-004.docx": "17bf91bc1e6ba86b5c22a12ca76c6d726a4307b99015f68b6c7e0d46417d335b",
+  "04_Third_Party_AI_Risk_Assessment.docx": "bb8956266756462da19795bdd6f50d3579f11be8c76fe0ed80758296cc6e2ef7",
+  "05_AI_Incident_Response_Plan.docx": "cbecfdc089be9f6d213eb64004b880c048fcb2a98131b8974f6bd41338599b28",
+  "06_AI_Audit_Report.docx": "f31720bfc49694caf214fe069c191a60e21906fe19b812c96341b8ce565fc9c4",
+  "07_AI_Security_Test_Plan.docx": "282c9b696a4c945ebb3b5c4544a75d3f7732841d4ba76d0c8c6b9cd1efab0ec0",
+  "08_Agentic_AI_Standard.docx": "819cfc36235915f0c40a2e2f9b04c1fc56d7ba066d18709113a72724ff9c22e4",
+  "09_Board_Memo.docx": "b23bfcc163e588f6574ae3e0183326137dabfb41134a8e29d47431fccfe30934",
+  "10_AI_Risk_Dashboard.html": "928acba832ee52c569df96fa9cb2102d3b895903e8fae53ed36943fcd8c385bd"
+ }
+}

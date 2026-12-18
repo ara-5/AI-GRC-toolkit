@@ -1,0 +1,42 @@
+# Risk library. likelihood and impact are inherent scores from 1 to 5.
+# raise_impact: adds 1 to impact (maximum 5) when that flag is true.
+- {id: R01, title: Prompt injection changes system behaviour, category: Security, when: generative, likelihood: 4, impact: 3, raise_impact: agentic, controls: [CTL-14, CTL-18, CTL-33],
+   cause: "Hostile instructions arrive in user input or retrieved content", consequence: "Data disclosure, unsafe output or unauthorised action"}
+- {id: R02, title: Confidential or personal data leaks through AI, category: Privacy, when: personal_data or confidential_data, likelihood: 3, impact: 4, raise_impact: special_category, controls: [CTL-09, CTL-11, CTL-26],
+   cause: "Data placed in prompts, logs, outputs or vendor training", consequence: "Breach notification, fines and loss of trust"}
+- {id: R03, title: Discriminatory outcomes, category: Fairness, when: consequential, likelihood: 3, impact: 4, raise_impact: material_influence, controls: [CTL-10, CTL-13, CTL-15],
+   cause: "Biased data, proxy features or uneven error rates", consequence: "Harm to individuals, legal claims and regulator action"}
+- {id: R04, title: Inaccurate or fabricated output is relied on, category: Quality, when: generative, likelihood: 4, impact: 3, raise_impact: consequential, controls: [CTL-13, CTL-16, CTL-18],
+   cause: "Model error, missing grounding or stale sources", consequence: "Wrong advice, rework, complaints or liability"}
+- {id: R05, title: Human review becomes a rubber stamp, category: Oversight, when: consequential, likelihood: 4, impact: 4, controls: [CTL-04, CTL-13, CTL-24],
+   cause: "Automation bias, workload or unclear authority", consequence: "Unlawful automated decisions and undetected errors"}
+- {id: R06, title: Affected people are not told or cannot contest, category: Legal, when: consequential or human_facing, likelihood: 3, impact: 3, raise_impact: consequential, controls: [CTL-19, CTL-24],
+   cause: "Missing notices, explanations or appeal route", consequence: "Breach of transparency duties and unfair treatment"}
+- {id: R07, title: System is misclassified or non-compliant, category: Legal, when: consequential, likelihood: 3, impact: 4, raise_impact: high_risk, controls: [CTL-05, CTL-06, CTL-07, CTL-17],
+   cause: "Classification not documented or law changes unnoticed", consequence: "Enforcement, forced withdrawal or lost sales"}
+- {id: R08, title: "Model vendor changes, fails or exits", category: Third party, when: third_party, likelihood: 3, impact: 3, controls: [CTL-22, CTL-25, CTL-27],
+   cause: "Silent model update, outage, price change or insolvency", consequence: "Degraded quality or service interruption"}
+- {id: R09, title: "Compromised model, library or plug-in", category: Security, when: third_party, likelihood: 2, impact: 4, raise_impact: agentic, controls: [CTL-14, CTL-25, CTL-29],
+   cause: "Tampered package, model file or tool server", consequence: "Backdoor, data theft or malicious output"}
+- {id: R10, title: Training or retrieval data is poisoned, category: Security, when: trains_on_personal_data or retrieval, likelihood: 2, impact: 4, controls: [CTL-10, CTL-14, CTL-22],
+   cause: "Untrusted or manipulated data enters the pipeline", consequence: "Biased, wrong or attacker-chosen behaviour"}
+- {id: R11, title: Performance drifts after release, category: Quality, when: production, likelihood: 3, impact: 3, raise_impact: consequential, controls: [CTL-16, CTL-22, CTL-29],
+   cause: "Changing inputs, users or model versions", consequence: "Errors grow without being noticed"}
+- {id: R12, title: Incident cannot be investigated or reported on time, category: Operations, when: production, likelihood: 3, impact: 3, raise_impact: personal_data, controls: [CTL-12, CTL-21, CTL-23],
+   cause: "Missing logs, unclear escalation or unknown deadlines", consequence: "Missed legal deadlines and repeat incidents"}
+- {id: R13, title: Agent performs an unauthorised or harmful action, category: Agent, when: agentic, likelihood: 4, impact: 5, controls: [CTL-31, CTL-32, CTL-33],
+   cause: "Goal hijack, tool misuse or ambiguous instructions", consequence: "Financial loss, data change or external harm"}
+- {id: R14, title: Agent credentials or privileges are abused, category: Agent, when: agentic, likelihood: 3, impact: 5, controls: [CTL-12, CTL-14, CTL-31],
+   cause: "Shared accounts, broad access or stored secrets", consequence: "Attacker moves through connected systems"}
+- {id: R15, title: Agent failure cascades across systems, category: Agent, when: agentic, likelihood: 2, impact: 5, controls: [CTL-22, CTL-32, CTL-33],
+   cause: "Looping, chained agents or poisoned memory", consequence: "Widespread wrong actions before detection"}
+- {id: R16, title: Generated code introduces vulnerabilities or licence issues, category: Security, when: code_generation, likelihood: 4, impact: 3, controls: [CTL-04, CTL-16, CTL-18],
+   cause: "Insecure or copied code accepted without review", consequence: "Exploitable software or intellectual property claims"}
+- {id: R17, title: Unsafe conversation with a vulnerable user, category: Safety, when: human_facing, likelihood: 2, impact: 4, controls: [CTL-18, CTL-22, CTL-30],
+   cause: "Crisis, minor or out-of-scope topic handled badly", consequence: "Personal harm and reputational damage"}
+- {id: R18, title: Uncontrolled use or cost, category: Operations, when: generative, likelihood: 3, impact: 2, controls: [CTL-01, CTL-02, CTL-22],
+   cause: "Abuse, loops or unapproved AI tools", consequence: "Budget overrun and unmanaged exposure"}
+- {id: R19, title: No one is accountable for the system, category: Governance, when: any_system, likelihood: 2, impact: 3, raise_impact: consequential, controls: [CTL-02, CTL-03, CTL-28],
+   cause: "Owner leaves or role never assigned", consequence: "Risks and findings are left open"}
+- {id: R20, title: AI-generated content is not identified, category: Legal, when: generates_content and eu, likelihood: 3, impact: 3, controls: [CTL-19, CTL-20],
+   cause: "No marking or disclosure design", consequence: "Breach of EU transparency duties"}

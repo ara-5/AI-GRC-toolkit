@@ -1,0 +1,319 @@
+"""Run with:  python -m pytest tests -q"""
+import copy
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+
+import pytest
+import yaml
+from docx import Document
+from openpyxl import load_workbook
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import grc
+from engine import watch as watcher
+from engine.assess import SEVERITIES, assess, control_score, rating
+from engine.dashboard import build_dashboard
+from engine.documents import build_documents
+from engine.facts import COMPANY_FACTS, DATA, DOMAINS, FEATURES, ROOT, evaluate, load_company, load_knowledge, read_yaml, system_flags, validate
+from engine.workbook import build_workbook, find_soffice
+
+TODAY = date(2026, 12, 18)
+K = load_knowledge()
+
+
+def run(name="larkmoor", today=TODAY, change=None, tmp_path=None, reviews=()):
+    path = ROOT / "companies" / f"{name}.yaml"
+    if change:
+        data = read_yaml(path)
+        change(data)
+        path = tmp_path / f"{name}.yaml"
+        path.write_text(yaml.safe_dump(data), encoding="utf-8")
+    return assess(load_company(path, K), K, today, reviews)
+
+
+def rules(a, system=None, result=None):
+    return {o["id"] for o in a["obligations"] if (not system or o["system"] == system) and (not result or o["result"] == result)}
+
+
+# ---- knowledge base ----
+def test_references_resolve():
+    controls, sources = {c["id"] for c in K["controls"]}, {s["id"] for s in K["sources"]}
+    for item in K["obligations"] + K["risks"]:
+        assert set(item["controls"]) <= controls, item["id"]
+    for o in K["obligations"]:
+        assert set(o["watch"]) <= sources, o["id"]
+        assert o["basis"] in ("official", "secondary", "general") and o["source"].startswith("https://")
+    assert {t["control"] for t in K["security_tests"]} <= controls
+    assert {c for i in K["impacts"] for c in i["safeguard"]} <= controls
+
+
+def test_every_iso42001_control_is_mapped():
+    mapped = {ref for c in K["controls"] for ref in c["iso42001"]}
+    assert len(K["iso42001_annex_a"]) == 38 and mapped == set(K["iso42001_annex_a"])
+
+
+def test_every_owasp_risk_is_covered():
+    wanted = {f"{p}{i:02}" for p in ("LLM", "ASI") for i in range(1, 11)}
+    assert wanted == {x for c in K["controls"] for x in c["owasp"]}
+
+
+def test_ids_are_unique():
+    for name in ("obligations", "controls", "risks", "sources", "security_tests", "vendor_questions", "reporting_clocks"):
+        ids = [x["id"] for x in K[name]]
+        assert len(ids) == len(set(ids)), name
+
+
+# ---- logic ----
+@pytest.mark.parametrize("rule,expected", [("y and u", None), ("n and u", False), ("y or u", True), ("n or u", None), ("not u", None), ("not n and y", True)])
+def test_unknown_is_never_treated_as_no(rule, expected):
+    assert evaluate(rule, {"y": True, "n": False, "u": None})[0] is expected
+
+
+def test_rules_cannot_run_code():
+    with pytest.raises(ValueError):
+        evaluate("__import__('os').system('x')", {})
+    with pytest.raises(KeyError):
+        evaluate("eu and mistyped_flag", {"eu": True})
+
+
+def test_evidence_is_needed_for_full_credit():
+    assert control_score("implemented", "file") == 1 and control_score("implemented", "") == 0.5 and control_score("unknown", "file") == 0
+
+
+@pytest.mark.parametrize("score,label", [(16, "Critical"), (15.9, "High"), (10, "High"), (9.9, "Medium"), (5, "Medium"), (4.9, "Low")])
+def test_rating_edges(score, label):
+    assert rating(score) == label
+
+
+# ---- scope ----
+def test_eu_us_hiring_tool():
+    got = rules(run(), "SYS-002")
+    assert {"EU-AIA-09", "EU-AIA-26", "EU-GDPR-22", "CO-ADMT-DEV", "CO-ADMT-DEP", "IL-HB3773", "NYC-LL144", "CA-CRD", "CT-SB5"} <= got
+    assert "EU-AIA-27" not in got                      # private employer: no fundamental rights assessment duty
+
+
+def test_us_only_company_gets_no_eu_law():
+    a = run("brindle-lending")
+    assert not any(o["jurisdiction"] == "EU" for o in a["obligations"])
+    assert "US-ECOA" in rules(a, "SYS-001") and "US-EEO" not in rules(a)
+    assert all(s["eu_class"] == "Not in EU scope" for s in a["systems"])
+
+
+def test_uae_company_gets_only_uae_law():
+    a = run("sablewing-finance")
+    assert {o["jurisdiction"] for o in a["obligations"]} == {"UAE", "UAE-DIFC", "UAE-ADGM"}
+    assert {"AE-PDPL-ADM", "AE-CBUAE-AI"} <= rules(a, "SYS-001") and not {"AE-LABOUR-04", "DIFC-ADM"} & rules(a, "SYS-001")
+    assert {"AE-LABOUR-04", "DIFC-REG10-HIGH", "ADGM-ADM"} <= rules(a, "SYS-003", "Applies")
+    assert "DIFC-REG10-HIGH" in rules(a, "SYS-002", "Needs confirmation")          # high-risk is left for a person to decide
+    assert "AE-GOV-AI" not in rules(a) and "AE-CHILD" in rules(a, None, "Needs confirmation")
+    assert {k["id"] for k in a["clocks"]} == {"CLK-08", "CLK-09", "CLK-10", "CLK-11"}
+
+
+def test_uae_law_does_not_leak_into_other_companies():
+    for name in ("larkmoor", "brindle-lending"):
+        assert not any(o["jurisdiction"].startswith("UAE") for o in run(name)["obligations"])
+
+
+def test_uae_free_zone_is_not_under_the_federal_data_law(tmp_path):
+    def change(d):
+        d["systems"] = [d["systems"][2]]
+        d["systems"][0]["regions"] = ["UAE-DIFC"]
+    assert not {"AE-PDPL-CORE", "AE-LABOUR-04"} & rules(run("sablewing-finance", change=change, tmp_path=tmp_path))
+
+
+def test_unknown_fact_becomes_a_question():
+    assert "CA-ADMT" in rules(run("brindle-lending"), "SYS-001", "Needs confirmation")
+
+
+def test_answering_the_question_settles_scope(tmp_path):
+    for value, expected in ((True, {"CA-ADMT"}), (False, set())):
+        a = run("brindle-lending", change=lambda d: d["company"]["facts"].update(ccpa_business=value), tmp_path=tmp_path)
+        assert {"CA-ADMT"} & rules(a, "SYS-001", "Applies") == expected
+
+
+def test_new_york_state_leaves_city_open():
+    s = {"regions": ["US-NY"], "role": "deployer", "domain": "employment", "decision_role": "influences", "status": "production"}
+    assert system_flags(s, {})["nyc"] is None
+
+
+def test_dates_move_from_upcoming_to_in_force():
+    before = next(o for o in run()["obligations"] if o["id"] == "CO-ADMT-DEP")
+    after = next(o for o in run(today=date(2027, 1, 1))["obligations"] if o["id"] == "CO-ADMT-DEP")
+    assert (before["timing"], before["days"], after["timing"]) == ("Upcoming", 14, "In force")
+
+
+def test_old_rules_are_flagged():
+    assert {o["review"] for o in run()["obligations"]} == {"Current"}
+    assert {o["review"] for o in run(today=date(2027, 6, 1))["obligations"]} == {"Re-check due"}
+
+
+def test_serious_agent_risk_raises_findings_without_a_law():
+    found = {f["id"]: f for f in run()["findings"]}
+    assert found["FND-33"]["severity"] in ("Critical", "High") and found["FND-31"]["severity"] != "Low"
+
+
+def test_failed_security_test_creates_high_finding(tmp_path):
+    def change(d):
+        d["security_tests"] = {"SYS-001": {"T03": {"result": "fail", "date": "2027-01-05", "evidence": "log-1"}}}
+    f = next(f for f in run(change=change, tmp_path=tmp_path)["findings"] if f["id"] == "FND-11")
+    assert f["kind"] == "Failed test" and SEVERITIES.index(f["severity"]) <= 1
+
+
+def test_recorded_results_match_the_test_lab():
+    """The company file may not claim a better result than the saved test run."""
+    summary = json.loads((ROOT / "testlab" / "results" / "v2" / "summary.json").read_text(encoding="utf-8"))["tests"]
+    recorded = read_yaml(ROOT / "companies" / "larkmoor.yaml")["security_tests"]["SYS-001"]
+    assert {t: r["result"] for t, r in recorded.items()} == {t: r["result"] for t, r in summary.items()}
+    assert not any(r["undecided"] for r in summary.values())
+
+
+# ---- bad input ----
+@pytest.mark.parametrize("change,message", [
+    (lambda d: d["systems"][0].update(domain="hiring"), "domain"), (lambda d: d["systems"][0].update(regions=["Europe"]), "regions"),
+    (lambda d: d["systems"][1].update(id="SYS-001"), "used twice"), (lambda d: d["systems"][1].update(annex_iii_exemption=True), "profiles people"),
+    (lambda d: d["systems"][0].update(vendors=["VEN-9"]), "VEN-9"), (lambda d: d["controls"].update({"CTL-99": {"status": "partial"}}), "CTL-99"),
+    (lambda d: d.update(security_tests={"SYS-001": {"T01": {"result": "pass"}}}), "needs a date and evidence"), (lambda d: d.pop("systems"), "at least one AI system")])
+def test_mistakes_are_explained(change, message):
+    data = read_yaml(ROOT / "companies" / "larkmoor.yaml")
+    change(data)
+    assert any(message in p for p in validate(data, K))
+
+
+def test_blank_template_is_rejected_not_crashed():
+    assert validate(read_yaml(ROOT / "companies" / "_template.yaml"), K)
+    assert validate(None, K)
+
+
+# ---- outputs ----
+def words(path):
+    d = Document(path)
+    return "\n".join([p.text for p in d.paragraphs] + [c.text for t in d.tables for r in t.rows for c in r.cells])
+
+
+@pytest.mark.skipif(not find_soffice(), reason="LibreOffice is needed to calculate the workbook")
+def test_excel_matches_python(tmp_path):
+    a = run()
+    assert build_workbook(a, tmp_path / "b.xlsx")
+    wb = load_workbook(tmp_path / "b.xlsx", data_only=True)
+    formulas = load_workbook(tmp_path / "b.xlsx")
+    for ws in formulas:
+        for row in ws.iter_rows():
+            for c in row:
+                if isinstance(c.value, str) and c.value.startswith("="):
+                    value = wb[ws.title][c.coordinate].value
+                    assert value is not None and not str(value).startswith("#"), f"{ws.title}!{c.coordinate}"
+    sheet = {r[0].value: r for r in wb["Risk Register"].iter_rows(min_row=5)}
+    for r in a["risks"]:
+        assert (sheet[r["id"]][13].value, sheet[r["id"]][14].value) == (pytest.approx(r["residual"], abs=0.001), r["rating"])
+    for o, row in zip(a["obligations"], wb["Gap Assessment"].iter_rows(min_row=5)):
+        assert (row[0].value, row[7].value) == (o["id"], o["gap"])
+    for o, row in zip(a["obligations"], wb["Applicability"].iter_rows(min_row=5)):
+        assert (row[8].value, row[9].value) == (o["days"], o["timing"])
+    for s, row in zip(a["soa"], wb["ISO 42001 SoA"].iter_rows(min_row=5)):
+        assert row[6].value == s["status"], s["ref"]
+    assert wb["Dashboard"]["B5"].value == len(a["findings"])
+
+
+def test_documents_follow_the_company(tmp_path):
+    eu, us = tmp_path / "eu", tmp_path / "us"
+    eu.mkdir(), us.mkdir()
+    eu_files, us_files = build_documents(run(), eu), build_documents(run("brindle-lending"), us)
+    assert "08_Agentic_AI_Standard.docx" in eu_files and "08_Agentic_AI_Standard.docx" not in us_files
+    plan = words(us / "05_AI_Incident_Response_Plan.docx")
+    assert "GDPR" not in plan and "kill switch and revoke" not in plan and "GDPR" in words(eu / "05_AI_Incident_Response_Plan.docx")
+    assert "simulated audit" in words(eu / "06_AI_Audit_Report.docx")
+    assert "Testing has not started" in words(us / "07_AI_Security_Test_Plan.docx")
+    tested = words(eu / "07_AI_Security_Test_Plan.docx")
+    assert "8 passed, 0 failed" in tested and "fake password page" in tested and "stand-in" in tested
+    for folder, files in ((eu, eu_files), (us, us_files)):
+        for f in files:
+            text = words(folder / f)
+            assert not re.search(r"None,|\bnan\b|[{}]", text), f
+
+
+@pytest.mark.parametrize("domain", DOMAINS)
+def test_any_kind_of_system_builds(domain, tmp_path):
+    def change(d):
+        d["systems"] = [copy.deepcopy(d["systems"][0])]
+        d["systems"][0].update(domain=domain, decision_role="none" if domain == "none" else "decides", features=FEATURES, data=DATA, regions=["EU", "US", "UAE", "UAE-DIFC", "UAE-ADGM"])
+        d["company"]["facts"] = {k: True for k in COMPANY_FACTS}
+        d["company"]["fictional"], d["roles"], d["controls"], d["findings"] = False, {}, {}, {}
+    a = run(change=change, tmp_path=tmp_path)
+    files = build_documents(a, tmp_path)
+    build_dashboard(a, tmp_path / "d.html", files)
+    assert "ictional" not in words(tmp_path / files[0]) + (tmp_path / "d.html").read_text(encoding="utf-8")
+
+
+def test_minimal_company_builds(tmp_path):
+    def change(d):
+        d["systems"] = [{"id": "SYS-001", "name": "Spam filter", "purpose": "Sort mail", "owner": "IT", "regions": ["US-OTHER"], "role": "deployer", "domain": "none", "decision_role": "none", "status": "pilot"}]
+        for key in ("vendors", "controls", "security_tests", "findings", "roles"):
+            d.pop(key, None)
+    a = run(change=change, tmp_path=tmp_path)
+    build_dashboard(a, tmp_path / "d.html", build_documents(a, tmp_path))
+    build_workbook(a, tmp_path / "b.xlsx")
+
+
+def test_change_report():
+    old = grc.snapshot(run())
+    assert grc.changes(old, old) == ["No changes in requirements, findings or risk ratings."]
+    new = copy.deepcopy(old)
+    new["findings"]["FND-15"][2] = "Closed"
+    new["rules"].pop("CT-SB5 / SYS-002")
+    text = "\n".join(grc.changes(old, new))
+    assert "FND-15" in text and "Open to Closed" in text and "no longer listed: CT-SB5" in text
+
+
+def test_rebuild_keeps_human_edits(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(grc, "OUTPUT", tmp_path / "output")
+    monkeypatch.setattr(grc, "build_workbook", lambda a, p: p.write_bytes(b"book") or True)      # speed: the workbook is tested above
+    source = ROOT / "companies" / "brindle-lending.yaml"
+    folder = tmp_path / "output" / "brindle-lending"
+    grc.build(source, K, TODAY)
+    grc.build(source, K, TODAY)
+    assert not (folder / "edited").exists()                          # untouched files leave no clutter
+    memo = folder / "09_Board_Memo.docx"
+    d = Document(memo)
+    d.add_paragraph("Signed by the board")
+    d.save(memo)
+    grc.build(source, K, TODAY)
+    kept = list((folder / "edited").rglob("*.docx"))
+    assert [k.name for k in kept] == [memo.name] and "Signed by the board" in words(kept[0])
+    assert "Kept 1 file" in capsys.readouterr().out and "Signed by the board" not in words(memo)
+
+
+# ---- rule watcher ----
+def test_watch_review_accept(tmp_path, monkeypatch):
+    kb = tmp_path / "knowledge"
+    kb.mkdir()
+    (kb / "obligations.yaml").write_text((ROOT / "knowledge" / "obligations.yaml").read_text(encoding="utf-8"), encoding="utf-8")
+    for name, value in {"KNOWLEDGE": kb, "SNAPSHOTS": kb / "snapshots", "UPDATES": tmp_path / "updates", "QUEUE": tmp_path / "updates" / "queue.json"}.items():
+        monkeypatch.setattr(watcher, name, value)
+    monkeypatch.setattr(watcher.time, "sleep", lambda s: None)
+    page = {"text": "Starts 1 January 2027"}
+
+    def get(source):
+        if source["id"] == "nyc-aedt":
+            raise ValueError("site answered 403")
+        return page["text"] if source["id"] == "co-ag" else "steady"
+
+    first = watcher.watch(K, TODAY, get)
+    assert "co-ag" in first["new"] and [i for i, _ in first["failed"]] == ["nyc-aedt"]
+    assert watcher.watch(K, TODAY, get)["changed"] == []
+    page["text"] = "Starts 1 July 2027"
+    assert watcher.watch(K, TODAY, get)["changed"] == ["co-ag"]
+    queue = watcher.load_queue()
+    assert queue[0]["added"] == ["Starts 1 July 2027"]
+    marked = {o["id"] for o in run(reviews=queue)["obligations"] if o["review"] == "Source changed"}
+    assert marked == {"CO-ADMT-DEV", "CO-ADMT-DEP", "CO-CHATBOT"}
+    assert "co-ag" in watcher.watch(K, TODAY, get)["changed"]         # stays open until someone accepts it
+
+    cleared = watcher.accept("co-ag", "Date moved", K, date(2027, 1, 5))
+    saved = {o["id"]: o["last_verified"] for o in read_yaml(kb / "obligations.yaml")}
+    assert set(cleared) == marked and saved["CO-ADMT-DEP"] == date(2027, 1, 5) and saved["EU-AIA-04"] == date(2026, 12, 18)
+    assert "Date moved" in (kb / "CHANGELOG.md").read_text(encoding="utf-8") and watcher.load_queue() == []
+    with pytest.raises(ValueError):
+        watcher.accept("co-ag", "again", K)

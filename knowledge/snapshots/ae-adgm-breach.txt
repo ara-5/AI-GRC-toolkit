@@ -1,0 +1,13 @@
+Personal data breach notifications
+A personal data breach is any confirmed incident in which Personal Data has been lost, accessed and/or disclosed in an unauthorized fashion either accidentally or deliberately.
+Under Article 32 of ADGM’s
+Data Protection Regulations 2021
+, Data Controllers must notify the Office of Data Protection of personal data breaches without undue delay and, where feasible, not later than
+72 hours
+after becoming aware of them.
+Who must report the data breach
+Data Controllers must inform the Office of Data Protection of a data breach. ‘Data Controller’ means any ADGM registered entity that alone or jointly with others determines the purposes and means of the processing of Personal Data. A representative of the Data Controller should make the notification to the ADGM Office of Data Protection on behalf of the Data Controller.
+How to report a data breach
+Reporting data breaches to the Office of Data Protection can be done via
+Online Registry Solution
+.You must have authority over the entity on the system in order to report the breach.

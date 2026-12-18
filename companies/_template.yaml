@@ -1,0 +1,77 @@
+# Fill in this file, then run:  python grc.py build <file name without .yaml>
+# Do not guess. Use null for a company fact you do not know; reports will list it as a question.
+company:
+  name: "COMPANY NAME"
+  fictional: false                # true puts an "illustrative" label on every document
+  industry:
+  headquarters:
+  employees:
+  description:                    # one or two sentences
+  facts:                          # true, false or null
+    ccpa_business: null           # covered by California's privacy law (CCPA)?
+    ccpa_audit_threshold: null    # over the CCPA cybersecurity audit thresholds?
+    sells_data: null              # sells or shares personal data for advertising?
+    public_company: null          # listed on a US exchange?
+    dora_entity: null             # EU-regulated financial entity?
+    nis2_entity: null             # essential or important entity under NIS2?
+    hipaa_entity: null            # US health-care covered entity or business associate?
+    public_service: null          # public body, or private provider of public services?
+    cbuae_licensed: null          # licensed by the Central Bank of the UAE?
+    uae_government_work: null     # UAE federal entity, or entrusted with federal government tasks?
+    uae_digital_platform: null    # digital platform or internet provider under the UAE Child Digital Safety Law?
+
+roles:                            # job titles are enough; leave blank if nobody holds the role
+  executive_sponsor:
+  ai_governance_lead:
+  risk_manager:
+  security_lead:
+  privacy_officer:
+  legal_counsel:
+  engineering_lead:
+  procurement_lead:
+  hr_lead:
+  internal_audit:
+  business_owner:
+
+systems:                          # copy this block for each AI system
+  - id: SYS-001
+    name:
+    purpose:
+    owner:
+    vendors: []                   # vendor ids from the list below, for example [VEN-001]
+    model:
+    role: deployer                # provider (you build or sell it), deployer (you use it) or both
+    regions: []                   # where affected people are: EU, US (all states), or US-CA, US-CO, US-CT, US-IL, US-NY, US-NYC, US-TX, US-OTHER
+                                  # UAE (mainland and ordinary free zones), UAE-DIFC, UAE-ADGM: use these two when the company or the processing is in that zone
+    domain: none                  # employment, credit, education, housing, healthcare, insurance (life or health), public_services,
+                                  # biometric, critical_infrastructure or none
+    decision_role: none           # decides, influences (scores or ranks people), supports (minor help) or none
+    features: []                  # generative, human_facing, public_chatbot, agentic, retrieval, code_generation, generates_content,
+                                  # profiling, trains_on_personal_data, gpai_provider
+    data: []                      # personal, special_category, confidential
+    unknown: []                   # any feature or data type above that you are not sure about
+    data_sources:
+    affected_people:
+    environment:
+    status: production            # production, pilot, planned or retired
+    prohibited_practice: false    # true if it may be a banned practice; get legal advice at once
+    difc_high_risk: null          # only for UAE-DIFC: new technology that raises the risk to people? null = not decided
+    annex_iii_exemption: false    # true only with a documented EU Art. 6(3) assessment
+
+vendors: []
+#  - id: VEN-001
+#    name: Vendor name
+#    service: What they provide
+#    answers: {V01: "yes", V02: partial, V03: "no", V04: unknown}     # questions are in knowledge/vendor_questions.yaml
+
+controls: {}
+#  CTL-01: {status: implemented, evidence: link or file name, tested: 2027-01-15}
+#  CTL-02: {status: partial, evidence: what exists so far}
+#  Control list: knowledge/controls.yaml. Anything left out is reported as "Unknown".
+
+# security_tests_note: one sentence on what was tested, shown in the test report
+security_tests: {}
+#  SYS-001: {T01: {result: pass, date: 2027-01-20, evidence: link or file}}
+
+findings: {}
+#  FND-01: {status: In progress, due: 2027-03-01, note: text}

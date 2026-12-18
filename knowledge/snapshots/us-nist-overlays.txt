@@ -1,0 +1,137 @@
+You are viewing this page in an unauthorized frame window.
+This is a potential security issue, you are being redirected to
+https://csrc.nist.gov
+.
+Official websites use .gov
+A
+.gov
+website belongs to an official government
+organization in the United States.
+Secure .gov websites use HTTPS
+A
+lock
+(
+Lock
+Locked padlock icon
+) or
+https://
+means you’ve safely connected to
+the .gov website. Share sensitive information only on official,
+secure websites.
+Information Technology Laboratory
+Computer Security Resource Center
+Projects
+SP 800-53 Control Overlays for Super Intelligence Systems
+COSIS
+Share to Facebook
+Share to X
+Share to LinkedIn
+Share ia Email
+Project Links
+Overview
+FAQs
+News & Updates
+Events
+Publications
+Overview
+Recent Updates
+December 11, 2026:
+NIST releases drafts of
+NISTIR 8605
+,
+Control Overlays for Securing SI Systems: Methodology and Overview
+and
+NISTIR 8605A
+,
+Control Overlays for Securing SI Systems: Securing Predictive SI Systems
+for public comment. The public comment period is open through
+February 12, 2027
+. Questions and comments should be submitted to
+[email protected]
+using the attached comment templates. NIST plans to release additional volumes in this series in 2027 to address securing generative and agentic systems, as well as controls for secure software development for SI.
+October 20, 2026:
+SP 800-53 Control Overlays for Securing AI Systems (COSAiS) has been renamed to SP 800-53 Control Overlays for Super Intelligence Systems (COSIS) per the September 29, 2026,
+Executive Order on Inaugurating the Era of Super Intelligence.
+Executive departments and agencies shall use "Super Intelligence" and "SI" in place of "Artificial Intelligence" and "AI". Previously issued documents and publications have not been altered.
+January 8, 2026:
+To facilitate discussion at the
+Cyber AI Profile Workshop #2
+on January 14, 2026, an
+annotated outline (discussion draft) of Control Overlays for Securing AI Systems: Using and Fine-Tuning Predictive AI
+is available for review. Feedback is welcomed at the workshop, through ongoing engagement in the
+Control Overlays for SI Systems Slack Collaboration
+, and by email to
+[email protected]
+. Initial feedback on this annotated outline should be submitted by February 13, 2026 to ensure consideration for inclusion in the initial public draft.
+The Control Overlays for Super Intelligence Systems (COSIS), previously The Control Overlays for Securing AI Systems (COSAiS) project, will develop a series of overlays for securing SI systems using the
+NIST Special Publication (SP) 800-53 controls
+. The control overlays will also leverage
+NIST SP 800-218A
+,
+Draft NIST AI 800-1
+, and
+NIST AI 100-2e2025
+.
+The control overlays are an implementation-focused series of guidelines that address use cases involving different types of SI systems and specific SI system components (e.g., training and test data, model weights and configuration settings). The overlays are focused on protecting the confidentiality, integrity, and availability of information and users for each of the following proposed use cases:
+Controls for Securing Generative SI Systems
+Controls for Predictive SI Systems
+Controls for Securing Agentic Systems – Single and Multi-Agent
+Controls for SI Developers
+Collaborate on Slack
+SLACK provides an open community of interest to share ideas and feedback for the development of the control overlays for securing AI systems. The
+NIST Control Overlays for Super Intelligence Systems Slack Collaboration
+page provides information about joining the community and the Code of Conduct.
+Project Links
+Overview
+FAQs
+News & Updates
+Events
+Publications
+Additional Pages
+Control Overlays for SI Systems Slack Collaboration
+COSIS Use Cases (previously COSAiS)
+Contacts
+Overlays
+SI Systems
+[email protected]
+Group
+Security Engineering and Risk Management
+Topics
+Security and Privacy:
+controls
+,
+risk assessment
+Technologies:
+machine learning
+Activities and Products:
+groups
+Related Projects
+Cybersecurity and Privacy Reference Tool
+NIST Risk Management Framework
+OLIR
+Additional Pages
+Control Overlays for SI Systems Slack Collaboration
+COSIS Use Cases (previously COSAiS)
+Contacts
+Overlays
+SI Systems
+[email protected]
+Group
+Security Engineering and Risk Management
+Topics
+Security and Privacy:
+controls
+,
+risk assessment
+Technologies:
+machine learning
+Activities and Products:
+groups
+Related Projects
+Cybersecurity and Privacy Reference Tool
+NIST Risk Management Framework
+OLIR
+Created
+July 10, 2025
+, Updated
+December 14, 2026

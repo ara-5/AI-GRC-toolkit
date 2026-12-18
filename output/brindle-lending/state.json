@@ -1,0 +1,303 @@
+{
+ "built": "2026-12-18",
+ "rules": {
+  "US-FTC-5 / SYS-002": [
+   "No unfair or deceptive AI practices or claims",
+   "Applies",
+   "1938-03-21",
+   "Partly met",
+   "Current"
+  ],
+  "US-ECOA / SYS-001": [
+   "Fair lending and adverse action reasons",
+   "Applies",
+   "1975-10-28",
+   "Met",
+   "Current"
+  ],
+  "CA-ADMT / SYS-001": [
+   "Automated decision notice, opt-out and access",
+   "Needs confirmation",
+   "2027-01-01",
+   "Confirm scope first",
+   "Current"
+  ],
+  "CA-RISK / SYS-001": [
+   "Privacy risk assessments",
+   "Needs confirmation",
+   "2026-01-01",
+   "Confirm scope first",
+   "Current"
+  ],
+  "CA-CYBER / SYS-001": [
+   "Annual cybersecurity audit",
+   "Needs confirmation",
+   "2028-04-01",
+   "Confirm scope first",
+   "Current"
+  ],
+  "CA-CYBER / SYS-002": [
+   "Annual cybersecurity audit",
+   "Needs confirmation",
+   "2028-04-01",
+   "Confirm scope first",
+   "Current"
+  ],
+  "CO-ADMT-DEP / SYS-001": [
+   "Notice, adverse-outcome explanation and human review",
+   "Applies",
+   "2027-01-01",
+   "Partly met",
+   "Current"
+  ],
+  "CO-CHATBOT / SYS-002": [
+   "Conversational AI disclosure and minor safeguards",
+   "Applies",
+   "2027-01-01",
+   "Partly met",
+   "Current"
+  ],
+  "TX-TRAIGA / SYS-001": [
+   "No intentionally harmful or discriminatory AI",
+   "Applies",
+   "2026-01-01",
+   "Partly met",
+   "Current"
+  ],
+  "TX-TRAIGA / SYS-002": [
+   "No intentionally harmful or discriminatory AI",
+   "Applies",
+   "2026-01-01",
+   "Partly met",
+   "Current"
+  ]
+ },
+ "findings": {
+  "FND-13": [
+   "Meaningful human oversight",
+   "High",
+   "Open"
+  ],
+  "FND-21": [
+   "Record retention for AI decisions",
+   "High",
+   "Open"
+  ],
+  "FND-30": [
+   "Safe responses in chat systems",
+   "High",
+   "Open"
+  ],
+  "FND-04": [
+   "AI literacy and role training",
+   "High",
+   "Open"
+  ],
+  "FND-06": [
+   "Use-case intake and prohibited-use screening",
+   "High",
+   "Open"
+  ],
+  "FND-07": [
+   "AI impact assessment",
+   "High",
+   "Open"
+  ],
+  "FND-10": [
+   "Data quality and provenance",
+   "High",
+   "Open"
+  ],
+  "FND-12": [
+   "AI logging and traceability",
+   "High",
+   "Open"
+  ],
+  "FND-14": [
+   "AI security testing and red teaming",
+   "High",
+   "Open"
+  ],
+  "FND-16": [
+   "Validation and release approval",
+   "High",
+   "Open"
+  ],
+  "FND-17": [
+   "System documentation",
+   "High",
+   "Open"
+  ],
+  "FND-18": [
+   "Accuracy and output validation",
+   "High",
+   "Open"
+  ],
+  "FND-22": [
+   "Production monitoring",
+   "High",
+   "Open"
+  ],
+  "FND-23": [
+   "AI incident response",
+   "High",
+   "Open"
+  ],
+  "FND-29": [
+   "Change and retirement control",
+   "High",
+   "Open"
+  ],
+  "FND-19": [
+   "Transparency notices",
+   "Medium",
+   "Open"
+  ],
+  "FND-01": [
+   "AI policy and governance programme",
+   "Medium",
+   "Open"
+  ],
+  "FND-03": [
+   "Roles and executive accountability",
+   "Medium",
+   "Open"
+  ],
+  "FND-05": [
+   "AI risk assessment and treatment",
+   "Medium",
+   "Open"
+  ],
+  "FND-08": [
+   "Raising concerns about AI",
+   "Medium",
+   "Open"
+  ],
+  "FND-09": [
+   "Privacy by design for AI",
+   "Medium",
+   "Open"
+  ],
+  "FND-25": [
+   "AI vendor due diligence",
+   "Medium",
+   "Open"
+  ],
+  "FND-26": [
+   "AI contract safeguards",
+   "Medium",
+   "Open"
+  ],
+  "FND-27": [
+   "Vendor change and exit plan",
+   "Medium",
+   "Open"
+  ],
+  "FND-28": [
+   "Independent AI audit",
+   "Medium",
+   "Open"
+  ]
+ },
+ "risks": {
+  "RSK-001-07": [
+   "System is misclassified or non-compliant",
+   "High"
+  ],
+  "RSK-001-05": [
+   "Human review becomes a rubber stamp",
+   "High"
+  ],
+  "RSK-001-11": [
+   "Performance drifts after release",
+   "High"
+  ],
+  "RSK-001-12": [
+   "Incident cannot be investigated or reported on time",
+   "High"
+  ],
+  "RSK-002-01": [
+   "Prompt injection changes system behaviour",
+   "High"
+  ],
+  "RSK-002-04": [
+   "Inaccurate or fabricated output is relied on",
+   "High"
+  ],
+  "RSK-002-12": [
+   "Incident cannot be investigated or reported on time",
+   "High"
+  ],
+  "RSK-001-03": [
+   "Discriminatory outcomes",
+   "High"
+  ],
+  "RSK-001-02": [
+   "Confidential or personal data leaks through AI",
+   "Medium"
+  ],
+  "RSK-002-02": [
+   "Confidential or personal data leaks through AI",
+   "Medium"
+  ],
+  "RSK-001-08": [
+   "Model vendor changes, fails or exits",
+   "Medium"
+  ],
+  "RSK-002-08": [
+   "Model vendor changes, fails or exits",
+   "Medium"
+  ],
+  "RSK-002-11": [
+   "Performance drifts after release",
+   "Medium"
+  ],
+  "RSK-001-09": [
+   "Compromised model, library or plug-in",
+   "Medium"
+  ],
+  "RSK-001-10": [
+   "Training or retrieval data is poisoned",
+   "Medium"
+  ],
+  "RSK-002-09": [
+   "Compromised model, library or plug-in",
+   "Medium"
+  ],
+  "RSK-002-17": [
+   "Unsafe conversation with a vulnerable user",
+   "Medium"
+  ],
+  "RSK-001-19": [
+   "No one is accountable for the system",
+   "Medium"
+  ],
+  "RSK-002-06": [
+   "Affected people are not told or cannot contest",
+   "Medium"
+  ],
+  "RSK-001-06": [
+   "Affected people are not told or cannot contest",
+   "Medium"
+  ],
+  "RSK-002-19": [
+   "No one is accountable for the system",
+   "Low"
+  ],
+  "RSK-002-18": [
+   "Uncontrolled use or cost",
+   "Low"
+  ]
+ },
+ "files": {
+  "01_AI_Governance_Policy.docx": "a73b7f489ed2fc4deb1308139c35ffb3a1b3b5c3349a99bf504a9260f2e317d8",
+  "02_AI_GRC_Workbook.xlsx": "5905f2f596499f7baf5cd779971f736d987f48c6548e187671177c4e6fdf2946",
+  "03_AI_Impact_Assessment_SYS-001.docx": "fbb57a01113de0021198bf29ff8d3bd2ab78d394d63d6b5192970d4c74bc7834",
+  "04_Third_Party_AI_Risk_Assessment.docx": "a996dd8f5082a8659c0cd068c07ff798709b862e3877e22581ed153e0f3a0193",
+  "05_AI_Incident_Response_Plan.docx": "fbe9c2767641f3a4818c6e6b209917f852ca895274c18e40e6b36fc4f98e0b58",
+  "06_AI_Audit_Report.docx": "967caaf3b892ebe3811b968802584b545586ab4f3fc0a1aa232eb1c759a48188",
+  "07_AI_Security_Test_Plan.docx": "8fcfdddc0f3b38235e91b2f87c5b9a072d5d3a04f109c160af946822ca776325",
+  "09_Board_Memo.docx": "85e1248dae91de37fdc1d2a023bcef65cb40403ad31b8d18fbfd0d2d4457b6f5",
+  "10_AI_Risk_Dashboard.html": "e089d24d1d9045b6668796ee8732fb0ab62d7fb9b3cf856386e163b97d0f408c"
+ }
+}

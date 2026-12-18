@@ -1,0 +1,85 @@
+# Second example, to show how the output changes. Brindle Lending is fictional.
+company:
+  name: Brindle Lending
+  fictional: true
+  industry: Online consumer lending
+  headquarters: Austin, Texas, US
+  employees: 95
+  description: Brindle offers personal loans online to borrowers in Texas, Colorado and California. It has no EU customers.
+  facts:
+    ccpa_business: null
+    ccpa_audit_threshold: null
+    sells_data: false
+    public_company: false
+    dora_entity: false
+    nis2_entity: false
+    hipaa_entity: false
+    public_service: false
+
+roles:
+  executive_sponsor: Chief Executive Officer
+  ai_governance_lead: Chief Compliance Officer
+  risk_manager: Chief Compliance Officer
+  security_lead: Head of IT
+  privacy_officer: Chief Compliance Officer
+  legal_counsel: Outside counsel
+  engineering_lead: Head of Data
+  procurement_lead: Head of Operations
+  hr_lead: Head of People
+  business_owner: Head of Lending
+
+systems:
+  - id: SYS-001
+    name: Credit decision model
+    purpose: Approves, prices or declines personal loan applications
+    owner: Head of Lending
+    vendors: [VEN-001]
+    model: Gradient-boosted scoring model
+    role: deployer
+    regions: [US-TX, US-CO, US-CA]
+    domain: credit
+    decision_role: decides
+    features: [profiling, trains_on_personal_data]
+    data: [personal, confidential]
+    data_sources: Applications, credit bureau files, bank statements
+    affected_people: Loan applicants
+    environment: Vendor cloud, US
+    status: production
+    prohibited_practice: false
+  - id: SYS-002
+    name: Loan help assistant
+    purpose: Answers borrower questions about applications and repayments
+    owner: Head of Operations
+    vendors: [VEN-002]
+    model: Vendor chatbot
+    role: deployer
+    regions: [US-TX, US-CO, US-CA]
+    domain: none
+    decision_role: none
+    features: [generative, human_facing, public_chatbot]
+    data: [personal]
+    data_sources: Help pages, loan status
+    affected_people: Borrowers and applicants
+    environment: Vendor cloud, US
+    status: production
+    prohibited_practice: false
+
+vendors:
+  - id: VEN-001
+    name: Scoring platform D (fictional)
+    service: Credit scoring platform
+    answers: {V01: "yes", V02: "yes", V03: "yes", V04: n/a, V05: "yes", V06: "yes", V07: "yes", V08: n/a, V09: "yes", V10: "yes", V11: "yes", V12: partial, V13: "yes", V14: partial}
+  - id: VEN-002
+    name: Chat supplier E (fictional)
+    service: Customer chatbot
+    answers: {V01: unknown, V02: partial, V03: "yes", V04: n/a, V05: "yes", V06: "yes", V07: partial}
+
+controls:
+  CTL-01: {status: partial, evidence: EV-01 draft policy}
+  CTL-02: {status: implemented, evidence: EV-02 model inventory}
+  CTL-05: {status: partial, evidence: EV-05 annual model review}
+  CTL-11: {status: implemented, evidence: EV-11 access review}
+  CTL-13: {status: not_implemented}
+  CTL-15: {status: implemented, evidence: EV-15 fair lending test 2026, tested: 2026-08-20}
+  CTL-19: {status: partial, evidence: EV-19 chat banner}
+  CTL-24: {status: implemented, evidence: EV-24 adverse action letters}

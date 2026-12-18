@@ -1,0 +1,208 @@
+"""AI GRC toolkit.
+
+    python grc.py new "Company Name"     create a company file to fill in
+    python grc.py check  [company]       check company files for mistakes
+    python grc.py build  [company]       create or refresh the reports (all companies if none named)
+    python grc.py watch                  check official sources for rule changes
+    python grc.py update                 watch, then rebuild every company (use this weekly)
+    python grc.py review                 show rule changes waiting for a decision
+    python grc.py accept <source> --note "..."   record your review of a change
+"""
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import sys
+from datetime import date, datetime
+from pathlib import Path
+
+from engine import watch as watcher
+from engine.assess import assess, open_findings
+from engine.dashboard import build_dashboard
+from engine.documents import build_documents
+from engine.facts import ROOT, load_company, load_knowledge
+from engine.workbook import build_workbook
+
+COMPANIES, OUTPUT = ROOT / "companies", ROOT / "output"
+WORKBOOK = "02_AI_GRC_Workbook.xlsx"
+
+
+def company_files(name=None):
+    if name:
+        path = COMPANIES / f"{Path(name).stem}.yaml"
+        if not path.exists():
+            names = ", ".join(p.stem for p in COMPANIES.glob("*.yaml") if not p.stem.startswith("_"))
+            sys.exit(f"No file companies/{path.name}. Available: {names}")
+        return [path]
+    return sorted(p for p in COMPANIES.glob("*.yaml") if not p.stem.startswith("_"))
+
+
+def snapshot(a):
+    """The facts compared between builds."""
+    return {"built": a["today"].isoformat(),
+            "rules": {f"{o['id']} / {o['system']}": [o["title"], o["result"], o["applies_from"].isoformat(), o["gap"], o["review"]] for o in a["obligations"]},
+            "findings": {f["id"]: [f["title"], f["severity"], f["status"]] for f in a["findings"]},
+            "risks": {r["id"]: [r["title"], r["rating"]] for r in a["risks"]}}
+
+
+def changes(old, new):
+    """Plain-language list of what changed since the previous build."""
+    if not old:
+        return ["First build. Later builds list what changed here."]
+    out = []
+    labels = {"rules": ["title", "result", "start date", "gap", "rule status"], "findings": ["title", "severity", "status"], "risks": ["title", "rating"]}
+    for group, names in labels.items():
+        before, after = old.get(group, {}), new[group]
+        word = {"rules": "Requirement", "findings": "Finding", "risks": "Risk"}[group]
+        out += [f"{word} added: {k} ({after[k][0]})" for k in after if k not in before]
+        out += [f"{word} no longer listed: {k} ({before[k][0]})" for k in before if k not in after]
+        for k in after:
+            if k in before:
+                out += [f"{word} {k} ({after[k][0]}): {n} changed from {x} to {y}" for n, x, y in zip(names, before[k], after[k]) if x != y]
+    return out or ["No changes in requirements, findings or risk ratings."]
+
+
+def fingerprint(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def clear_old(folder, old):
+    """Remove the last build's files, first keeping a copy of any that a person has edited."""
+    files = list(folder.glob("[01][0-9]_*.*"))
+    locked = []
+    for f in files:                              # test every file before touching any of them
+        try:
+            with open(f, "r+b"):
+                pass
+        except PermissionError:
+            locked.append(f.name)
+    if locked:
+        raise PermissionError(f"  - Close these files and build again: {', '.join(locked)}")
+    known = (old or {}).get("files", {})
+    edited = [f for f in files if fingerprint(f) != known.get(f.name)]
+    if edited:
+        keep = folder / "edited" / f"{datetime.now():%Y-%m-%d_%H%M%S}"
+        keep.mkdir(parents=True)
+        for f in edited:
+            shutil.copy2(f, keep / f.name)
+        print(f"  Kept {len(edited)} file(s) you edited in {keep.relative_to(folder.parent.parent).as_posix()}/")
+    for f in files:
+        f.unlink()
+
+
+def build(path, knowledge, today):
+    company = load_company(path, knowledge)
+    a = assess(company, knowledge, today, watcher.load_queue())
+    folder = OUTPUT / path.stem
+    folder.mkdir(parents=True, exist_ok=True)
+    state = folder / "state.json"
+    old = json.loads(state.read_text(encoding="utf-8")) if state.exists() else None
+    clear_old(folder, old)
+    files = build_documents(a, folder)
+    stored = build_workbook(a, folder / WORKBOOK)
+    files = sorted(files + [WORKBOOK])
+    build_dashboard(a, folder / "10_AI_Risk_Dashboard.html", files)
+
+    new = snapshot(a)
+    diff = changes(old, new)
+    new["files"] = {f.name: fingerprint(f) for f in sorted(folder.glob("[01][0-9]_*.*"))}
+    state.write_text(json.dumps(new, indent=1, ensure_ascii=False), encoding="utf-8")
+    (folder / "CHANGES.md").write_text(f"# Changes in the build of {a['today'].isoformat()}\n\n" + "\n".join(f"- {x}" for x in diff) + "\n", encoding="utf-8")
+    found = open_findings(a)
+    print(f"{company['company']['name']}: {len(files) + 1} files in output/{path.stem}/ | {len(a['obligations'])} requirement matches | "
+          f"{len(found)} open findings ({sum(f['severity'] in ('Critical', 'High') for f in found)} high or critical)")
+    if not stored:
+        print("  Note: LibreOffice not found, so Excel will calculate the workbook when you open it.")
+    return a
+
+
+def cmd_new(args, knowledge, today):
+    slug = re.sub(r"[^a-z0-9]+", "-", args.name.lower()).strip("-")
+    if not slug:
+        sys.exit("Please give the company a name with letters or numbers.")
+    path = COMPANIES / f"{slug}.yaml"
+    if path.exists():
+        sys.exit(f"companies/{path.name} already exists. Edit that file instead.")
+    text = (COMPANIES / "_template.yaml").read_text(encoding="utf-8").replace('"COMPANY NAME"', json.dumps(args.name, ensure_ascii=False))
+    path.write_text(text, encoding="utf-8")
+    print(f"Created companies/{path.name}. Fill it in, then run: python grc.py build {slug}")
+
+
+def cmd_check(args, knowledge, today):
+    bad = False
+    for path in company_files(args.company):
+        try:
+            load_company(path, knowledge)
+            print(f"{path.name}: OK")
+        except ValueError as error:
+            bad = True
+            print(f"{path.name}: please fix\n{error}")
+    return 1 if bad else 0
+
+
+def cmd_build(args, knowledge, today):
+    bad = False
+    for path in company_files(args.company):
+        try:
+            build(path, knowledge, today)
+        except (ValueError, PermissionError) as error:
+            bad = True
+            print(f"{path.name}: not built\n{error}")
+    return 1 if bad else 0
+
+
+def cmd_watch(args, knowledge, today):
+    s = watcher.watch(knowledge, today)
+    print(f"Checked {len(s['new']) + len(s['same']) + len(s['changed']) + len(s['failed'])} sources: {len(s['same'])} unchanged, {len(s['changed'])} changed, {len(s['new'])} new baselines, {len(s['failed'])} failed.")
+    for i in s["changed"]:
+        print(f"  Changed: {i}")
+    for i, why in s["failed"]:
+        print(f"  Failed: {i} ({why})")
+    print(f"  Check by hand: {', '.join(s['manual'])}")
+    print("Details: updates/REVIEW.md")
+
+
+def cmd_update(args, knowledge, today):
+    cmd_watch(args, knowledge, today)
+    args.company = None
+    return cmd_build(args, knowledge, today)
+
+
+def cmd_review(args, knowledge, today):
+    queue = watcher.load_queue()
+    for item in queue:
+        print(f"{item['source']}: {item['name']} (first seen {item['detected']})\n  Rules: {', '.join(item['obligations']) or 'standards only'}\n  See updates/{item['source']}.diff")
+    if not queue:
+        print("No rule changes are waiting for review.")
+
+
+def cmd_accept(args, knowledge, today):
+    try:
+        cleared = watcher.accept(args.source, args.note, knowledge, today)
+    except ValueError as error:
+        sys.exit(str(error))
+    print(f"Recorded. Rules re-verified: {', '.join(cleared) or 'none'}. Run: python grc.py build")
+
+
+def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--as-of", type=date.fromisoformat, default=date.today(), help="pretend today is YYYY-MM-DD")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("new").add_argument("name")
+    for name in ("check", "build"):
+        sub.add_parser(name).add_argument("company", nargs="?")
+    sub.add_parser("watch")
+    sub.add_parser("update")
+    sub.add_parser("review")
+    accept = sub.add_parser("accept")
+    accept.add_argument("source")
+    accept.add_argument("--note", required=True)
+    args = parser.parse_args()
+    return globals()[f"cmd_{args.command}"](args, load_knowledge(), args.as_of)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

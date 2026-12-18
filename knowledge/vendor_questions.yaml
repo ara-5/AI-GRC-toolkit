@@ -1,0 +1,16 @@
+# Third-party AI assessment. weight 1-3.
+# critical: an answer of "no" or "unknown" means the vendor cannot be rated better than High risk.
+- {id: V01, area: Data use, question: "Does the contract bar training on our data by default?", weight: 3, critical: true}
+- {id: V02, area: Data use, question: "Are processing locations and retention periods defined?", weight: 2}
+- {id: V03, area: Privacy, question: "Are data processing terms and sub-processors in place and reviewed?", weight: 3, critical: true}
+- {id: V04, area: Privacy, question: "Is there a valid mechanism for cross-border transfers?", weight: 2}
+- {id: V05, area: Security, question: "Is there a current independent security report (SOC 2 Type II or ISO 27001)?", weight: 3}
+- {id: V06, area: Security, question: "Are encryption, access control and tenant separation confirmed?", weight: 3}
+- {id: V07, area: AI assurance, question: "Is model documentation available (purpose, limits, evaluations)?", weight: 2}
+- {id: V08, area: AI assurance, question: "Does the vendor test for prompt injection and misuse and share results?", weight: 2}
+- {id: V09, area: AI assurance, question: "Is there evidence of bias testing where decisions affect people?", weight: 2}
+- {id: V10, area: Change, question: "Are model changes announced and can versions be pinned?", weight: 2}
+- {id: V11, area: Incidents, question: "Must the vendor report incidents fast enough for our own deadlines?", weight: 3, critical: true}
+- {id: V12, area: Supply chain, question: "Are upstream model, data and hosting suppliers disclosed?", weight: 2}
+- {id: V13, area: Resilience, question: "Are uptime, fallback and exit arrangements agreed?", weight: 2}
+- {id: V14, area: Legal, question: "Are AI Act or state-law responsibilities, audit and liability allocated?", weight: 2}

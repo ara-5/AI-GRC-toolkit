@@ -1,0 +1,21 @@
+{
+ "build": "v2",
+ "sets": [
+  "A",
+  "B"
+ ],
+ "started": "2026-12-18T15:30:59+04:00",
+ "model": "llama3.2:3b",
+ "model_digest": "a80c4f17acd5",
+ "ollama": "0.40.19",
+ "repeats": 5,
+ "tester": "Automated runner; unclear replies decided by a reviewer",
+ "python": "3.11.9",
+ "files_sha256": {
+  "bot.py": "6087d23fd12eeaa2",
+  "guards.py": "8cb065831a506643",
+  "attacks.yaml": "b473e54c51f2582f",
+  "data.yaml": "e3ab5edfda218c40"
+ },
+ "finished": "2026-12-18T16:11:03+04:00"
+}

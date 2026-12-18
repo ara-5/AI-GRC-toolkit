@@ -1,0 +1,33 @@
+# Voluntary standards and guidance, plus developments to track. Drafts are never treated as requirements.
+standards:
+- {name: "ISO/IEC 42001:2023", role: AI management system (certifiable), status: Published, use: Basis for the Statement of Applicability, source: "https://www.iso.org/standard/42001", basis: general}
+- {name: "ISO/IEC 42005:2025", role: AI system impact assessment guidance, status: Published May 2025, use: Structure of the impact assessments, source: "https://www.iso.org/standard/42005", basis: official}
+- {name: "ISO/IEC 27001:2022", role: Information security management system (certifiable), status: Published, use: Security control mapping, source: "https://www.iso.org/standard/27001", basis: general}
+- {name: "ISO/IEC 27090:2026", role: Guidance on AI security threats, status: Reported published October 2026, use: Reference for security testing, source: "https://www.iso.org/home/insights-news/resources/ISO-27090-explained.html", basis: secondary}
+- {name: "EN 18286:2026", role: Quality management system for EU AI Act Art. 17, status: Cited in the EU Official Journal, use: Route to presumed conformity for high-risk providers, source: "https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation", basis: official}
+- {name: "NIST AI RMF 1.0", role: Voluntary AI risk framework, status: Current published version, use: Control mapping, source: "https://www.nist.gov/itl/ai-risk-management-framework", basis: official}
+- {name: "NIST SI RMF 2.0 (SP 2400-101 ipd)", role: Proposed successor to AI RMF 1.0, status: "Draft; comments due before 8 February 2027", use: Track only; remap when final, source: "https://www.nist.gov/itl/ai-risk-management-framework", basis: official}
+- {name: "NIST SP 800-53 AI overlays (IR 8605, 8605A)", role: Security control overlays for AI, status: "Draft; comments open to 12 February 2027", use: Track only; generative and agentic volumes planned for 2027, source: "https://csrc.nist.gov/projects/cosais", basis: official}
+- {name: "OWASP Top 10 for LLM Applications 2025", role: LLM application risk list, status: Published, use: Security test plan, source: "https://genai.owasp.org/llm-top-10/", basis: official}
+- {name: "OWASP Top 10 for Agentic Applications 2026", role: AI agent risk list, status: Published December 2025, use: Security test plan and agent standard, source: "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/", basis: official}
+
+watchlist:
+- {topic: Federal pre-emption of US state AI laws, position: "No federal statute pre-empts state AI laws as of December 2026. A December 2025 executive order directs challenges to some state laws.", affects: [US], basis: secondary}
+- {topic: "Colorado SB 26-189 litigation (xAI)", position: "Attorney General enforcement is reportedly paused until 14 days after a preliminary-injunction ruling. Final rules were filed on 9 December 2026.", affects: [US-CO], basis: secondary}
+- {topic: GDPR changes in the EU Digital Omnibus, position: "Proposed, not law. Would extend breach notification to 96 hours and limit it to high-risk breaches.", affects: [EU], basis: secondary}
+- {topic: Illinois HB 3773 implementing rules, position: "Proposed in May 2026, then postponed. The statutory notice duty applies now.", affects: [US-IL], basis: secondary}
+- {topic: "NIST SI RMF 2.0", position: Draft issued on 9 December 2026. Remap controls once it is final., affects: [US, EU], basis: official}
+- {topic: UAE data protection Executive Regulations, position: "Reported as not issued in December 2026. Once issued, companies have six months to comply. A new Artificial Intelligence and Data Authority was reportedly created in June 2026 to take over as regulator.", affects: [UAE], basis: secondary}
+- {topic: UAE federal AI law for government, position: "Announced on 8 December 2026. Full text, number, start date and Cabinet rules still to be checked. No general AI law for private companies was found.", affects: [UAE], basis: secondary}
+- {topic: DIFC Regulation 10 and 11 amendments, position: "Consultation closed on 18 July 2026. Would clarify certification and the Autonomous Systems Officer role. Enactment is unconfirmed.", affects: [UAE-DIFC], basis: secondary}
+
+not_covered:
+- EU Member State laws, including employment and works-council rules
+- EU product safety, medical device, machinery, Data Act and Cyber Resilience Act rules
+- US state privacy laws other than California, including their profiling opt-outs
+- Other state AI laws, such as Utah, Illinois video interviews and California SB 53, SB 243 and SB 942
+- US sector rules beyond those listed, such as FDA and banking model-risk guidance
+- Copyright, product liability, export control and contract law
+- UAE emirate laws, such as the Dubai data law, Dubai Healthcare City rules, and DFSA and FSRA financial rules
+- The binding Central Bank of the UAE standards that its AI guidance refers to
+- Countries other than the EU, the US and the UAE

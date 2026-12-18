@@ -1,0 +1,17 @@
+# Possible impacts used to pre-fill the impact assessments. The assessor confirms, edits or adds to them.
+# level: who is affected. when: same expressions as the obligations file.
+- {level: Individuals, when: employment, impact: "Unfair rejection, lower ranking or loss of a job opportunity", safeguard: [CTL-13, CTL-15, CTL-24]}
+- {level: Individuals, when: credit, impact: "Wrongly declined or higher-priced credit", safeguard: [CTL-13, CTL-15, CTL-24]}
+- {level: Individuals, when: insurance, impact: "Unfair pricing or refusal of cover", safeguard: [CTL-13, CTL-15, CTL-24]}
+- {level: Individuals, when: consequential, impact: "Being unable to understand or challenge a decision", safeguard: [CTL-19, CTL-24]}
+- {level: Individuals, when: personal_data, impact: "Loss of privacy, or use of data beyond what people expect", safeguard: [CTL-09, CTL-11]}
+- {level: Individuals, when: human_facing, impact: "Being misled by a wrong answer or not realising it is AI", safeguard: [CTL-18, CTL-19, CTL-30]}
+- {level: Individuals, when: agentic, impact: "Wrong payment, message or data change made in someone's name", safeguard: [CTL-31, CTL-32]}
+- {level: Groups, when: consequential, impact: "Worse outcomes for people sharing a protected characteristic", safeguard: [CTL-10, CTL-15]}
+- {level: Groups, when: human_facing, impact: "Poorer service for disabled people, non-native speakers or minors", safeguard: [CTL-18, CTL-30]}
+- {level: Groups, when: special_category, impact: "Sensitive traits inferred or exposed", safeguard: [CTL-09, CTL-11]}
+- {level: Organisation, when: any_system, impact: "Legal action, remediation cost and loss of customer trust", safeguard: [CTL-05, CTL-23]}
+- {level: Organisation, when: agentic, impact: "Direct financial loss or disruption from automated actions", safeguard: [CTL-32, CTL-33]}
+- {level: Society, when: consequential, impact: "Past inequality repeated at scale", safeguard: [CTL-10, CTL-15, CTL-28]}
+- {level: Society, when: generates_content, impact: "More unlabelled AI content and less trust in information", safeguard: [CTL-19, CTL-20]}
+- {level: Society, when: agentic, impact: "Unclear responsibility when automated actions cause harm", safeguard: [CTL-03, CTL-12]}

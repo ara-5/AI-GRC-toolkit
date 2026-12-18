@@ -1,0 +1,809 @@
+# Legal obligations. One entry = one duty that can be tested.
+#
+# when:          expression over the flags in engine/facts.py (and / or / not).
+#                If a flag is unknown the result is "Needs confirmation", never a silent "no".
+# applies_from:  date the duty starts. Status (in force / upcoming) is worked out from today's date.
+# basis:         official  = read on a government or EU institution page
+#                secondary = law-firm or similar summary; confirm against the legal text
+#                general   = settled law written from general knowledge, not re-read on last_verified
+# watch:         ids in sources.yaml. A change there flags this entry for review.
+# Summaries are paraphrased. This file is a screening aid, not legal advice.
+
+- id: EU-AIA-04
+  instrument: EU AI Act
+  citation: Art. 4
+  jurisdiction: EU
+  title: Support AI literacy of staff
+  summary: Providers and deployers must take measures to support AI literacy of staff and others operating AI for them. Since the 2026 amendment no specific level has to be guaranteed for any individual.
+  when: eu
+  applies_from: 2025-02-02
+  controls: [CTL-04]
+  source: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-4
+  basis: official
+  last_verified: 2026-12-18
+  watch: [eu-aia-art4]
+
+- id: EU-AIA-05
+  instrument: EU AI Act
+  citation: Art. 5
+  jurisdiction: EU
+  title: Do not use prohibited AI practices
+  summary: Screen every use against the banned practices (for example social scoring, harmful manipulation, emotion inference at work). A further ban on AI generating non-consensual intimate imagery or child sexual abuse material has applied since 2 December 2026.
+  when: eu
+  applies_from: 2025-02-02
+  controls: [CTL-06]
+  source: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+  basis: official
+  last_verified: 2026-12-18
+  watch: [eu-aia-overview]
+
+- id: EU-AIA-06-4
+  instrument: EU AI Act
+  citation: Art. 6(3)-(4), 49(2)
+  jurisdiction: EU
+  title: Document and register a "not high-risk" conclusion
+  summary: A provider that concludes an Annex III system is not high-risk must document the assessment first and register the system. The exemption is never available where the system profiles people.
+  when: eu and is_provider and annex_iii and exemption_claimed
+  applies_from: 2027-12-02
+  controls: [CTL-05, CTL-17]
+  source: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-6
+  basis: official
+  last_verified: 2026-12-18
+  watch: [eu-aia-art6, eu-aia-art113]
+
+- id: EU-AIA-09
+  instrument: EU AI Act
+  citation: Art. 9
+  jurisdiction: EU
+  title: Risk management system for high-risk AI
+  summary: Providers must run a documented, continuous risk management process across the life cycle of the high-risk system.
+  when: eu and is_provider and high_risk
+  applies_from: 2027-12-02
+  controls: [CTL-05, CTL-16]
+  source: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+  basis: official
+  last_verified: 2026-12-18
+  watch: [eu-aia-art113]
+  note: Systems already on the market before 2 December 2027 are covered only once their design changes significantly (Art. 111(2)).
+
+- id: EU-AIA-10
+  instrument: EU AI Act
+  citation: Art. 10, 4a
+  jurisdiction: EU
+  title: Data governance and bias examination
+  summary: Training, validation and test data must be governed, relevant and examined for bias. Art. 4a sets strict conditions for using special-category data to detect and correct bias.
+  when: eu and is_provider and high_risk
+  applies_from: 2027-12-02
+  controls: [CTL-10, CTL-15]
+  source: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+  basis: official
+  last_verified: 2026-12-18
+  watch: [eu-aia-art113]
+
+- id: EU-AIA-11
+  instrument: EU AI Act
+  citation: Art. 11-13, 18-19
+  jurisdiction: EU
+  title: Technical documentation, logs and instructions for use
+  summary: Providers must keep technical documentation, enable automatic event logging and give deployers clear instructions for use.
+  when: eu and is_provider and high_risk
+  applies_from: 2027-12-02
+  controls: [CTL-12, CTL-17, CTL-21]
+  source: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+  basis: official
+  last_verified: 2026-12-18
+  watch: [eu-aia-art113]
+
+- id: EU-AIA-14
+  instrument: EU AI Act
+  citation: Art. 14-15
+  jurisdiction: EU
+  title: Human oversight, accuracy, robustness and cybersecurity
+  summary: High-risk systems must be designed so people can oversee and stop them, and must reach appropriate accuracy, robustness and security, including against data poisoning and adversarial inputs.
+  when: eu and is_provider and high_risk
+  applies_from: 2027-12-02
+  controls: [CTL-13, CTL-14, CTL-18]
+  source: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+  basis: official
+  last_verified: 2026-12-18
+  watch: [eu-aia-art113]
+
+- id: EU-AIA-17
+  instrument: EU AI Act
+  citation: Art. 17, 43, 47-49, 72
+  jurisdiction: EU
+  title: Quality management, conformity assessment and registration
+  summary: Providers need a quality management system, a conformity assessment, an EU declaration of conformity, CE marking, database registration and post-market monitoring. EN 18286 is the first harmonised standard cited for the quality management system.
+  when: eu and is_provider and high_risk
+  applies_from: 2027-12-02
+  controls: [CTL-01, CTL-17, CTL-22, CTL-29]
+  source: https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation
+  basis: official
+  last_verified: 2026-12-18
+  watch: [eu-aia-standards, eu-aia-art113]
+
+- id: EU-AIA-26
+  instrument: EU AI Act
+  citation: Art. 26
+  jurisdiction: EU
+  title: Deployer duties for high-risk AI
+  summary: Deployers must follow the instructions for use, assign competent human oversight, monitor operation, keep logs for at least six months, and inform workers and affected people.
+  when: eu and is_deployer and high_risk
+  applies_from: 2027-12-02
+  controls: [CTL-13, CTL-19, CTL-21, CTL-22]
+  source: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26
+  basis: official
+  last_verified: 2026-12-18
+  watch: [eu-aia-art26, eu-aia-art113]
+
+- id: EU-AIA-27
+  instrument: EU AI Act
+  citation: Art. 27
+  jurisdiction: EU
+  title: Fundamental rights impact assessment
+  summary: Public bodies, private providers of public services, and deployers of credit-scoring or life and health insurance systems must assess fundamental-rights impact before first use and notify the authority of the result.
+  when: eu and is_deployer and high_risk and (public_service or credit or insurance)
+  applies_from: 2027-12-02
+  controls: [CTL-07]
+  source: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-27
+  basis: official
+  last_verified: 2026-12-18
+  watch: [eu-aia-art27, eu-aia-art113]
+
+- id: EU-AIA-50-1
+  instrument: EU AI Act
+  citation: Art. 50(1)
+  jurisdiction: EU
+  title: Tell people they are interacting with AI
+  summary: Systems that interact directly with people must be designed so those people are informed they are dealing with AI, unless that is obvious.
+  when: eu and is_provider and human_facing
+  applies_from: 2026-08-02
+  controls: [CTL-19]
+  source: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+  basis: official
+  last_verified: 2026-12-18
+  watch: [eu-aia-art50]
+
+- id: EU-AIA-50-2
+  instrument: EU AI Act
+  citation: Art. 50(2)
+  jurisdiction: EU
+  title: Machine-readable marking of AI-generated content
+  summary: Providers of systems generating synthetic text, image, audio or video must mark outputs in a machine-readable way. Exceptions include assistive functions for standard editing.
+  when: eu and is_provider and generates_content
+  applies_from: 2026-08-02
+  controls: [CTL-20]
+  source: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+  basis: official
+  last_verified: 2026-12-18
+  watch: [eu-aia-art50, eu-aia-art111]
+  note: Systems on the market before 2 August 2026 had until 2 December 2026 (Art. 111(4)). That grace period has ended.
+
+- id: EU-AIA-53
+  instrument: EU AI Act
+  citation: Art. 53-55
+  jurisdiction: EU
+  title: General-purpose AI model provider duties
+  summary: Providers of general-purpose AI models need technical documentation, information for downstream providers, a copyright policy and a training-content summary.
+  when: eu and gpai_provider
+  applies_from: 2025-08-02
+  controls: [CTL-10, CTL-17]
+  source: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111
+  basis: official
+  last_verified: 2026-12-18
+  watch: [eu-aia-art111]
+  note: Models placed on the market before 2 August 2025 have until 2 August 2027 (Art. 111(3)).
+
+- id: EU-AIA-73
+  instrument: EU AI Act
+  citation: Art. 73
+  jurisdiction: EU
+  title: Report serious incidents
+  summary: Providers of high-risk AI must report serious incidents to the market surveillance authority within 15 days, 10 days for a death, and 2 days for a widespread infringement or critical-infrastructure disruption.
+  when: eu and is_provider and high_risk
+  applies_from: 2027-12-02
+  controls: [CTL-23]
+  source: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-73
+  basis: official
+  last_verified: 2026-12-18
+  watch: [eu-aia-art73]
+  note: The date is our reading. Art. 73 sits in a chapter with the general 2 August 2026 date, but depends on high-risk classification, which applies from 2 December 2027. Confirm with counsel.
+
+- id: EU-AIA-86
+  instrument: EU AI Act
+  citation: Art. 86
+  jurisdiction: EU
+  title: Right to an explanation of individual decisions
+  summary: People significantly affected by a decision based on an Annex III high-risk system can ask the deployer for a clear explanation of the system's role and the main elements of the decision.
+  when: eu and is_deployer and high_risk
+  applies_from: 2027-12-02
+  controls: [CTL-24]
+  source: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-86
+  basis: official
+  last_verified: 2026-12-18
+  watch: [eu-aia-art113]
+  note: The date is our reading, for the same reason as Art. 73. Confirm with counsel.
+
+- id: EU-GDPR-05
+  instrument: GDPR
+  citation: Art. 5, 6, 13-15, 30
+  jurisdiction: EU
+  title: Lawful, transparent and documented processing
+  summary: Each AI use of personal data needs a lawful basis, a defined purpose, minimised data, privacy information for individuals and a record of processing.
+  when: eu and personal_data
+  applies_from: 2018-05-25
+  controls: [CTL-09, CTL-19]
+  source: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  basis: general
+  last_verified: 2026-12-18
+  watch: [edpb-docs]
+
+- id: EU-GDPR-22
+  instrument: GDPR
+  citation: Art. 22
+  jurisdiction: EU
+  title: Safeguards for solely automated decisions
+  summary: Solely automated decisions with legal or similarly significant effects are restricted. Where allowed, people must be able to obtain human intervention and contest the outcome. A score that others rely on heavily can fall within this rule.
+  when: eu and personal_data and consequential and material_influence
+  applies_from: 2018-05-25
+  controls: [CTL-13, CTL-24]
+  source: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  basis: general
+  last_verified: 2026-12-18
+  watch: [edpb-docs]
+
+- id: EU-GDPR-28
+  instrument: GDPR
+  citation: Art. 28, 44-46
+  jurisdiction: EU
+  title: Processor contracts and international transfers
+  summary: AI vendors processing personal data need a processor agreement, sub-processor control and a valid transfer mechanism for data leaving the EEA.
+  when: eu and personal_data and third_party
+  applies_from: 2018-05-25
+  controls: [CTL-25, CTL-26]
+  source: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  basis: general
+  last_verified: 2026-12-18
+  watch: [edpb-docs]
+
+- id: EU-GDPR-32
+  instrument: GDPR
+  citation: Art. 32-34
+  jurisdiction: EU
+  title: Security of processing and breach notification
+  summary: Apply security appropriate to the risk and notify the supervisory authority of qualifying breaches within 72 hours. A proposal to move to 96 hours is not law.
+  when: eu and personal_data
+  applies_from: 2018-05-25
+  controls: [CTL-11, CTL-23]
+  source: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  basis: general
+  last_verified: 2026-12-18
+  watch: [edpb-docs]
+
+- id: EU-GDPR-35
+  instrument: GDPR
+  citation: Art. 35
+  jurisdiction: EU
+  title: Data protection impact assessment
+  summary: Carry out an assessment before processing likely to result in high risk, such as systematic evaluation of people or large-scale special-category data.
+  when: eu and personal_data and (consequential or profiling or special_category)
+  applies_from: 2018-05-25
+  controls: [CTL-07, CTL-09]
+  source: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+  basis: general
+  last_verified: 2026-12-18
+  watch: [edpb-docs]
+
+- id: EU-DORA
+  instrument: DORA
+  citation: Regulation (EU) 2022/2554, Ch. II-V
+  jurisdiction: EU
+  title: ICT risk, incident and third-party rules for financial entities
+  summary: Financial entities must manage ICT risk, report major ICT incidents, test resilience and keep a register of ICT third-party contracts, including AI providers.
+  when: eu and dora_entity
+  applies_from: 2025-01-17
+  controls: [CTL-23, CTL-25, CTL-26, CTL-27]
+  source: https://eur-lex.europa.eu/eli/reg/2022/2554/oj
+  basis: general
+  last_verified: 2026-12-18
+  watch: []
+
+- id: EU-NIS2
+  instrument: NIS2
+  citation: Directive (EU) 2022/2555, Art. 20-23
+  jurisdiction: EU
+  title: Cybersecurity risk management and incident reporting
+  summary: Essential and important entities must manage cyber risk, including supply chain risk, with management accountability and staged incident reporting under national law.
+  when: eu and nis2_entity
+  applies_from: 2024-10-18
+  controls: [CTL-03, CTL-14, CTL-23, CTL-25]
+  source: https://eur-lex.europa.eu/eli/dir/2022/2555/oj
+  basis: general
+  last_verified: 2026-12-18
+  watch: []
+  note: Applies through national law. Check the implementing act in each Member State of operation.
+
+- id: US-FTC-5
+  instrument: FTC Act
+  citation: Section 5
+  jurisdiction: US
+  title: No unfair or deceptive AI practices or claims
+  summary: Claims about AI capability, accuracy, fairness and data use must be truthful and supported. Misleading people about AI use can be a deceptive practice.
+  when: us and (human_facing or is_provider)
+  applies_from: 1938-03-21
+  controls: [CTL-06, CTL-18, CTL-19]
+  source: https://www.ftc.gov/legal-library/browse/statutes/federal-trade-commission-act
+  basis: general
+  last_verified: 2026-12-18
+  watch: [us-fedreg]
+
+- id: US-EEO
+  instrument: US equal employment law
+  citation: Title VII, ADA, ADEA
+  jurisdiction: US
+  title: Employment selection must not discriminate
+  summary: Employers remain responsible for discriminatory outcomes of selection tools, including vendor tools, and must provide reasonable accommodation.
+  when: us and employment and is_deployer
+  applies_from: 1965-07-02
+  controls: [CTL-13, CTL-15]
+  source: https://www.eeoc.gov/statutes/laws-enforced-eeoc
+  basis: general
+  last_verified: 2026-12-18
+  watch: [us-fedreg]
+  note: Federal enforcement priorities on disparate impact have shifted. The statutes and private claims remain.
+
+- id: US-ECOA
+  instrument: ECOA / Regulation B
+  citation: 15 U.S.C. 1691; 12 CFR 1002
+  jurisdiction: US
+  title: Fair lending and adverse action reasons
+  summary: Creditors must not discriminate and must give applicants specific, accurate reasons for adverse action, even when a complex model made the decision.
+  when: us and credit and is_deployer
+  applies_from: 1975-10-28
+  controls: [CTL-15, CTL-24]
+  source: https://www.consumerfinance.gov/rules-policy/regulations/1002/
+  basis: general
+  last_verified: 2026-12-18
+  watch: [us-fedreg]
+  note: Regulation B has been under review at the CFPB. Check the current text before relying on it.
+
+- id: US-HIPAA
+  instrument: HIPAA
+  citation: 45 CFR Parts 160, 164
+  jurisdiction: US
+  title: Safeguard protected health information in AI
+  summary: Covered entities and business associates need safeguards, minimum-necessary use and business associate agreements before health data reaches an AI vendor.
+  when: us and hipaa_entity and personal_data
+  applies_from: 2003-04-14
+  controls: [CTL-09, CTL-11, CTL-26]
+  source: https://www.hhs.gov/hipaa/index.html
+  basis: general
+  last_verified: 2026-12-18
+  watch: []
+
+- id: CA-ADMT
+  instrument: CCPA regulations (California)
+  citation: Cal. Code Regs. tit. 11, Art. 11
+  jurisdiction: US-CA
+  title: Automated decision notice, opt-out and access
+  summary: Businesses using technology that replaces or substantially replaces human decisions on finance, housing, education, employment or healthcare must give a pre-use notice, opt-out routes (with exceptions) and access to information about the logic and outcome.
+  when: ca and ccpa_business and ccpa_decision and replaces_human
+  applies_from: 2027-01-01
+  controls: [CTL-13, CTL-19, CTL-24]
+  source: https://www.mofo.com/resources/insights/251007-ccpa-regulations-on-cybersecurity-risk-assessments
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [ca-cppa]
+  note: Genuine human involvement can take a system out of scope. Record why you reached that view.
+
+- id: CA-RISK
+  instrument: CCPA regulations (California)
+  citation: Cal. Code Regs. tit. 11, Art. 10
+  jurisdiction: US-CA
+  title: Privacy risk assessments
+  summary: Required before significant-risk processing such as automated significant decisions, sensitive data, or training decision models. Processing that began before 2026 must be assessed by 31 December 2027, with filings due 1 April 2028.
+  when: ca and ccpa_business and personal_data and (special_category or sells_data or (ccpa_decision and replaces_human) or (ccpa_decision and trains_on_personal_data))
+  applies_from: 2026-01-01
+  controls: [CTL-07, CTL-09]
+  source: https://www.mofo.com/resources/insights/251007-ccpa-regulations-on-cybersecurity-risk-assessments
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [ca-cppa]
+
+- id: CA-CYBER
+  instrument: CCPA regulations (California)
+  citation: Cal. Code Regs. tit. 11, Art. 9
+  jurisdiction: US-CA
+  title: Annual cybersecurity audit
+  summary: Businesses over the audit thresholds need independent annual cybersecurity audits. The first reports are due 1 April 2028 for the largest businesses, later for smaller ones.
+  when: ca and ccpa_business and ccpa_audit_threshold and personal_data
+  applies_from: 2028-04-01
+  controls: [CTL-14, CTL-28]
+  source: https://www.mofo.com/resources/insights/251007-ccpa-regulations-on-cybersecurity-risk-assessments
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [ca-cppa]
+  note: The first audit for the largest businesses covers calendar year 2027, so controls must operate from 1 January 2027.
+
+- id: CA-CRD
+  instrument: California Civil Rights Council regulations
+  citation: FEHA automated-decision system rules
+  jurisdiction: US-CA
+  title: Employment automated-decision rules and records
+  summary: Discrimination law applies to automated-decision systems in employment. Related records, including system data and selection criteria, must be kept for at least four years.
+  when: ca and employment and is_deployer
+  applies_from: 2025-10-01
+  controls: [CTL-15, CTL-21]
+  source: https://calcivilrights.ca.gov/2025/06/30/civil-rights-council-secures-approval-for-regulations-to-protect-against-employment-discrimination-related-to-artificial-intelligence/
+  basis: official
+  last_verified: 2026-12-18
+  watch: [ca-crd]
+
+- id: CO-ADMT-DEV
+  instrument: Colorado SB 26-189
+  citation: Developer duties
+  jurisdiction: US-CO
+  title: Documentation for deployers of covered ADMT
+  summary: Developers must give deployers documentation on intended uses, training data categories, known limitations and human review, notify them of material changes, and keep records for three years.
+  when: co and is_provider and consequential and material_influence
+  applies_from: 2027-01-01
+  controls: [CTL-12, CTL-17, CTL-21]
+  source: https://leg.colorado.gov/bills/sb26-189
+  basis: official
+  last_verified: 2026-12-18
+  watch: [co-sb26189, co-ag]
+  note: A federal court order in the xAI case reportedly pauses Attorney General enforcement. The duties still start on 1 January 2027.
+
+- id: CO-ADMT-DEP
+  instrument: Colorado SB 26-189
+  citation: Deployer duties
+  jurisdiction: US-CO
+  title: Notice, adverse-outcome explanation and human review
+  summary: Deployers must give clear notice at the point of interaction, explain the technology's role within 30 days of an adverse decision, allow data correction and meaningful human review, and keep records for three years.
+  when: co and is_deployer and consequential and material_influence
+  applies_from: 2027-01-01
+  controls: [CTL-13, CTL-19, CTL-21, CTL-24]
+  source: https://leg.colorado.gov/bills/sb26-189
+  basis: official
+  last_verified: 2026-12-18
+  watch: [co-sb26189, co-ag]
+  note: A federal court order in the xAI case reportedly pauses Attorney General enforcement. Final rules were filed on 9 December 2026.
+
+- id: CO-CHATBOT
+  instrument: Colorado HB 26-1263
+  citation: Chatbot Safety Act
+  jurisdiction: US-CO
+  title: Conversational AI disclosure and minor safeguards
+  summary: Operators of conversational AI services must disclose AI interaction, estimate user age, protect minors, run self-harm response protocols and report annually.
+  when: co and human_facing and public_chatbot
+  applies_from: 2027-01-01
+  controls: [CTL-19, CTL-30]
+  source: https://coag.gov/ai/
+  basis: official
+  last_verified: 2026-12-18
+  watch: [co-ag]
+  note: Confirm whether a limited-purpose support bot is a "conversational AI service" under the Act.
+
+- id: IL-HB3773
+  instrument: Illinois HB 3773
+  citation: Illinois Human Rights Act amendment
+  jurisdiction: US-IL
+  title: Notice and non-discrimination for AI in employment
+  summary: Employers must tell people when AI is used in covered employment decisions and must not use AI that has a discriminatory effect on protected classes.
+  when: il and employment and is_deployer
+  applies_from: 2026-01-01
+  controls: [CTL-15, CTL-19]
+  source: https://www.recordinglaw.com/us-laws/ai-laws/illinois-ai-laws/
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [il-dhr]
+  note: The statute applies now. Implementing rules were proposed in May 2026, then postponed.
+
+- id: NYC-LL144
+  instrument: NYC Local Law 144
+  citation: Automated employment decision tools
+  jurisdiction: US-NYC
+  title: Independent bias audit and candidate notice
+  summary: A tool that substantially assists hiring or promotion decisions needs an independent bias audit within the past year, a public results summary and notice at least ten business days before use.
+  when: nyc and employment and is_deployer and material_influence
+  applies_from: 2023-07-05
+  controls: [CTL-15, CTL-19, CTL-28]
+  source: https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page
+  basis: official
+  last_verified: 2026-12-18
+  watch: [nyc-aedt]
+
+- id: CT-SB5
+  instrument: Connecticut SB 5 (PA 26-15)
+  citation: Employment provisions
+  jurisdiction: US-CT
+  title: Notice of automated employment decision technology
+  summary: Employers must give written notice when automated technology makes or materially influences employment decisions. Since 1 October 2026, using such technology is no defence to a discrimination claim.
+  when: ct and employment and is_deployer and material_influence
+  applies_from: 2027-10-01
+  controls: [CTL-15, CTL-19]
+  source: https://www.mofo.com/resources/insights/260608-connecticut-enacts-sweeping-ai-law
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: []
+
+- id: TX-TRAIGA
+  instrument: Texas HB 149 (TRAIGA)
+  citation: Prohibited AI uses
+  jurisdiction: US-TX
+  title: No intentionally harmful or discriminatory AI
+  summary: Bars developing or deploying AI intended to cause specified harms, including unlawful discrimination. Substantial compliance with the NIST AI RMF can support a defence.
+  when: tx
+  applies_from: 2026-01-01
+  controls: [CTL-01, CTL-05, CTL-06]
+  source: https://www.nortonrosefulbright.com/en/knowledge/publications/c6c60e0c/the-texas-responsible-ai-governance-act
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [tx-hb149]
+
+# ---------------------------------------------------------------- United Arab Emirates
+# The federal (onshore) law, DIFC and ADGM are three separate legal systems. Pick the one that matches the company or the processing.
+- id: AE-PDPL-CORE
+  instrument: UAE Personal Data Protection Law
+  citation: Federal Decree-Law 45 of 2021, Art. 4-8
+  jurisdiction: UAE
+  title: Consent or a listed exception for personal data in AI
+  summary: Processing needs consent unless a listed exception applies. There is no general "legitimate interests" ground, so check the basis for AI use and training. The law has been in force since 2022, but its Executive Regulations were reported as still not issued in December 2026. Companies get six months to comply once they are.
+  when: uae_onshore and personal_data
+  applies_from: 2022-01-02
+  controls: [CTL-09, CTL-19]
+  source: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [ae-data-laws, ae-legislation]
+  note: The government page confirms the consent rule and start date. Article detail comes from legal summaries. Government, health and bank or credit data with their own laws fall outside this law.
+
+- id: AE-PDPL-ADM
+  instrument: UAE Personal Data Protection Law
+  citation: Federal Decree-Law 45 of 2021, Art. 18
+  jurisdiction: UAE
+  title: Right to object to automated decisions
+  summary: People can object to decisions based on automated processing that have legal or serious effects, with exceptions such as contract or prior consent, and can ask for human review.
+  when: uae_onshore and personal_data and consequential and material_influence
+  applies_from: 2022-01-02
+  controls: [CTL-13, CTL-24]
+  source: https://www.dlapiperdataprotection.com/?t=law&c=AE
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [ae-data-laws, ae-legislation]
+  note: Detailed rules wait for the Executive Regulations.
+
+- id: AE-PDPL-DPIA
+  instrument: UAE Personal Data Protection Law
+  citation: Federal Decree-Law 45 of 2021, Art. 21
+  jurisdiction: UAE
+  title: Data protection impact assessment
+  summary: Assess the impact before using modern technologies that pose a high risk to privacy, such as systematic profiling or large amounts of sensitive data.
+  when: uae_onshore and personal_data and (consequential or profiling or special_category)
+  applies_from: 2022-01-02
+  controls: [CTL-07, CTL-09]
+  source: https://trytrustable.com/uae-pdpl
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [ae-data-laws, ae-legislation]
+
+- id: AE-PDPL-SEC
+  instrument: UAE Personal Data Protection Law
+  citation: Federal Decree-Law 45 of 2021, Art. 9, 22-23
+  jurisdiction: UAE
+  title: Breach reporting and transfers outside the UAE
+  summary: Report breaches that harm privacy to the data regulator and the people affected. Sending personal data abroad, for example to a foreign AI vendor, needs an adequate destination, a suitable contract or another listed ground.
+  when: uae_onshore and personal_data
+  applies_from: 2022-01-02
+  controls: [CTL-11, CTL-23, CTL-26]
+  source: https://trytrustable.com/uae-pdpl
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [ae-data-laws, ae-legislation]
+  note: The breach deadline will be set by the Executive Regulations.
+
+- id: AE-HEALTH-DATA
+  instrument: UAE health data law
+  citation: Federal Law 2 of 2019, Art. 13
+  jurisdiction: UAE
+  title: Keep health data in the UAE
+  summary: Health information generally may not be stored, processed or transferred outside the UAE unless an exception applies. This affects AI services hosted abroad. The law also covers the free zones.
+  when: uae and healthcare and personal_data
+  applies_from: 2019-05-15
+  controls: [CTL-09, CTL-11, CTL-26]
+  source: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [ae-data-laws, ae-legislation]
+  note: The exact start date in 2019 and the list of exceptions were not re-checked.
+
+- id: AE-LABOUR-04
+  instrument: UAE Labour Law
+  citation: Federal Decree-Law 33 of 2021, Art. 4
+  jurisdiction: UAE
+  title: No discrimination in employment
+  summary: Bans discrimination based on race, colour, sex, religion, national or social origin or disability that harms equal opportunity in getting or keeping a job. A biased hiring tool can breach it. Policies that support the employment of UAE citizens are allowed.
+  when: uae_onshore and employment and is_deployer
+  applies_from: 2022-02-02
+  controls: [CTL-15]
+  source: https://faolex.fao.org/docs/pdf/uae217212E.pdf
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [ae-legislation]
+  note: Read in an unofficial English translation. The Arabic text prevails.
+
+- id: AE-GOV-AI
+  instrument: UAE federal law on AI in government
+  citation: Federal Decree-Law issued December 2026 (number not published when checked)
+  jurisdiction: UAE
+  title: Human responsibility for AI in federal government work
+  summary: Covers federal entities and those entrusted with federal government tasks, not ordinary private or free-zone business. Assess and classify risk before and during use, keep human review, and tell a person when AI played a material part in a decision with legal effect. Systems that only generate content or suggestions and cannot act alone are excluded.
+  when: uae and uae_government_work
+  applies_from: 2026-12-08
+  controls: [CTL-05, CTL-13, CTL-19, CTL-24]
+  source: https://www.gulftoday.ae/news/2026/12/08/uae-issues-federal-decree-law-regulating-use-of-ai-systems-by-federal-entities
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [ae-legislation, ae-wam-ai]
+  note: The date shown is the announcement date. The start date and full text were not available, and Cabinet rules are to follow.
+
+- id: AE-CBUAE-AI
+  instrument: Central Bank of the UAE guidance on AI
+  citation: Guidance Note of 11 February 2026
+  jurisdiction: UAE
+  title: Responsible AI in licensed financial institutions
+  summary: Sets expectations, not new law. Keep a governance framework and model inventory, make the board accountable, test for bias yearly and after model changes, tell customers about AI in Arabic and English, offer human review, keep the ability to switch AI off, and check AI vendors.
+  when: uae_onshore and cbuae_licensed
+  applies_from: 2026-02-11
+  controls: [CTL-01, CTL-02, CTL-03, CTL-13, CTL-15, CTL-19, CTL-24, CTL-25]
+  source: https://rulebook.centralbank.ae/en/rulebook/guidance-note-consumer-protection-and-responsible-adoption-and-use-artificial-intelligence
+  basis: official
+  last_verified: 2026-12-18
+  watch: [ae-cbuae-ai]
+  note: Read it with the Central Bank's Model Management Standards and Consumer Protection Regulation, which are binding and not covered here.
+
+- id: AE-CHILD
+  instrument: UAE Child Digital Safety Law
+  citation: Federal Decree-Law 26 of 2025
+  jurisdiction: UAE
+  title: Protect children on digital platforms
+  summary: Digital platforms and internet providers operating in the UAE or aimed at its users need age checks, limits on children's data and profiling, and content safeguards. In force since 1 January 2026, with one year to comply unless the Cabinet extends it.
+  when: uae and uae_digital_platform
+  applies_from: 2027-01-01
+  controls: [CTL-09, CTL-30]
+  source: https://www.clydeco.com/en/insights/2026/01/uae-issues-landmark-child-digital-safety-law
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [ae-legislation]
+
+- id: DIFC-REG10-NOTICE
+  instrument: DIFC Data Protection Regulations
+  citation: Regulation 10.2.2
+  jurisdiction: UAE-DIFC
+  title: AI notice, evidence and register
+  summary: Give a clear notice on first use that explains the purposes, limits, outputs, design principles and effect on people's rights. Keep evidence of human-intervention triggers and bias assessment, and a register of AI uses, ready on request.
+  when: difc and personal_data
+  applies_from: 2023-09-01
+  controls: [CTL-02, CTL-05, CTL-17, CTL-19]
+  source: https://www.dataguidance.com/sites/default/files/data_protection_regualtions_final.pdf
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [ae-difc-reg10]
+  note: Read in a copy of the regulation text hosted outside DIFC, because the DIFC site blocks scripts. Advisers report full enforcement from January 2026. Amendments were consulted on until 18 July 2026; whether they are now law is unconfirmed.
+
+- id: DIFC-REG10-DESIGN
+  instrument: DIFC Data Protection Regulations
+  citation: Regulation 10.3.1-10.3.2
+  jurisdiction: UAE-DIFC
+  title: AI design principles and human-defined purposes
+  summary: AI used commercially on personal data must be ethical, fair, transparent, secure and accountable by design. It may process data only for purposes that people define or approve, or within limits that people set.
+  when: difc and personal_data
+  applies_from: 2023-09-01
+  controls: [CTL-06, CTL-09, CTL-11, CTL-16]
+  source: https://www.dataguidance.com/sites/default/files/data_protection_regualtions_final.pdf
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [ae-difc-reg10]
+
+- id: DIFC-REG10-HIGH
+  instrument: DIFC Data Protection Regulations
+  citation: Regulation 10.3.3
+  jurisdiction: UAE-DIFC
+  title: Certification and Autonomous Systems Officer for high-risk AI
+  summary: AI may be used commercially for high-risk processing with new technology only if the Commissioner has set certification requirements, the system meets them, purposes are human-defined or approved, and an Autonomous Systems Officer is appointed. All four are needed.
+  when: difc and personal_data and difc_high_risk
+  applies_from: 2023-09-01
+  controls: [CTL-03, CTL-07, CTL-28]
+  source: https://www.dataguidance.com/sites/default/files/data_protection_regualtions_final.pdf
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [ae-difc-reg10]
+  note: Confirm with the Commissioner which certification requirements are in place before high-risk use.
+
+- id: DIFC-ADM
+  instrument: DIFC Data Protection Law
+  citation: DIFC Law 5 of 2020, Art. 38
+  jurisdiction: UAE-DIFC
+  title: Safeguards for solely automated decisions
+  summary: People have the right not to be subject to solely automated decisions with legal or similarly significant effects, with limited exceptions. The proposed law named online credit applications and recruitment tools as examples.
+  when: difc and personal_data and consequential and material_influence
+  applies_from: 2020-07-01
+  controls: [CTL-13, CTL-24]
+  source: https://www.tamimi.com/law-update/march-2021/articles/difc-dp-law-data-subject-rights/
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [ae-difc-law]
+  note: Wording read in the proposed law published by DIFC. Check it against the consolidated law.
+
+- id: DIFC-DPIA
+  instrument: DIFC Data Protection Law
+  citation: DIFC Law 5 of 2020, Art. 20
+  jurisdiction: UAE-DIFC
+  title: Impact assessment for high-risk processing
+  summary: Assess the impact before high-risk processing. That can include new technology that raises the risk to people, extensive profiling and more than trivial amounts of sensitive data. Record the reason if you decide an AI use is not high-risk.
+  when: difc and personal_data and (difc_high_risk or consequential or profiling or special_category)
+  applies_from: 2020-07-01
+  controls: [CTL-07, CTL-09]
+  source: https://www.dlapiperdataprotection.com/?t=law&c=AE2
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [ae-difc-law]
+
+- id: DIFC-BREACH
+  instrument: DIFC Data Protection Law
+  citation: DIFC Law 5 of 2020, Art. 41-42
+  jurisdiction: UAE-DIFC
+  title: Breach notification
+  summary: Report breaches that affect people's confidentiality, security or privacy to the Commissioner as soon as practicable, and tell the people affected where the risk is high. There is no fixed number of hours.
+  when: difc and personal_data
+  applies_from: 2020-07-01
+  controls: [CTL-11, CTL-23]
+  source: https://www.dlapiperdataprotection.com/?t=breach-notification&c=AE2
+  basis: secondary
+  last_verified: 2026-12-18
+  watch: [ae-difc-law]
+
+- id: ADGM-ADM
+  instrument: ADGM Data Protection Regulations 2021
+  citation: Rights on automated decisions
+  jurisdiction: UAE-ADGM
+  title: Safeguards for solely automated decisions
+  summary: People have the right not to be subject to decisions based only on automated processing, including profiling, that have legal or similarly significant effects.
+  when: adgm and personal_data and consequential and material_influence
+  applies_from: 2022-02-14
+  controls: [CTL-13, CTL-24]
+  source: https://www.adgm.com/operating-in-adgm/office-of-data-protection/for-individuals
+  basis: official
+  last_verified: 2026-12-18
+  watch: [ae-adgm-rights]
+  note: The date is when existing ADGM companies had to comply. It was not re-checked.
+
+- id: ADGM-DPIA
+  instrument: ADGM Data Protection Regulations 2021
+  citation: Data protection impact assessments
+  jurisdiction: UAE-ADGM
+  title: Data protection impact assessment
+  summary: Assess and reduce the risks before a new project, product or initiative that is likely to result in a high risk to people's rights.
+  when: adgm and personal_data and (consequential or profiling or special_category)
+  applies_from: 2022-02-14
+  controls: [CTL-07, CTL-09]
+  source: https://www.adgm.com/operating-in-adgm/office-of-data-protection/guidance
+  basis: official
+  last_verified: 2026-12-18
+  watch: [ae-adgm-guidance]
+  note: The date is when existing ADGM companies had to comply. It was not re-checked.
+
+- id: ADGM-BREACH
+  instrument: ADGM Data Protection Regulations 2021
+  citation: Art. 32
+  jurisdiction: UAE-ADGM
+  title: Breach notification within 72 hours
+  summary: Notify the Office of Data Protection of personal data breaches without undue delay and, where feasible, within 72 hours of becoming aware.
+  when: adgm and personal_data
+  applies_from: 2022-02-14
+  controls: [CTL-11, CTL-23]
+  source: https://www.adgm.com/operating-in-adgm/office-of-data-protection/data-breach-notifications
+  basis: official
+  last_verified: 2026-12-18
+  watch: [ae-adgm-breach]
+  note: The date is when existing ADGM companies had to comply. It was not re-checked.

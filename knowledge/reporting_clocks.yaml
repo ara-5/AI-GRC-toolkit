@@ -1,0 +1,78 @@
+# Incident reporting deadlines used in the incident response plan.
+- id: CLK-01
+  when: eu and personal_data
+  regime: GDPR Art. 33-34
+  trigger: Personal data breach, unless unlikely to result in risk to people
+  deadline: 72 hours from awareness; affected people without undue delay if high risk
+  recipient: Lead supervisory authority
+  basis: general
+- id: CLK-02
+  when: eu and is_provider and high_risk
+  regime: EU AI Act Art. 73
+  trigger: Serious incident linked to a high-risk AI system (from 2 December 2027, on our reading)
+  deadline: 15 days; 10 days for a death; 2 days for a widespread infringement or critical-infrastructure disruption
+  recipient: Market surveillance authority where the incident occurred
+  basis: official
+- id: CLK-03
+  when: eu and nis2_entity
+  regime: NIS2 Art. 23
+  trigger: Significant incident
+  deadline: 24-hour early warning; 72-hour notification; final report within one month
+  recipient: National CSIRT or competent authority
+  basis: general
+- id: CLK-04
+  when: eu and dora_entity
+  regime: DORA
+  trigger: Major ICT-related incident
+  deadline: Initial notice within 4 hours of classification and 24 hours of awareness; intermediate within 72 hours; final within one month
+  recipient: Financial competent authority
+  basis: general
+- id: CLK-05
+  when: ca and personal_data
+  regime: California Civil Code 1798.82 (SB 446)
+  trigger: Breach of California residents' personal information
+  deadline: 30 calendar days to individuals; Attorney General within 15 days of that notice if more than 500 residents
+  recipient: Affected residents; California Attorney General
+  basis: secondary
+- id: CLK-06
+  when: us and public_company
+  regime: SEC Form 8-K Item 1.05
+  trigger: Cybersecurity incident determined to be material
+  deadline: 4 business days after the materiality determination
+  recipient: SEC
+  basis: general
+- id: CLK-07
+  when: us and personal_data
+  regime: Other US state breach laws
+  trigger: Breach of residents' personal information as each state defines it
+  deadline: Varies by state; counsel confirms for every state with affected residents
+  recipient: Affected residents and state authorities
+  basis: general
+- id: CLK-08
+  when: uae_onshore and personal_data
+  regime: UAE Personal Data Protection Law Art. 9
+  trigger: Breach that harms the privacy, confidentiality or security of personal data
+  deadline: On becoming aware; the exact period waits for the Executive Regulations
+  recipient: UAE data regulator and affected people
+  basis: secondary
+- id: CLK-09
+  when: difc and personal_data
+  regime: DIFC Data Protection Law Art. 41-42
+  trigger: Breach that compromises a person's confidentiality, security or privacy
+  deadline: As soon as practicable; affected people too if high risk
+  recipient: DIFC Commissioner of Data Protection
+  basis: secondary
+- id: CLK-10
+  when: adgm and personal_data
+  regime: ADGM Data Protection Regulations Art. 32
+  trigger: Personal data breach, unless unlikely to result in risk to people
+  deadline: Without undue delay and, where feasible, 72 hours from awareness
+  recipient: ADGM Office of Data Protection
+  basis: official
+- id: CLK-11
+  when: uae_onshore and cbuae_licensed and personal_data
+  regime: Central Bank of the UAE consumer protection rules
+  trigger: Data breach that may put consumers at risk
+  deadline: Without undue delay to consumers; check the licence rules for notice to the Central Bank
+  recipient: Affected consumers; Central Bank of the UAE
+  basis: secondary
