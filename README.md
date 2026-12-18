@@ -113,7 +113,7 @@ The rule base holds 55 requirements, each with a source, a date and a note on ho
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     C["Company file"] --> E["Assessment engine"]
     K["Rules, controls and risks"] --> E
     E --> O["Word, Excel and dashboard"]
