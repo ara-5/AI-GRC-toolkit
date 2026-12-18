@@ -1,0 +1,41 @@
+name: Publish example site
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "output/**", ".github/workflows/pages.yml"]
+  workflow_run:                  # commits made by the weekly check do not trigger "push"
+    workflows: ["Weekly rule check"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: pages
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Collect the fictional example companies only
+        run: |
+          mkdir _site
+          cp site/index.html _site/
+          for c in larkmoor brindle-lending sablewing-finance; do
+            mkdir "_site/$c"
+            cp "output/$c"/*.docx "output/$c"/*.xlsx "_site/$c/"
+            cp "output/$c/10_AI_Risk_Dashboard.html" "_site/$c/index.html"
+          done
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+      - id: deploy
+        uses: actions/deploy-pages@v5

@@ -2,23 +2,25 @@
 
 Describe a company and its AI systems in one file. The toolkit works out which EU, US and UAE rules apply, scores risks and controls, and writes a full set of governance documents in Word and Excel. It also watches official sources and flags rules that may have changed.
 
+**[Open the live example dashboards](https://ara-5.github.io/AI-GRC-toolkit/)**
+
 ![AI risk dashboard for a fictional HR software company, with key figures, risk ratings for four AI systems and control status by area](docs/images/dashboard.png)
 
 > Screening aid and document generator. It is not legal advice, a certification or an independent audit. All three example companies are fictional.
 
-**Contents:** [Examples](#see-the-examples) · [Documents](#what-you-get-for-each-company) · [Security tests](#security-tests-on-a-live-chatbot) · [Use it](#use-it-for-your-company) · [Updates](#keep-it-up-to-date) · [Laws covered](#laws-and-standards-covered) · [How it works](#how-it-works) · [Limits](#limits)
+**Contents:** [Examples](#see-the-examples) · [Documents](#what-you-get-for-each-company) · [Security tests](#security-tests-on-a-live-chatbot) · [Use it](#use-it-for-your-company) · [Updates](#keep-it-up-to-date) · [Laws covered](#laws-and-standards-covered) · [How it works](#how-it-works) · [Limits](#limits) · [Licence](#licence)
 
 ## See the examples
 
 The same rules give different results for each company. Figures are from 18 December 2026.
 
-| Company | Profile | AI systems | Rule matches | Open findings |
-|---|---|---|---|---|
-| [Larkmoor Systems](output/larkmoor/) | HR software, EU and US | 4 | 53 | 25, of which 7 high or critical |
-| [Brindle Lending](output/brindle-lending/) | Online lender, US only | 2 | 10 | 25, of which 15 high or critical |
-| [Sablewing Finance](output/sablewing-finance/) | Finance company, UAE only | 3 | 31 | 23, of which 9 high or critical |
+| Company | Profile | AI systems | Rule matches | Open findings | Files |
+|---|---|---|---|---|---|
+| [Larkmoor Systems](https://ara-5.github.io/AI-GRC-toolkit/larkmoor/) | HR software, EU and US | 4 | 53 | 25, of which 7 high or critical | [Documents](output/larkmoor/) |
+| [Brindle Lending](https://ara-5.github.io/AI-GRC-toolkit/brindle-lending/) | Online lender, US only | 2 | 10 | 25, of which 15 high or critical | [Documents](output/brindle-lending/) |
+| [Sablewing Finance](https://ara-5.github.io/AI-GRC-toolkit/sablewing-finance/) | Finance company, UAE only | 3 | 31 | 23, of which 9 high or critical | [Documents](output/sablewing-finance/) |
 
-A rule match is one legal requirement that applies, or may apply, to one AI system. To see a dashboard, download `10_AI_Risk_Dashboard.html` from a company folder and open it in a browser. GitHub shows only its code.
+A rule match is one legal requirement that applies, or may apply, to one AI system. Company names open the live dashboard.
 
 ## What you get for each company
 
@@ -128,6 +130,7 @@ flowchart TD
 | `engine/` | Assessment logic and document builders |
 | `testlab/` | A local chatbot and the runner that attacks it for security tests T01 to T08 |
 | `output/` | Generated documents, one folder per company |
+| `site/` | Landing page for the live examples. Only the three fictional companies are published |
 | `docs/images/` | Screenshots on this page, taken on 18 December 2026 |
 | `tests/` | Run with `python -m pytest tests -q` |
 
@@ -146,3 +149,7 @@ Choices worth knowing:
 - `knowledge/standards.yaml` lists topics that are not covered, such as EU Member State law, most US state privacy laws and UAE emirate laws.
 - Most UAE rules are marked `secondary`, because the UAE legislation portal and the DIFC site block scripts. `grc.py watch` lists them under "Check by hand".
 - ISO topics use our own short descriptions. You need the standards for exact wording.
+
+## Licence
+
+[MIT](LICENSE). It covers the code and the content written for this project. Text copied from official pages in `knowledge/snapshots/` and `updates/` belongs to its publishers and is kept only to detect changes.
