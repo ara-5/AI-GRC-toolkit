@@ -1,6 +1,6 @@
 # Rule changes to review
 
-Last check: 2026-12-18
+Last check: 2026-12-21
 
 ## EDPB documents (`edpb-docs`)
 
