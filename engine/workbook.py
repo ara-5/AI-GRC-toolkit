@@ -147,12 +147,13 @@ def build_workbook(a, path):
             laws.setdefault(c, set()).add(o["id"])
     rows = [[c["id"], c["title"], c["domain"], c["owner"], "Yes" if c["applies"] else "No", c["status_label"], c["evidence_ref"], c["tested"],
              f'=IF(E{r}="No",0,IF(F{r}="Implemented",IF(TRIM(G{r})<>"",1,0.5),IF(F{r}="Partial",0.5,0)))', c["objective"], c["test"],
-             ", ".join(c["nist"]), ", ".join(c["iso42001"]), ", ".join(c["iso27001"]), ", ".join(c["soc2"]), ", ".join(c["owasp"]), ", ".join(sorted(laws.get(c["id"], [])))]
+             ", ".join(c["nist"]), ", ".join(c["iso42001"]), ", ".join(c["iso27001"]), ", ".join(c["soc2"]), ", ".join(c["owasp"]), ", ".join(sorted(laws.get(c["id"], []))),
+             (c["check_note"] + ". " if c["check_note"] else "") + c["auto_ref"]]
             for r, c in enumerate(a["controls"], FIRST)]
     ws, last_ctl = _sheet(wb, "Controls", tag + "One control, many frameworks. Implemented counts in full only when evidence is recorded.",
                           ["Control ID", "Control", "Domain", "Owner", "Applies", "Status", "Evidence", "Last tested", "Score", "Objective", "How to test",
-                           "NIST AI RMF 1.0", "ISO 42001 Annex A", "ISO 27001 Annex A", "SOC 2 TSC", "OWASP LLM / Agentic", "Applicable laws"],
-                          [10, 28, 14, 22, 8, 15, 32, 12, 8, 36, 36, 24, 20, 18, 18, 22, 32], rows, inputs=["Status", "Evidence", "Last tested"], colour=["Status"])
+                           "NIST AI RMF 1.0", "ISO 42001 Annex A", "ISO 27001 Annex A", "SOC 2 TSC", "OWASP LLM / Agentic", "Applicable laws", "Automated checks (not counted in the score)"],
+                          [10, 28, 14, 22, 8, 15, 32, 12, 8, 36, 36, 24, 20, 18, 18, 22, 32, 34], rows, inputs=["Status", "Evidence", "Last tested"], colour=["Status"])
     for r in range(FIRST, last_ctl + 1):
         ws.cell(r, 9).number_format = "0%"
     _dropdown(ws, list(STATUS_LABEL.values()), f"F{FIRST}:F{last_ctl}")
@@ -164,7 +165,7 @@ def build_workbook(a, path):
         use = "Used in control status." if ev["fresh"] else f"Not used: older than {MAX_AGE_DAYS} days at build time."
         sources = {x["id"]: x for x in ev["sources"]}
         _sheet(wb, "Automated Evidence", tag + f"Read-only checks of real system settings, collected {ev['collected'][:16].replace('T', ' ')} UTC ({ev['file']}). {use} "
-               "A failed check lowers a control stated as implemented to partial. A check never proves a whole control.",
+               "A failed check lowers a control stated as implemented to partial. A passing check never raises a score.",
                ["Source", "Target", "Check", "Control", "What is checked", "Expected", "Result", "Observed", "Does not prove"],
                [9, 26, 8, 10, 34, 34, 12, 44, 50],
                [[x["source"], sources[x["source"]]["target"], x["id"], x["control"], x["title"], x["expected"], word[x["result"]], x["observed"], x["does_not_prove"]]

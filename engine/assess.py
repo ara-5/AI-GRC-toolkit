@@ -50,13 +50,13 @@ def assess(company, knowledge, today=None, open_reviews=(), evidence=None):
         status = declared.get("status", "unknown") if applies else "n/a"
         evidence = declared.get("evidence") or ""
         checks = [x for x in usable["checks"] if x["control"] == c["id"]] if usable and applies else []
-        stated, note = STATUS_LABEL[status], ""
+        stated, auto_ref, note = STATUS_LABEL[status], "", ""
         if checks:
-            status, evidence, note = auto.apply(status, evidence, checks, usable["collected"])
+            status, auto_ref, note = auto.apply(status, checks, usable["collected"])
         row = {**c, "applies": applies, "scope": [k for k, v in scope.items() if v is not False], "status": status,
                "status_label": STATUS_LABEL[status], "evidence_ref": evidence, "tested": declared.get("tested"),
                "owner": declared.get("owner") or company["roles"][c["owner_role"]],
-               "checks": checks, "stated": stated, "check_note": note,
+               "checks": checks, "stated": stated, "check_note": note, "auto_ref": auto_ref,
                "score": control_score(status, evidence) if applies else None}
         controls.append(row)
         by_id[c["id"]] = row
