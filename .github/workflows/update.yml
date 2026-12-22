@@ -14,6 +14,10 @@ concurrency: rule-check
 jobs:
   update:
     runs-on: ubuntu-latest
+    env:
+      # Optional. A fine-grained token with read access to repository administration and security settings.
+      # Without it, automated evidence is not collected and goes out of date after 30 days.
+      GRC_EVIDENCE_TOKEN: ${{ secrets.GRC_EVIDENCE_TOKEN }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -22,12 +26,15 @@ jobs:
       - run: pip install -r requirements.txt
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-calc
       - run: python -m pytest tests -q
+      - name: Collect automated evidence
+        if: env.GRC_EVIDENCE_TOKEN != ''
+        run: python grc.py evidence
       - run: python grc.py update
       - name: Save results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add knowledge updates output
+          git add knowledge updates output evidence
           git diff --cached --quiet || (git commit -m "Weekly rule check" && git push)
       - name: Open an issue when a rule needs review
         env:

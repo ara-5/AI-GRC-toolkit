@@ -1,0 +1,39 @@
+# Automated evidence checks. Each one reads a setting from a real system, read-only, and supports one control.
+# A check can supply evidence for a control or contradict it. It never proves the whole control on its own,
+# so "does_not_prove" says what a person must still look at. The code for each check is in engine/evidence.py.
+- {id: G01, source: github, control: CTL-29, title: Changes to the main branch go through a pull request,
+   expected: "Branch protection or a ruleset requires a pull request before merging",
+   does_not_prove: "That someone other than the author approved it. A one-person team cannot separate these duties. Model, prompt and data changes outside the repository are not covered."}
+- {id: G02, source: github, control: CTL-29, title: History on the main branch cannot be rewritten or deleted,
+   expected: "Force pushes and branch deletion are blocked",
+   does_not_prove: "That changes were approved, only that the record of them cannot be rewritten."}
+- {id: G03, source: github, control: CTL-16, title: Checks must pass before a change is merged,
+   expected: "Branch protection or a ruleset lists required status checks",
+   does_not_prove: "That the checks test anything meaningful, or that acceptance criteria for model quality exist."}
+- {id: G04, source: github, control: CTL-16, title: Tests run automatically on every change,
+   expected: "A workflow triggered by push or pull request runs the test suite",
+   does_not_prove: "That the tests cover the AI system's behaviour. Passing tests are not a release approval."}
+- {id: G05, source: github, control: CTL-11, title: Secret scanning is on,
+   expected: "Secret scanning is enabled",
+   does_not_prove: "Anything about personal or confidential data in prompts, outputs or logs. It covers credentials in code only."}
+- {id: G06, source: github, control: CTL-11, title: Pushes that contain secrets are blocked,
+   expected: "Push protection is enabled",
+   does_not_prove: "Protection for secrets that the scanner does not recognise."}
+- {id: G07, source: github, control: CTL-11, title: No exposed secrets are left open,
+   expected: "No open secret scanning alerts",
+   does_not_prove: "That secrets exposed before scanning began have been rotated."}
+- {id: G08, source: github, control: CTL-14, title: Vulnerable dependencies are reported,
+   expected: "Dependabot alerts are enabled",
+   does_not_prove: "That alerts are read and fixed on time, or that model files and AI services are covered."}
+- {id: G09, source: github, control: CTL-14, title: No serious dependency vulnerabilities are left open,
+   expected: "No open critical or high Dependabot alerts",
+   does_not_prove: "Resistance to AI attacks such as prompt injection. That needs the AI Security Test Plan."}
+- {id: G10, source: github, control: CTL-14, title: Code is scanned for security flaws,
+   expected: "Code scanning has at least one analysis",
+   does_not_prove: "That findings are fixed, or anything about the model itself."}
+- {id: G11, source: github, control: CTL-29, title: Automated workflows cannot change code by default,
+   expected: "The default workflow token is read-only",
+   does_not_prove: "That individual workflows ask only for the permissions they need."}
+- {id: G12, source: github, control: CTL-08, title: Outsiders can report a security problem privately,
+   expected: "Private vulnerability reporting is on, or the repository has a SECURITY.md file",
+   does_not_prove: "That staff can raise AI concerns safely, or that reports are answered."}

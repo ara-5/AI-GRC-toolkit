@@ -3,6 +3,7 @@
     python grc.py new "Company Name"     create a company file to fill in
     python grc.py check  [company]       check company files for mistakes
     python grc.py build  [company]       create or refresh the reports (all companies if none named)
+    python grc.py evidence [company]     read control evidence from the company's systems (read-only), then build
     python grc.py watch                  check official sources for rule changes
     python grc.py update                 watch, then rebuild companies whose results changed (use this weekly)
     python grc.py review                 show rule changes waiting for a decision
@@ -17,6 +18,7 @@ import sys
 from datetime import date, datetime
 from pathlib import Path
 
+from engine import evidence as collector
 from engine import watch as watcher
 from engine.assess import assess, open_findings
 from engine.dashboard import build_dashboard
@@ -68,7 +70,9 @@ def content_key(a):
     engine = [p.read_text(encoding="utf-8") for p in [Path(__file__), *sorted((Path(__file__).parent / "engine").glob("*.py"))]]
     facts = {k: v for k, v in snapshot(a).items() if k != "built"}
     timing = [[o["id"], o["system"], o["timing"]] for o in a["obligations"]]
-    text = json.dumps([engine, a["company"], a["knowledge"], a["reviews"], facts, timing], sort_keys=True,
+    ev = a["evidence"]
+    checks = [ev["fresh"], [[x["source"], x["id"], x["result"], x["observed"]] for x in ev["checks"]]] if ev else None
+    text = json.dumps([engine, a["company"], a["knowledge"], a["reviews"], facts, timing, checks], sort_keys=True,
                       default=lambda v: sorted(v) if isinstance(v, (set, frozenset)) else str(v))
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
@@ -103,7 +107,7 @@ def clear_old(folder, old):
 
 def build(path, knowledge, today, only_if_changed=False):
     company = load_company(path, knowledge)
-    a = assess(company, knowledge, today, watcher.load_queue())
+    a = assess(company, knowledge, today, watcher.load_queue(), collector.latest(path.stem, today) if company.get("evidence_sources") else None)
     folder = OUTPUT / path.stem
     folder.mkdir(parents=True, exist_ok=True)
     state = folder / "state.json"
@@ -166,6 +170,27 @@ def cmd_build(args, knowledge, today, only_if_changed=False):
     return 1 if bad else 0
 
 
+def cmd_evidence(args, knowledge, today):
+    paths = [p for p in company_files(args.company) if (load_company(p, knowledge).get("evidence_sources"))]
+    if not paths:
+        sys.exit("No company file lists evidence_sources. See companies/_template.yaml.")
+    token = collector.find_token()
+    if not token:
+        print("No GitHub token found, so only public settings can be read. Sign in with 'gh auth login' or set GRC_EVIDENCE_TOKEN.")
+    for path in paths:
+        record = collector.collect(load_company(path, knowledge), knowledge, token=token)
+        saved = collector.save(record)
+        counts = {k: sum(c["result"] == k for c in record["checks"]) for k in ("pass", "fail", "not_checked")}
+        print(f"{path.stem}: {len(record['checks'])} checks, {counts['pass']} passed, {counts['fail']} failed, {counts['not_checked']} not readable. Saved {saved.relative_to(ROOT).as_posix()}")
+        for s in record["sources"]:
+            print(f"  Source {s['id']}: {s['target']}, read with {s['access'] or 'no'} access")
+        for c in record["checks"]:
+            print(f"  {c['id']} {c['result'].replace('_', ' '):<11} {c['control']}  {c['title']}: {c['observed']}")
+    for path in paths:
+        build(path, knowledge, today)
+    return 0
+
+
 def cmd_watch(args, knowledge, today):
     s = watcher.watch(knowledge, today)
     print(f"Checked {len(s['new']) + len(s['same']) + len(s['changed']) + len(s['failed'])} sources: {len(s['same'])} unchanged, {len(s['changed'])} changed, {len(s['new'])} new baselines, {len(s['failed'])} failed.")
@@ -206,7 +231,7 @@ def main():
     parser.add_argument("--as-of", type=date.fromisoformat, default=date.today(), help="pretend today is YYYY-MM-DD")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("new").add_argument("name")
-    for name in ("check", "build"):
+    for name in ("check", "build", "evidence"):
         sub.add_parser(name).add_argument("company", nargs="?")
     sub.add_parser("watch")
     sub.add_parser("update")

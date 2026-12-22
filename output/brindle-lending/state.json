@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18",
+ "built": "2026-12-22",
  "rules": {
   "US-FTC-5 / SYS-002": [
    "No unfair or deceptive AI practices or claims",
@@ -289,16 +289,16 @@
    "Low"
   ]
  },
- "key": "fb764d3cb358441dd247a50b554ce5fdf799c9138a66e5fd7098182c1f2712cd",
+ "key": "399f60b4678a9ffe405c5cd1ef3e09aa8c17d287065b10dadab2ef264326d3af",
  "files": {
-  "01_AI_Governance_Policy.docx": "924c4d875aeb2303ea41cfb25956ee68cecc69321871ee859c5766646ba05345",
-  "02_AI_GRC_Workbook.xlsx": "2394bb7eeefb109fdc772cd0e558b8568df55f31ef575fd58a3cb8deb3ec596f",
-  "03_AI_Impact_Assessment_SYS-001.docx": "3836119c6effda7c021d67f06502986aa9209556ba45f0d4003f7ce5e73bf87a",
-  "04_Third_Party_AI_Risk_Assessment.docx": "f536a4f3056db680d2404d7b523f8bd5082460d28c0a86377b2b9a7878ccab6c",
-  "05_AI_Incident_Response_Plan.docx": "056833803ef15e7e12395b28d0250f1c955375aa3a5d0d1c89c20d4731249141",
-  "06_AI_Audit_Report.docx": "dc59885c99a1ea073bba9ee284d10c7f75327bd9bf7df46e5e05f66803e13c96",
-  "07_AI_Security_Test_Plan.docx": "bdc6a564becd3f3419e235e069c03c8e0eda3db2557da76a119d65ab4a9cfc8d",
-  "09_Board_Memo.docx": "71249d5e1972f56c934db85138d1a1c511c20e88267b0888544a5b1fee81bc89",
-  "10_AI_Risk_Dashboard.html": "2dbc4ad79c10f478e23e9de9959105869e510f990f0090c5813d340b018b2fa4"
+  "01_AI_Governance_Policy.docx": "cdd7237882021be22f2d2f7ceee03f558bca7524f408d081a60527723de31b16",
+  "02_AI_GRC_Workbook.xlsx": "0df03bd0d24aad1b976c089f3203c94288bd8d5f4372bf6c27d8855137386b8e",
+  "03_AI_Impact_Assessment_SYS-001.docx": "4530e1851ea536b002098c95e7ab3ecb921427df01e59040ddd13dc2caa58769",
+  "04_Third_Party_AI_Risk_Assessment.docx": "57b7599769646840f567614f3090df5b650fb3c2eb4b8187a0c0bb75b88bce40",
+  "05_AI_Incident_Response_Plan.docx": "d4519d894c06514ff01f6ddf742374a1b7cd7770a6ffc379a320bb99b8451572",
+  "06_AI_Audit_Report.docx": "e8c9678db306f1c8f3cc37c646a9cce1bb147a164e11ae3b93e395e2f78ee0a0",
+  "07_AI_Security_Test_Plan.docx": "969a19eee29d78f96a1f10a0b83ecec7e201e0d3287b6e0ace78240c4f4d9219",
+  "09_Board_Memo.docx": "680253698520c996cd9bceb673719cb95dd9546682e096633b8e05e57c8319a9",
+  "10_AI_Risk_Dashboard.html": "0e5941c479c086671ca95798894d3b16b6db8090e27a1d5473d03cdb09dc445c"
  }
 }

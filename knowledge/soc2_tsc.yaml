@@ -1,0 +1,65 @@
+# AICPA Trust Services Criteria (2017, points of focus revised 2022), the criteria for a SOC 2 examination.
+# Topics are our own short descriptions, not the AICPA's wording; use the published criteria for exact text.
+# The mapping in controls.yaml is ours, not an AICPA mapping. Security (CC) is in every SOC 2; the other categories are optional.
+# Source: https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022
+CC1.1: {category: Security, topic: "Commitment to integrity and ethical values"}
+CC1.2: {category: Security, topic: "Board independence and oversight of internal control"}
+CC1.3: {category: Security, topic: "Structures, reporting lines and authority"}
+CC1.4: {category: Security, topic: "Hiring, developing and keeping competent people"}
+CC1.5: {category: Security, topic: "Holding people accountable for internal control"}
+CC2.1: {category: Security, topic: "Quality information to support internal control"}
+CC2.2: {category: Security, topic: "Internal communication of objectives and responsibilities"}
+CC2.3: {category: Security, topic: "Communication with outside parties"}
+CC3.1: {category: Security, topic: "Clear objectives so that risks can be identified"}
+CC3.2: {category: Security, topic: "Identifying and analysing risks"}
+CC3.3: {category: Security, topic: "Considering the potential for fraud"}
+CC3.4: {category: Security, topic: "Identifying significant changes that affect controls"}
+CC4.1: {category: Security, topic: "Ongoing and separate evaluations of controls"}
+CC4.2: {category: Security, topic: "Reporting and fixing control deficiencies"}
+CC5.1: {category: Security, topic: "Choosing control activities that reduce risk"}
+CC5.2: {category: Security, topic: "General controls over technology"}
+CC5.3: {category: Security, topic: "Putting controls into policies and procedures"}
+CC6.1: {category: Security, topic: "Logical access security, including an inventory of assets"}
+CC6.2: {category: Security, topic: "Registering and authorising users"}
+CC6.3: {category: Security, topic: "Role-based access, least privilege and removal of access"}
+CC6.4: {category: Security, topic: "Physical access to facilities and equipment"}
+CC6.5: {category: Security, topic: "Protection of data on retired physical assets"}
+CC6.6: {category: Security, topic: "Protection against threats from outside the system boundary"}
+CC6.7: {category: Security, topic: "Restricting the movement and transmission of data"}
+CC6.8: {category: Security, topic: "Preventing or detecting malicious or unauthorised software"}
+CC7.1: {category: Security, topic: "Detecting configuration changes and new vulnerabilities"}
+CC7.2: {category: Security, topic: "Monitoring for anomalies that indicate attacks or errors"}
+CC7.3: {category: Security, topic: "Evaluating security events to decide whether they are incidents"}
+CC7.4: {category: Security, topic: "Responding to incidents"}
+CC7.5: {category: Security, topic: "Recovering from incidents"}
+CC8.1: {category: Security, topic: "Authorising, testing, approving and recording changes"}
+CC9.1: {category: Security, topic: "Reducing the risk of business disruption"}
+CC9.2: {category: Security, topic: "Managing vendor and business partner risk"}
+A1.1: {category: Availability, topic: "Capacity planning and monitoring"}
+A1.2: {category: Availability, topic: "Backup, recovery infrastructure and environmental protection"}
+A1.3: {category: Availability, topic: "Testing recovery plans"}
+C1.1: {category: Confidentiality, topic: "Identifying and protecting confidential information"}
+C1.2: {category: Confidentiality, topic: "Disposing of confidential information"}
+PI1.1: {category: Processing integrity, topic: "Defining the data and specifications for processing"}
+PI1.2: {category: Processing integrity, topic: "Complete and accurate inputs"}
+PI1.3: {category: Processing integrity, topic: "Complete, accurate and timely processing"}
+PI1.4: {category: Processing integrity, topic: "Complete and accurate outputs, sent only to the right people"}
+PI1.5: {category: Processing integrity, topic: "Storing inputs and outputs completely and accurately"}
+P1.1: {category: Privacy, topic: "Privacy notice"}
+P2.1: {category: Privacy, topic: "Choice and consent"}
+P3.1: {category: Privacy, topic: "Collecting only what the stated purpose needs"}
+P3.2: {category: Privacy, topic: "Explicit consent where required"}
+P4.1: {category: Privacy, topic: "Using personal data only for its stated purpose"}
+P4.2: {category: Privacy, topic: "Retention of personal data"}
+P4.3: {category: Privacy, topic: "Disposal of personal data"}
+P5.1: {category: Privacy, topic: "People's access to their own data"}
+P5.2: {category: Privacy, topic: "Correction of personal data"}
+P6.1: {category: Privacy, topic: "Disclosure to third parties with consent"}
+P6.2: {category: Privacy, topic: "Record of authorised disclosures"}
+P6.3: {category: Privacy, topic: "Record of unauthorised disclosures"}
+P6.4: {category: Privacy, topic: "Privacy commitments from vendors"}
+P6.5: {category: Privacy, topic: "Vendors reporting unauthorised disclosures"}
+P6.6: {category: Privacy, topic: "Telling affected people about breaches"}
+P6.7: {category: Privacy, topic: "Telling people what was disclosed about them"}
+P7.1: {category: Privacy, topic: "Accurate, complete and relevant personal data"}
+P8.1: {category: Privacy, topic: "Handling privacy questions, complaints and disputes"}

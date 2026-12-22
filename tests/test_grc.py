@@ -50,6 +50,15 @@ def test_references_resolve():
     assert {c for i in K["impacts"] for c in i["safeguard"]} <= controls
 
 
+def test_soc2_mapping_uses_real_criteria():
+    criteria = K["soc2_tsc"]
+    assert len(criteria) == 61 and sum(k.startswith("CC") for k in criteria) == 33
+    assert {x for c in K["controls"] for x in c["soc2"]} <= set(criteria)
+    a = run()
+    status = {t["ref"]: t["status"] for t in a["soc2"]}
+    assert status["CC6.4"].startswith("Outside this toolkit") and status["CC8.1"] in ("Supported", "Partly supported", "Not supported")
+
+
 def test_every_iso42001_control_is_mapped():
     mapped = {ref for c in K["controls"] for ref in c["iso42001"]}
     assert len(K["iso42001_annex_a"]) == 38 and mapped == set(K["iso42001_annex_a"])

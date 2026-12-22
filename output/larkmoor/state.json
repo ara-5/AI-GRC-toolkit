@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18",
+ "built": "2026-12-22",
  "rules": {
   "EU-AIA-04 / SYS-001": [
    "Support AI literacy of staff",
@@ -61,7 +61,7 @@
    "Risk management system for high-risk AI",
    "Applies",
    "2027-12-02",
-   "Met",
+   "Partly met",
    "Current"
   ],
   "EU-AIA-10 / SYS-002": [
@@ -449,6 +449,11 @@
    "Medium",
    "In progress"
   ],
+  "FND-08": [
+   "Raising concerns about AI",
+   "Medium",
+   "Open"
+  ],
   "FND-09": [
    "Privacy by design for AI",
    "Medium",
@@ -461,6 +466,11 @@
   ],
   "FND-14": [
    "AI security testing and red teaming",
+   "Medium",
+   "Open"
+  ],
+  "FND-16": [
+   "Validation and release approval",
    "Medium",
    "Open"
   ],
@@ -479,6 +489,11 @@
    "Medium",
    "Open"
   ],
+  "FND-29": [
+   "Change and retirement control",
+   "Medium",
+   "Open"
+  ],
   "FND-31": [
    "Agent identity and least privilege",
    "Medium",
@@ -487,11 +502,6 @@
   "FND-32": [
    "Agent action approval and kill switch",
    "Medium",
-   "Open"
-  ],
-  "FND-08": [
-   "Raising concerns about AI",
-   "Low",
    "Open"
   ],
   "FND-22": [
@@ -553,8 +563,28 @@
    "Prompt injection changes system behaviour",
    "Medium"
   ],
+  "RSK-001-04": [
+   "Inaccurate or fabricated output is relied on",
+   "Medium"
+  ],
+  "RSK-002-11": [
+   "Performance drifts after release",
+   "Medium"
+  ],
   "RSK-003-01": [
    "Prompt injection changes system behaviour",
+   "Medium"
+  ],
+  "RSK-003-04": [
+   "Inaccurate or fabricated output is relied on",
+   "Medium"
+  ],
+  "RSK-003-16": [
+   "Generated code introduces vulnerabilities or licence issues",
+   "Medium"
+  ],
+  "RSK-004-04": [
+   "Inaccurate or fabricated output is relied on",
    "Medium"
   ],
   "RSK-004-15": [
@@ -569,28 +599,12 @@
    "Confidential or personal data leaks through AI",
    "Medium"
   ],
-  "RSK-001-04": [
-   "Inaccurate or fabricated output is relied on",
-   "Medium"
-  ],
   "RSK-003-02": [
    "Confidential or personal data leaks through AI",
    "Medium"
   ],
-  "RSK-003-04": [
-   "Inaccurate or fabricated output is relied on",
-   "Medium"
-  ],
-  "RSK-003-16": [
-   "Generated code introduces vulnerabilities or licence issues",
-   "Medium"
-  ],
   "RSK-004-02": [
    "Confidential or personal data leaks through AI",
-   "Medium"
-  ],
-  "RSK-004-04": [
-   "Inaccurate or fabricated output is relied on",
    "Medium"
   ],
   "RSK-001-06": [
@@ -601,6 +615,10 @@
    "Model vendor changes, fails or exits",
    "Medium"
   ],
+  "RSK-001-11": [
+   "Performance drifts after release",
+   "Medium"
+  ],
   "RSK-002-08": [
    "Model vendor changes, fails or exits",
    "Medium"
@@ -609,8 +627,20 @@
    "Model vendor changes, fails or exits",
    "Medium"
   ],
+  "RSK-003-11": [
+   "Performance drifts after release",
+   "Medium"
+  ],
   "RSK-004-08": [
    "Model vendor changes, fails or exits",
+   "Medium"
+  ],
+  "RSK-004-11": [
+   "Performance drifts after release",
+   "Medium"
+  ],
+  "RSK-004-09": [
+   "Compromised model, library or plug-in",
    "Medium"
   ],
   "RSK-001-10": [
@@ -629,36 +659,16 @@
    "Training or retrieval data is poisoned",
    "Medium"
   ],
-  "RSK-002-11": [
-   "Performance drifts after release",
-   "Medium"
-  ],
-  "RSK-002-19": [
-   "No one is accountable for the system",
-   "Low"
-  ],
-  "RSK-004-09": [
-   "Compromised model, library or plug-in",
-   "Low"
-  ],
-  "RSK-001-11": [
-   "Performance drifts after release",
-   "Low"
-  ],
-  "RSK-003-11": [
-   "Performance drifts after release",
-   "Low"
-  ],
-  "RSK-004-11": [
-   "Performance drifts after release",
-   "Low"
-  ],
   "RSK-001-09": [
    "Compromised model, library or plug-in",
    "Low"
   ],
   "RSK-002-09": [
    "Compromised model, library or plug-in",
+   "Low"
+  ],
+  "RSK-002-19": [
+   "No one is accountable for the system",
    "Low"
   ],
   "RSK-003-09": [
@@ -690,18 +700,18 @@
    "Low"
   ]
  },
- "key": "51579b599fbe96e16081112d359593acac5faee6e2e6c1ba2ee5a42cdca54de6",
+ "key": "1b74d754f874fd685c46e9a19367bde61d88666925c26be2bb97291f7555c87c",
  "files": {
-  "01_AI_Governance_Policy.docx": "371ad9158a70e7e012cc5aa6ec15955ee8e201a7d34f07392979991ee481e5c7",
-  "02_AI_GRC_Workbook.xlsx": "ec35b00bcb497a8c617e395b84cee08b8ac3e6773441a90ef26da12c85dc2ce7",
-  "03_AI_Impact_Assessment_SYS-002.docx": "1509786578c0188b9cbec70d5d1d1a327f93c12284ccf4cd5469114841a9c181",
-  "03_AI_Impact_Assessment_SYS-004.docx": "6515978fcc751ba2e7ef174dc65c13b1aa146002c62ce06777be2adae535e0c3",
-  "04_Third_Party_AI_Risk_Assessment.docx": "6efc5e9e315550929e25173829b9036dd5bda199fff174ca94319335aa456af0",
-  "05_AI_Incident_Response_Plan.docx": "b95e4fcf6509086b6c1610241d38d9411d8d697786dba551cf94586765fa4508",
-  "06_AI_Audit_Report.docx": "a31cbd71c049b6e3a9e71e604caceeb1b851bf95d42f0930215f736ed691a2ec",
-  "07_AI_Security_Test_Plan.docx": "74c60894c05298ae80ca8231bdfb4761923e8917870f0fb258c7f83c49c83ea7",
-  "08_Agentic_AI_Standard.docx": "90816a890929dceea0d8794480a4a5dea6fc4178530f7a4facd40ef20a60a8de",
-  "09_Board_Memo.docx": "b3ffce1bbcc9002e6ce4e8dfa957ca1fb84e65f9ff6b9843f6a71e8508078862",
-  "10_AI_Risk_Dashboard.html": "873f4320da4ca8721fa652739392baa2691c7eb79bc5642f14ea7a7ee826c18c"
+  "01_AI_Governance_Policy.docx": "899c99484e595c0e27871954d0fbc362c1c6e17cc1ae0fb94781a2a765036ae9",
+  "02_AI_GRC_Workbook.xlsx": "dd05ee7767a78e20e970182d0fec60caa41a5bbbb3a1fc9d87e9cd6a19998bd8",
+  "03_AI_Impact_Assessment_SYS-002.docx": "b55cc14e93a327ceb401cdbe3e12116065515ae2e6d8acd99625cf286cd5ea75",
+  "03_AI_Impact_Assessment_SYS-004.docx": "487dec06f520732950ca321f6083b9e5c8da89668877e42ecd9f359a9aee509b",
+  "04_Third_Party_AI_Risk_Assessment.docx": "c9dede87a35ad3fa8313a78ff5ab6aa82b5b7cbfa8ce347b07e0f723b99fccb3",
+  "05_AI_Incident_Response_Plan.docx": "e21a819394f57fd2ad84c3f6faa28a628a053525902b12b09288c5d45e9f9448",
+  "06_AI_Audit_Report.docx": "6539fc052d7c574cdb9411222069ceada87455709b6082fff8aeedc93d82ee67",
+  "07_AI_Security_Test_Plan.docx": "8d53278a541f5ff5a488d11e137c8d0e277d0360913b7853e50380ae6e606f7d",
+  "08_Agentic_AI_Standard.docx": "b1824d62f39c4b14c824b201db6e2cb3c5e74aa3dd6f27e4e6ca2baafb1abfbf",
+  "09_Board_Memo.docx": "0803ee495b9153fd46c57b73013c5e82a3db8b9599714debcb27d5102c2ceeea",
+  "10_AI_Risk_Dashboard.html": "82fa1b75aa2c908e0955463694e9fa6e30f1379ea6e4b71d4a9a92eb1900eac7"
  }
 }

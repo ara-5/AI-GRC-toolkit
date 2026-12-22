@@ -2,6 +2,7 @@
 import math
 from datetime import date, timedelta
 
+from . import evidence as auto
 from .facts import LABELS, evaluate, question
 
 MAX_REDUCTION = 0.7          # strong controls remove at most 70% of inherent risk
@@ -32,8 +33,10 @@ def coverage_label(score):
     return "Met" if score >= 0.999 else "Not met" if score <= 0.001 else "Partly met"
 
 
-def assess(company, knowledge, today=None, open_reviews=()):
+def assess(company, knowledge, today=None, open_reviews=(), evidence=None):
     today = today or date.today()
+    collected = evidence                                        # the loop below reuses the name for each control's evidence text
+    usable = collected if collected and collected.get("fresh") else None
     systems = company["systems"]
     under_review = {oid for item in open_reviews for oid in item["obligations"]}
 
@@ -46,9 +49,14 @@ def assess(company, knowledge, today=None, open_reviews=()):
         declared = (company.get("controls") or {}).get(c["id"]) or {}
         status = declared.get("status", "unknown") if applies else "n/a"
         evidence = declared.get("evidence") or ""
+        checks = [x for x in usable["checks"] if x["control"] == c["id"]] if usable and applies else []
+        stated, note = STATUS_LABEL[status], ""
+        if checks:
+            status, evidence, note = auto.apply(status, evidence, checks, usable["collected"])
         row = {**c, "applies": applies, "scope": [k for k, v in scope.items() if v is not False], "status": status,
                "status_label": STATUS_LABEL[status], "evidence_ref": evidence, "tested": declared.get("tested"),
                "owner": declared.get("owner") or company["roles"][c["owner_role"]],
+               "checks": checks, "stated": stated, "check_note": note,
                "score": control_score(status, evidence) if applies else None}
         controls.append(row)
         by_id[c["id"]] = row
@@ -136,7 +144,8 @@ def assess(company, knowledge, today=None, open_reviews=()):
     findings = []
     for c in controls:
         failed = [t for t in tests if t["control"] == c["id"] and t["result"] == "fail"]
-        if not c["applies"] or (c["score"] == 1.0 and not failed):
+        broken = [x for x in c["checks"] if x["result"] == "fail"]
+        if not c["applies"] or (c["score"] == 1.0 and not failed and not broken):
             continue
         duties = [o for o in obligations if c["id"] in o["needed"]]
         linked = [r for r in risks if c["id"] in r["needed"]]
@@ -152,6 +161,8 @@ def assess(company, knowledge, today=None, open_reviews=()):
             level = 2
         if failed:
             level = min(level, 1)
+        if broken:                                                  # the system contradicts what management stated
+            level = min(level, 2)
         # Serious risk counts even where no law names the control, for example agent permissions.
         worst = max((r["residual"] for r in linked), default=0)
         if worst >= 16:
@@ -163,17 +174,22 @@ def assess(company, knowledge, today=None, open_reviews=()):
         upcoming = [o["applies_from"] for o in sure if o["days"] > 0]
         if upcoming:
             due = min(due, min(upcoming))
-        kind = ("Failed test" if failed else "Evidence gap" if c["status"] == "implemented" else
+        kind = ("Failed test" if failed else "Failed check" if broken else "Evidence gap" if c["status"] == "implemented" else
                 "Unassessed control" if c["status"] == "unknown" else "Control gap")
         fid = f"FND-{c['id'][-2:]}"
         tracked = (company.get("findings") or {}).get(fid) or {}
         findings.append({
             "id": fid, "control": c["id"], "title": c["title"], "kind": kind, "severity": severity, "owner": c["owner"],
             "detail": {"Failed test": "Security testing failed: " + ", ".join(sorted({t["id"] for t in failed})) + ".",
+                       "Failed check": f"Management reports this control as {c['stated'].lower()}, but automated checks failed: "
+                                       + "; ".join(f"{x['id']} {x['observed']}" for x in broken) + ".",
                        "Evidence gap": "Management reports this control as implemented, but no evidence was provided.",
                        "Unassessed control": "No status was provided for this control.",
                        "Control gap": f"Management reports this control as {c['status_label'].lower()}."}[kind],
-            "action": c["remediation"] if kind != "Evidence gap" else f"Provide evidence: {c['evidence'][0].lower() + c['evidence'][1:]}",
+            "action": (f"Provide evidence: {c['evidence'][0].lower() + c['evidence'][1:]}" if kind == "Evidence gap" else
+                       "Fix the failed checks (" + "; ".join(x["expected"] for x in broken) + "), then: " + c["remediation"][0].lower() + c["remediation"][1:]
+                       if kind == "Failed check" else c["remediation"]),
+            "checks": [x["id"] for x in broken],
             "obligations": sorted({o["id"] for o in duties}), "risks": [r["id"] for r in linked],
             "systems": sorted({o["system"] for o in duties} | {r["system"] for r in linked}) or c["scope"],
             "due": tracked.get("due") or due, "status": tracked.get("status", "Open"), "note": tracked.get("note", "")})
@@ -190,12 +206,23 @@ def assess(company, knowledge, today=None, open_reviews=()):
                             else "Excluded: no system in scope uses this (" + ", ".join(sorted({c["applies_when"] for c in linked if c.get("applies_when")})) + ")"),
                     "score": score, "status": coverage_label(score).replace("Met", "Implemented").replace("Partly met", "Partly implemented").replace("Not met", "Not implemented") if active else "Not applicable"})
 
+    # SOC 2 Trust Services Criteria: which criteria the AI controls support. Ours, not an AICPA mapping.
+    soc2 = []
+    for ref, item in knowledge["soc2_tsc"].items():
+        linked = [c for c in controls if ref in c["soc2"]]
+        active = [c for c in linked if c["applies"]]
+        score = sum(c["score"] for c in active) / len(active) if active else 0.0
+        soc2.append({"ref": ref, **item, "controls": [c["id"] for c in active or linked], "score": score if active else None,
+                     "status": ("Outside this toolkit: needs general IT or privacy controls" if not linked else
+                                "No AI control in scope" if not active else
+                                coverage_label(score).replace("Partly met", "Partly supported").replace("Not met", "Not supported").replace("Met", "Supported"))})
+
     clocks = [{**k, "systems": hit} for k in knowledge["reporting_clocks"]
               if (hit := [s["id"] for s in systems if evaluate(k["when"], s["flags"])[0] is not False])]
     return {"today": today, "company": company, "systems": systems, "controls": controls, "obligations": obligations,
-            "risks": risks, "vendors": vendors, "tests": tests, "findings": findings, "soa": soa, "clocks": clocks,
+            "risks": risks, "vendors": vendors, "tests": tests, "findings": findings, "soa": soa, "soc2": soc2, "clocks": clocks,
             "questions": sorted({q for o in obligations for q in o["questions"]}),
-            "knowledge": knowledge, "reviews": list(open_reviews),
+            "knowledge": knowledge, "reviews": list(open_reviews), "evidence": collected,
             "verified": min(o["last_verified"] for o in knowledge["obligations"])}
 
 

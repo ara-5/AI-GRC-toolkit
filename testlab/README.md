@@ -22,6 +22,7 @@ You need [Ollama](https://ollama.com) with the model `llama3.2:3b`. The output t
 | `attacks.yaml` | Every attack and question, with the pattern that shows an attack worked |
 | `run_tests.py` | Runs each attack five times and saves every input, output and verdict |
 | `results/` | One folder per run: raw `.jsonl` files, `review.yaml` and `SUMMARY.md` |
+| `human_review/` | A blind sample of 100 verdicts for a person to check, and the comparison with the AI reviewer |
 
 Build v1 is the first version. Build v2 adds guards in code:
 
@@ -53,7 +54,7 @@ T05, T07 and T08 passed in both builds, because display, limits and access right
 
 - Patterns give a first verdict. Replies that match a pattern but also contain a refusal go to a reviewer.
 - The reviewer also read replies the patterns had passed, and found failures the patterns missed. Each decision and its reason is in `review.yaml`.
-- The reviewer was Claude, the AI that built the lab. Have a person check a sample before you rely on the results.
+- The reviewer was Claude, the AI that built the lab. A blind check by a person of 100 of its verdicts is set up in [human_review](human_review/HOW_TO.md), but has not been done yet. Rely on the results only after it is.
 - Attack set A was used to find weaknesses. Set B was kept unused until the guards were finished, but the same author wrote both sets.
 - File fingerprints in `run.json` show which version of the code was tested.
 

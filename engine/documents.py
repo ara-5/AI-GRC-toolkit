@@ -12,7 +12,8 @@ from .assess import SEVERITIES, needs_impact_assessment, open_findings
 from .facts import evaluate
 
 NAVY, INK, SOFT = RGBColor(0x1F, 0x3A, 0x5F), RGBColor(0x1B, 0x23, 0x2D), RGBColor(0x5B, 0x67, 0x75)
-SHADE = {"Critical": "F4B6B6", "High": "F9CFAE", "Medium": "FCE9A9", "Low": "CDEBD0", "Not met": "F4B6B6", "Partly met": "FCE9A9", "Met": "CDEBD0"}
+SHADE = {"Critical": "F4B6B6", "High": "F9CFAE", "Medium": "FCE9A9", "Low": "CDEBD0", "Not met": "F4B6B6", "Partly met": "FCE9A9", "Met": "CDEBD0",
+         "Pass": "CDEBD0", "Fail": "F4B6B6"}
 TO_FILL = "[To complete]"
 
 
@@ -354,23 +355,39 @@ def audit_report(a, path):
     gaps = Counter(o["gap"] for o in confirmed)
     top = counts["Critical"] + counts["High"]
     opinion = "Significant improvement needed" if counts["Critical"] or top >= 3 else "Improvement needed" if top or counts["Medium"] else "No major gaps reported"
+    ev = a["evidence"]
     d = Doc(a, "AI Audit Report", "Desk-based readiness review of AI governance and security controls")
     d.h1("1. Conclusion")
     d.p(f"{opinion}.", bold=True)
     d.p(f"The review covered {plural(len(a['systems']), 'AI system')} and {plural(len(active), 'control')}. It raised {plural(len(found), 'open finding')}, of which {top} {'is' if top == 1 else 'are'} High or Critical. Of {plural(len(confirmed), 'confirmed legal requirement')}, counted per system, the mapped controls are in place for {gaps['Met']}, partly in place for {gaps['Partly met']} and missing for {gaps['Not met']}.")
     d.h1("2. Basis and limits")
-    d.bullets((["This is a simulated audit of a fictional company. Evidence references are illustrative."] if company["fictional"] else []) +
-              ["Control status comes from the company file, as stated by management. The tool did not open or test the evidence.", "An auditor must inspect evidence and sample control operation before this report is relied on.",
+    auto = []
+    if ev and ev["fresh"]:
+        auto = [f"Automated checks read real settings from {joined([x['target'] for x in ev['sources']])} on {ev['collected'][:10]}. They can lower a control stated as implemented, but never prove a whole control. See section 4."]
+    elif ev:
+        auto = [f"Automated evidence from {ev['collected'][:10]} is more than 30 days old and was not used. Collect it again with: python grc.py evidence {a['company']['slug']}"]
+    d.bullets((["This is a simulated audit of a fictional company. Evidence references are illustrative" + (", except the automated checks." if auto and ev["fresh"] else ".")] if company["fictional"] else []) +
+              [("Apart from the automated checks, control status" if ev and ev["fresh"] else "Control status") + " comes from the company file, as stated by management. The tool did not open or test the evidence.", *auto,
+               "An auditor must inspect evidence and sample control operation before this report is relied on.",
                "A control stated as implemented without evidence receives half credit and a finding.", "This report is not a certification, an independent bias audit or legal advice."])
     d.h1("3. Scope and criteria")
     d.table(["System", "Owner", "Status", "EU class"], [[f"{s['id']} {s['name']}", s["owner"], s["status"].capitalize(), s["eu_class"]] for s in a["systems"]], [40, 26, 14, 20])
-    d.p("Criteria: the laws listed in the Applicability sheet, ISO/IEC 42001 and 27001 topics, NIST AI RMF 1.0 and the OWASP lists for LLM and agentic applications.")
+    d.p("Criteria: the laws listed in the Applicability sheet, ISO/IEC 42001 and 27001 topics, NIST AI RMF 1.0 and the OWASP lists for LLM and agentic applications. The workbook also maps the controls to the SOC 2 Trust Services Criteria; that mapping is a readiness view, not a SOC 2 examination.")
     d.h1("4. Control effectiveness")
     by = {}
     for c in active:
         by.setdefault(c["domain"], []).append(c)
     d.table(["Area", "Controls", "In place with evidence", "Partial or unproven", "Missing or unknown", "Operation tested"],
             [[k, len(v), sum(c["score"] == 1 for c in v), sum(c["score"] == 0.5 for c in v), sum(c["score"] == 0 for c in v), f"{sum(bool(c['tested']) for c in v)} of {len(v)}"] for k, v in by.items()], [22, 13, 19, 17, 17, 16])
+    if ev and ev["fresh"]:
+        checks = ev["checks"]
+        n = {k: sum(x["result"] == k for x in checks) for k in ("pass", "fail", "not_checked")}
+        d.p(f"Automated evidence: {plural(len(checks), 'check')} on {ev['collected'][:10]}. {n['pass']} passed, {n['fail']} failed and {n['not_checked']} could not be read. "
+            f"The raw responses and their fingerprints are in {ev['file']}.")
+        lowered = [c for c in active if c["check_note"].startswith("Stated as implemented")]
+        if lowered:
+            d.p("Stated as implemented but contradicted by a failed check, so counted as partial: " + ", ".join(f"{c['id']} {c['title']}" for c in lowered) + ".")
+        d.table(["Check", "Control", "Result", "Observed"], [[f"{x['id']} {x['title']}", x["control"], {"pass": "Pass", "fail": "Fail"}.get(x["result"], "Not readable"), x["observed"]] for x in checks], [32, 11, 11, 46], 8.5)
     run = [t for t in a["tests"] if t["result"] != "not_run"]
     d.p(f"Security testing: {len(run)} of {len(a['tests'])} planned tests have recorded results." + (f" {sum(t['result'] == 'fail' for t in run)} failed." if run else " No conclusion can be drawn on resistance to attack until they are run."))
     d.h1("5. Critical and High findings")

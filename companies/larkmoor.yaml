@@ -118,6 +118,16 @@ vendors:
 
 # status: implemented, partial, planned, not_implemented or unknown.
 # "implemented" counts in full only when evidence is given.
+# Automated evidence, read-only: python grc.py evidence larkmoor
+# The stand-in chatbot for SYS-001 lives in this toolkit's own public repository (testlab/), so that repository
+# stands in for Larkmoor's code repository. Its settings are real; the rest of Larkmoor is fictional.
+evidence_sources:
+  - id: EVS-01
+    type: github
+    repo: ara-5/AI-GRC-toolkit
+    branch: main
+    covers: Code repository of the SYS-001 stand-in chatbot (testlab/)
+
 controls:
   CTL-01: {status: implemented, evidence: EV-01 policy approved 2026-09-14, tested: 2026-11-10}
   CTL-02: {status: implemented, evidence: EV-02 inventory attestation Q4 2026, tested: 2026-11-10}

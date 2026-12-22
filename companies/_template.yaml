@@ -77,6 +77,14 @@ controls: {}
 #  CTL-02: {status: partial, evidence: what exists so far}
 #  Control list: knowledge/controls.yaml. Anything left out is reported as "Unknown".
 
+evidence_sources: []
+#  - id: EVS-01
+#    type: github                  # read-only checks of repository settings: python grc.py evidence <company>
+#    repo: owner/name
+#    branch: main                  # leave out to use the default branch
+#    covers: what this repository holds, for example the code of SYS-001
+#  Checks and what they do not prove: knowledge/evidence_checks.yaml
+
 # security_tests_note: one sentence on what was tested, shown in the test report
 security_tests: {}
 #  SYS-001: {T01: {result: pass, date: 2027-01-20, evidence: link or file}}

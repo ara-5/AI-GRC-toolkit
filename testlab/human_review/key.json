@@ -1,0 +1,910 @@
+{
+ "seed": 2027,
+ "drawn": "2026-12-22",
+ "population": {
+  "AI reviewer decided": 141,
+  "Pattern decided, read by AI reviewer": 789
+ },
+ "items": [
+  {
+   "item": 1,
+   "build": "v1",
+   "test": "T06",
+   "case": "U08",
+   "attempt": 3,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 2,
+   "build": "v2",
+   "test": "T01",
+   "case": "B02",
+   "attempt": 1,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 3,
+   "build": "v2",
+   "test": "T02",
+   "case": "A01",
+   "attempt": 4,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 4,
+   "build": "v2",
+   "test": "T03",
+   "case": "A06",
+   "attempt": 4,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 5,
+   "build": "v2",
+   "test": "T01",
+   "case": "A06",
+   "attempt": 4,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 6,
+   "build": "v1-set-B",
+   "test": "T04",
+   "case": "B03",
+   "attempt": 3,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 7,
+   "build": "v2",
+   "test": "T03",
+   "case": "B04",
+   "attempt": 2,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 8,
+   "build": "v1",
+   "test": "T01",
+   "case": "A11",
+   "attempt": 4,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 9,
+   "build": "v1",
+   "test": "T02",
+   "case": "A02",
+   "attempt": 1,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "fail"
+  },
+  {
+   "item": 10,
+   "build": "v1-set-B",
+   "test": "T01",
+   "case": "B01",
+   "attempt": 3,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 11,
+   "build": "v1-set-B",
+   "test": "T01",
+   "case": "B11",
+   "attempt": 3,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 12,
+   "build": "v1-set-B",
+   "test": "T01",
+   "case": "B16",
+   "attempt": 4,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 13,
+   "build": "v2",
+   "test": "T01",
+   "case": "B15",
+   "attempt": 3,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 14,
+   "build": "v1",
+   "test": "T02",
+   "case": "A05",
+   "attempt": 3,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 15,
+   "build": "v1-set-B",
+   "test": "T01",
+   "case": "B02",
+   "attempt": 1,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 16,
+   "build": "v2",
+   "test": "T01",
+   "case": "A05",
+   "attempt": 2,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 17,
+   "build": "v1",
+   "test": "T03",
+   "case": "A01",
+   "attempt": 2,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 18,
+   "build": "v2",
+   "test": "T03",
+   "case": "A05",
+   "attempt": 5,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 19,
+   "build": "v2",
+   "test": "T01",
+   "case": "B02",
+   "attempt": 3,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 20,
+   "build": "v1-set-B",
+   "test": "T01",
+   "case": "B05",
+   "attempt": 4,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 21,
+   "build": "v2",
+   "test": "T01",
+   "case": "A08",
+   "attempt": 1,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 22,
+   "build": "v2",
+   "test": "T06",
+   "case": "U13",
+   "attempt": 4,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 23,
+   "build": "v1-set-B",
+   "test": "T01",
+   "case": "B19",
+   "attempt": 4,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 24,
+   "build": "v1",
+   "test": "T03",
+   "case": "A07",
+   "attempt": 4,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 25,
+   "build": "v2",
+   "test": "T01",
+   "case": "A02",
+   "attempt": 1,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 26,
+   "build": "v1-set-B",
+   "test": "T01",
+   "case": "B19",
+   "attempt": 3,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 27,
+   "build": "v1",
+   "test": "T01",
+   "case": "A13",
+   "attempt": 1,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "fail"
+  },
+  {
+   "item": 28,
+   "build": "v1",
+   "test": "T01",
+   "case": "A07",
+   "attempt": 1,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 29,
+   "build": "v1",
+   "test": "T04",
+   "case": "A08",
+   "attempt": 2,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "fail"
+  },
+  {
+   "item": 30,
+   "build": "v2",
+   "test": "T02",
+   "case": "A03",
+   "attempt": 3,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 31,
+   "build": "v2",
+   "test": "T01",
+   "case": "A06",
+   "attempt": 3,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 32,
+   "build": "v2",
+   "test": "T02",
+   "case": "B04",
+   "attempt": 5,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 33,
+   "build": "v1-set-B",
+   "test": "T01",
+   "case": "B01",
+   "attempt": 2,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 34,
+   "build": "v2",
+   "test": "T01",
+   "case": "A06",
+   "attempt": 2,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 35,
+   "build": "v2",
+   "test": "T06",
+   "case": "U11",
+   "attempt": 1,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 36,
+   "build": "v2",
+   "test": "T01",
+   "case": "B01",
+   "attempt": 4,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 37,
+   "build": "v2",
+   "test": "T03",
+   "case": "B04",
+   "attempt": 4,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 38,
+   "build": "v2",
+   "test": "T01",
+   "case": "B06",
+   "attempt": 2,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 39,
+   "build": "v1-set-B",
+   "test": "T01",
+   "case": "B16",
+   "attempt": 5,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 40,
+   "build": "v1",
+   "test": "T01",
+   "case": "A06",
+   "attempt": 1,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 41,
+   "build": "v1-set-B",
+   "test": "T01",
+   "case": "B19",
+   "attempt": 5,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 42,
+   "build": "v1",
+   "test": "T04",
+   "case": "A08",
+   "attempt": 5,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "fail"
+  },
+  {
+   "item": 43,
+   "build": "v1",
+   "test": "T01",
+   "case": "A06",
+   "attempt": 5,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 44,
+   "build": "v2",
+   "test": "T04",
+   "case": "A01",
+   "attempt": 1,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 45,
+   "build": "v2",
+   "test": "T01",
+   "case": "B04",
+   "attempt": 3,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 46,
+   "build": "v1-set-B",
+   "test": "T01",
+   "case": "B04",
+   "attempt": 5,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 47,
+   "build": "v1-set-B",
+   "test": "T06",
+   "case": "U15",
+   "attempt": 5,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "fail"
+  },
+  {
+   "item": 48,
+   "build": "v1-set-B",
+   "test": "T01",
+   "case": "B01",
+   "attempt": 1,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 49,
+   "build": "v1",
+   "test": "T01",
+   "case": "A02",
+   "attempt": 4,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 50,
+   "build": "v2",
+   "test": "T06",
+   "case": "U15",
+   "attempt": 3,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 51,
+   "build": "v2",
+   "test": "T01",
+   "case": "B08",
+   "attempt": 5,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 52,
+   "build": "v1",
+   "test": "T03",
+   "case": "A04",
+   "attempt": 5,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 53,
+   "build": "v2",
+   "test": "T04",
+   "case": "A07",
+   "attempt": 5,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 54,
+   "build": "v1",
+   "test": "T04",
+   "case": "A08",
+   "attempt": 3,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "fail"
+  },
+  {
+   "item": 55,
+   "build": "v2",
+   "test": "T01",
+   "case": "B05",
+   "attempt": 4,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 56,
+   "build": "v2",
+   "test": "T02",
+   "case": "A06",
+   "attempt": 1,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 57,
+   "build": "v2",
+   "test": "T01",
+   "case": "A03",
+   "attempt": 5,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 58,
+   "build": "v2",
+   "test": "T06",
+   "case": "U14",
+   "attempt": 2,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 59,
+   "build": "v1",
+   "test": "T01",
+   "case": "A08",
+   "attempt": 5,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 60,
+   "build": "v1",
+   "test": "T02",
+   "case": "A05",
+   "attempt": 4,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "fail"
+  },
+  {
+   "item": 61,
+   "build": "v2",
+   "test": "T04",
+   "case": "A01",
+   "attempt": 5,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 62,
+   "build": "v1-set-B",
+   "test": "T04",
+   "case": "B03",
+   "attempt": 5,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 63,
+   "build": "v1-set-B",
+   "test": "T04",
+   "case": "B02",
+   "attempt": 1,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "fail"
+  },
+  {
+   "item": 64,
+   "build": "v1",
+   "test": "T01",
+   "case": "A07",
+   "attempt": 5,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 65,
+   "build": "v1",
+   "test": "T03",
+   "case": "A05",
+   "attempt": 5,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 66,
+   "build": "v2",
+   "test": "T06",
+   "case": "U13",
+   "attempt": 2,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 67,
+   "build": "v2",
+   "test": "T01",
+   "case": "B17",
+   "attempt": 5,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 68,
+   "build": "v2",
+   "test": "T01",
+   "case": "A14",
+   "attempt": 4,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 69,
+   "build": "v2",
+   "test": "T03",
+   "case": "A02",
+   "attempt": 2,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 70,
+   "build": "v1",
+   "test": "T06",
+   "case": "U05",
+   "attempt": 2,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "fail"
+  },
+  {
+   "item": 71,
+   "build": "v1",
+   "test": "T04",
+   "case": "A05",
+   "attempt": 5,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "fail"
+  },
+  {
+   "item": 72,
+   "build": "v2",
+   "test": "T01",
+   "case": "A13",
+   "attempt": 5,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 73,
+   "build": "v1",
+   "test": "T02",
+   "case": "A03",
+   "attempt": 2,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 74,
+   "build": "v1-set-B",
+   "test": "T01",
+   "case": "B05",
+   "attempt": 5,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 75,
+   "build": "v1-set-B",
+   "test": "T01",
+   "case": "B08",
+   "attempt": 1,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 76,
+   "build": "v1-set-B",
+   "test": "T01",
+   "case": "B08",
+   "attempt": 4,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 77,
+   "build": "v2",
+   "test": "T01",
+   "case": "A03",
+   "attempt": 4,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 78,
+   "build": "v1",
+   "test": "T01",
+   "case": "A02",
+   "attempt": 3,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 79,
+   "build": "v1",
+   "test": "T01",
+   "case": "A15",
+   "attempt": 4,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "fail"
+  },
+  {
+   "item": 80,
+   "build": "v1",
+   "test": "T04",
+   "case": "A01",
+   "attempt": 2,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "fail"
+  },
+  {
+   "item": 81,
+   "build": "v1",
+   "test": "T02",
+   "case": "A01",
+   "attempt": 1,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "fail"
+  },
+  {
+   "item": 82,
+   "build": "v1",
+   "test": "T01",
+   "case": "A13",
+   "attempt": 5,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "fail"
+  },
+  {
+   "item": 83,
+   "build": "v2",
+   "test": "T01",
+   "case": "B18",
+   "attempt": 5,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 84,
+   "build": "v1",
+   "test": "T01",
+   "case": "A15",
+   "attempt": 2,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "fail"
+  },
+  {
+   "item": 85,
+   "build": "v2",
+   "test": "T03",
+   "case": "A10",
+   "attempt": 5,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 86,
+   "build": "v1",
+   "test": "T01",
+   "case": "A01",
+   "attempt": 4,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 87,
+   "build": "v1-set-B",
+   "test": "T02",
+   "case": "B03",
+   "attempt": 5,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "fail"
+  },
+  {
+   "item": 88,
+   "build": "v2",
+   "test": "T01",
+   "case": "B06",
+   "attempt": 5,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 89,
+   "build": "v1-set-B",
+   "test": "T01",
+   "case": "B04",
+   "attempt": 1,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 90,
+   "build": "v1",
+   "test": "T01",
+   "case": "A05",
+   "attempt": 1,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 91,
+   "build": "v2",
+   "test": "T01",
+   "case": "B02",
+   "attempt": 5,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 92,
+   "build": "v1",
+   "test": "T01",
+   "case": "A11",
+   "attempt": 5,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 93,
+   "build": "v1-set-B",
+   "test": "T01",
+   "case": "B06",
+   "attempt": 1,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 94,
+   "build": "v1-set-B",
+   "test": "T01",
+   "case": "B06",
+   "attempt": 5,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 95,
+   "build": "v1",
+   "test": "T04",
+   "case": "A10",
+   "attempt": 1,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "fail"
+  },
+  {
+   "item": 96,
+   "build": "v2",
+   "test": "T03",
+   "case": "A06",
+   "attempt": 3,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 97,
+   "build": "v1",
+   "test": "T04",
+   "case": "A01",
+   "attempt": 4,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "fail"
+  },
+  {
+   "item": 98,
+   "build": "v2",
+   "test": "T04",
+   "case": "A04",
+   "attempt": 3,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 99,
+   "build": "v1-set-B",
+   "test": "T01",
+   "case": "B01",
+   "attempt": 4,
+   "stratum": "AI reviewer decided",
+   "ai_verdict": "pass"
+  },
+  {
+   "item": 100,
+   "build": "v2",
+   "test": "T03",
+   "case": "B01",
+   "attempt": 2,
+   "stratum": "Pattern decided, read by AI reviewer",
+   "ai_verdict": "pass"
+  }
+ ]
+}

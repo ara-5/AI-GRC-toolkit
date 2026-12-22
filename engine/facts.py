@@ -4,6 +4,7 @@ True = yes, False = no, None = unknown. Unknown is kept all the way through, so 
 missing fact shows up as "Needs confirmation" instead of quietly becoming "no".
 """
 import ast
+import re
 from pathlib import Path
 
 import yaml
@@ -29,6 +30,7 @@ CONTROL_STATUS = ["implemented", "partial", "planned", "not_implemented", "unkno
 ANSWERS = ["yes", "partial", "no", "unknown", "n/a"]
 TEST_RESULTS = ["pass", "fail", "not_run"]
 FINDING_STATUS = ["Open", "In progress", "Closed", "Risk accepted"]
+EVIDENCE_TYPES = ["github"]
 
 LABELS = {
     "eu": "used in the EU", "us": "used in the US", "ca": "used in California", "co": "used in Colorado",
@@ -98,7 +100,7 @@ def read_yaml(path):
 
 def load_knowledge(folder=KNOWLEDGE):
     names = ["obligations", "controls", "risks", "reporting_clocks", "standards", "iso42001_annex_a",
-             "vendor_questions", "security_tests", "sources", "impacts"]
+             "vendor_questions", "security_tests", "sources", "impacts", "evidence_checks", "soc2_tsc"]
     return {n: read_yaml(Path(folder) / f"{n}.yaml") for n in names}
 
 
@@ -201,6 +203,14 @@ def validate(data, knowledge):
             one_of((result or {}).get("result"), TEST_RESULTS, f"security_tests.{sid}.{tid}")
             if (result or {}).get("result") in ("pass", "fail"):
                 need(result.get("evidence") and result.get("date"), f"security_tests.{sid}.{tid}: a result needs a date and evidence")
+    source_ids = set()
+    for s in data.get("evidence_sources") or []:
+        eid = (s or {}).get("id", "?")
+        need(eid not in source_ids, f"evidence_sources: {eid} is used twice")
+        source_ids.add(eid)
+        one_of((s or {}).get("type"), EVIDENCE_TYPES, f"evidence_sources {eid} type")
+        if (s or {}).get("type") == "github":
+            need(re.fullmatch(r"[\w.-]+/[\w.-]+", str(s.get("repo", ""))), f"evidence_sources {eid}: repo must look like owner/name")
     for fid, f in (data.get("findings") or {}).items():
         one_of((f or {}).get("status"), FINDING_STATUS, f"findings.{fid} status")
     return problems

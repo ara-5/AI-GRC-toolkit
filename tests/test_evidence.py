@@ -1,0 +1,155 @@
+"""Automated evidence: collection against a fake GitHub API, and how results change control status."""
+import base64
+import json
+import sys
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from engine import evidence as ev
+from engine.assess import assess
+from engine.facts import ROOT, load_company, load_knowledge, read_yaml, validate
+
+K = load_knowledge()
+REPO = "/repos/acme/app"
+NOW = datetime(2026, 12, 21, 9, 0, tzinfo=timezone.utc)
+
+
+def workflow(on, run):
+    text = yaml.safe_dump({"name": "CI", "on": on, "jobs": {"test": {"steps": [{"run": run}]}}})
+    return {"path": ".github/workflows/ci.yml", "sha": "abc", "content": base64.b64encode(text.encode()).decode()}
+
+
+def fake(responses):
+    """responses: path -> (status, body). Anything not listed is a 404."""
+    def get(path):
+        status, body = responses.get(path, responses.get(path.split("?")[0], (404, {"message": "Not Found"})))
+        return status, b"" if body is None else json.dumps(body).encode()
+    return get
+
+
+def weak_repo(admin=True):
+    """A repository with almost nothing switched on, as an admin sees it."""
+    info = {"full_name": "acme/app", "default_branch": "main", "permissions": {"admin": admin}}
+    if admin:
+        info["security_and_analysis"] = {"secret_scanning": {"status": "disabled"}, "secret_scanning_push_protection": {"status": "disabled"}}
+    return {
+        REPO: (200, info),
+        f"{REPO}/branches/main/protection": (404, {"message": "Branch not protected"}),
+        f"{REPO}/rules/branches/main": (200, []),
+        f"{REPO}/contents/.github/workflows": (200, [{"name": "ci.yml", "path": ".github/workflows/ci.yml", "sha": "abc"}]),
+        f"{REPO}/contents/.github/workflows/ci.yml": (200, workflow({"schedule": [{"cron": "0 6 * * 1"}]}, "python -m pytest tests -q")),
+        f"{REPO}/secret-scanning/alerts": (404, {"message": "Secret scanning is disabled on this repository."}),
+        f"{REPO}/dependabot/alerts": (403, {"message": "Dependabot alerts are disabled for this repository."}),
+        f"{REPO}/code-scanning/analyses": (404, {"message": "no analysis found"}),
+        f"{REPO}/actions/permissions/workflow": (200, {"default_workflow_permissions": "write"}),
+        f"{REPO}/private-vulnerability-reporting": (200, {"enabled": False}),
+    }
+
+
+def strong_repo():
+    r = weak_repo()
+    r[REPO][1]["security_and_analysis"] = {"secret_scanning": {"status": "enabled"}, "secret_scanning_push_protection": {"status": "enabled"}}
+    r.update({
+        f"{REPO}/branches/main/protection": (404, {"message": "Branch not protected"}),
+        f"{REPO}/rules/branches/main": (200, [{"type": "pull_request", "parameters": {"required_approving_review_count": 1}},
+                                              {"type": "non_fast_forward"}, {"type": "deletion"},
+                                              {"type": "required_status_checks", "parameters": {"required_status_checks": [{"context": "test"}]}}]),
+        f"{REPO}/contents/.github/workflows/ci.yml": (200, workflow(["push", "pull_request"], "pytest")),
+        f"{REPO}/secret-scanning/alerts": (200, []),
+        f"{REPO}/vulnerability-alerts": (204, None),
+        f"{REPO}/dependabot/alerts": (200, []),
+        f"{REPO}/code-scanning/analyses": (200, [{"tool": {"name": "CodeQL"}, "created_at": "2026-12-20T10:00:00Z"}]),
+        f"{REPO}/actions/permissions/workflow": (200, {"default_workflow_permissions": "read"}),
+        f"{REPO}/contents/SECURITY.md": (200, {"path": "SECURITY.md", "sha": "def"}),
+    })
+    return r
+
+
+def collect(responses, token="t"):
+    company = {"slug": "acme", "evidence_sources": [{"id": "EVS-01", "type": "github", "repo": "acme/app"}]}
+    record = ev.collect(company, K, now=NOW, token=token, get=fake(responses))
+    return record, {c["id"]: c["result"] for c in record["checks"]}
+
+
+def test_every_check_has_code_and_a_control():
+    controls = {c["id"] for c in K["controls"]}
+    _, results = collect(strong_repo())
+    assert set(results) == {c["id"] for c in K["evidence_checks"]}
+    assert all(c["control"] in controls and c["does_not_prove"] for c in K["evidence_checks"])
+
+
+def test_weak_repository_fails_and_strong_one_passes():
+    _, weak = collect(weak_repo())
+    assert {k for k, v in weak.items() if v == "fail"} == {"G01", "G02", "G03", "G04", "G05", "G06", "G08", "G10", "G11", "G12"}
+    assert weak["G07"] == weak["G09"] == "not_checked"          # nothing to read while the feature is off
+    _, strong = collect(strong_repo())
+    assert set(strong.values()) == {"pass"}
+
+
+def test_tests_must_run_on_change_not_only_on_a_schedule():
+    record, results = collect(weak_repo())
+    g04 = next(c for c in record["checks"] if c["id"] == "G04")
+    assert results["G04"] == "fail" and "schedule" in g04["observed"]
+
+
+def test_without_admin_rights_nothing_is_guessed():
+    _, results = collect(weak_repo(admin=False), token=None)
+    for cid in ("G01", "G02", "G03", "G05", "G06", "G08"):
+        assert results[cid] == "not_checked", cid
+    _, results = collect({}, token=None)                       # repository not found
+    assert set(results.values()) == {"not_checked"}
+
+
+def test_record_keeps_fingerprints_but_no_secrets_or_file_contents():
+    repo = strong_repo()
+    repo[f"{REPO}/secret-scanning/alerts"] = (200, [{"number": 1, "secret": "ghp_DO_NOT_STORE"}])
+    record, results = collect(repo)
+    text = json.dumps(record)
+    assert results["G07"] == "fail" and "ghp_DO_NOT_STORE" not in text
+    assert "content" not in text.replace("contents", "")       # workflow file bodies are not kept
+    assert all(len(c["sha256"]) == 64 for c in record["sources"][0]["calls"])
+
+
+def test_apply_never_raises_a_control_to_implemented():
+    ok, bad, unread = {"id": "G05", "result": "pass"}, {"id": "G01", "result": "fail"}, {"id": "G09", "result": "not_checked"}
+    when = NOW.isoformat()
+    assert ev.apply("implemented", "", [bad], when)[0] == "partial"
+    assert ev.apply("unknown", "", [ok], when)[0] == "partial"
+    assert ev.apply("not_implemented", "", [ok], when)[0] == "not_implemented"
+    status, ref, _ = ev.apply("implemented", "", [ok], when)
+    assert status == "implemented" and "G05 pass" in ref       # passing checks supply the missing evidence
+    assert ev.apply("implemented", "", [unread], when) == ("implemented", "", "")
+
+
+def test_old_or_future_evidence_is_not_used(tmp_path):
+    record, _ = collect(weak_repo())
+    ev.save(record, tmp_path)
+    assert ev.latest("acme", date(2026, 12, 20), tmp_path) is None
+    assert ev.latest("acme", date(2027, 1, 20), tmp_path)["fresh"]
+    assert not ev.latest("acme", date(2027, 1, 21), tmp_path)["fresh"]
+
+
+def test_failed_check_lowers_a_stated_control_and_raises_a_finding():
+    company = load_company(ROOT / "companies" / "larkmoor.yaml", K)
+    record, _ = collect(weak_repo())
+    fresh = {**record, "fresh": True, "file": "evidence/acme/2026-12-21.json"}
+    before = assess(company, K, date(2026, 12, 21))
+    after = assess(load_company(ROOT / "companies" / "larkmoor.yaml", K), K, date(2026, 12, 21), (), fresh)
+    assert after["evidence"] is fresh                        # the record reaches the reports
+    ctl = {c["id"]: c for c in after["controls"]}
+    assert ctl["CTL-29"]["stated"] == "Implemented" and ctl["CTL-29"]["status"] == "partial"
+    found = {f["id"]: f for f in after["findings"]}
+    assert "FND-29" not in {f["id"] for f in before["findings"]}
+    assert found["FND-29"]["kind"] == "Failed check" and found["FND-29"]["checks"] == ["G01", "G02", "G11"]
+    stale = assess(load_company(ROOT / "companies" / "larkmoor.yaml", K), K, date(2026, 12, 21), (), {**fresh, "fresh": False})
+    assert {f["id"] for f in stale["findings"]} == {f["id"] for f in before["findings"]}
+
+
+def test_company_file_rejects_a_bad_source():
+    data = read_yaml(ROOT / "companies" / "larkmoor.yaml")
+    data["evidence_sources"] = [{"id": "EVS-01", "type": "github", "repo": "not a repo"}, {"id": "EVS-01", "type": "jira"}]
+    problems = " ".join(validate(data, K))
+    assert "owner/name" in problems and "used twice" in problems and "jira" in problems
