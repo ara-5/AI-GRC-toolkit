@@ -1,9 +1,9 @@
 """Collect control evidence from real systems, read-only, and apply it to control status.
 
 Rules, so that automated evidence never claims more than it shows:
-- A passing check can supply the evidence for a control that management states is implemented,
-  and can raise an "unknown" control to "partial". It never marks a control implemented on its own.
 - A failing check overrides a statement that a control is implemented: the control counts as partial.
+- A passing check is recorded as supporting evidence, but never raises a score. Each check covers only
+  part of a control, so a person still has to provide evidence for the rest.
 - A check that could not be read changes nothing.
 - Evidence older than MAX_AGE_DAYS at build time is not used.
 
@@ -235,7 +235,8 @@ def collect(company, knowledge, now=None, token=None, get=None):
 
 
 def save(record, folder=EVIDENCE):
-    path = folder / record["company"] / f"{record['collected'][:10]}.json"
+    stamp = record["collected"][:16].replace(":", "")                 # 2026-12-22T0418: one file per collection
+    path = folder / record["company"] / f"{stamp}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     return path
@@ -243,7 +244,7 @@ def save(record, folder=EVIDENCE):
 
 def latest(slug, today, folder=EVIDENCE):
     """The newest evidence collected on or before `today`, marked fresh or stale. None if there is none."""
-    files = sorted(p for p in (folder / slug).glob("????-??-??.json") if date.fromisoformat(p.stem) <= today)
+    files = sorted(p for p in (folder / slug).glob("????-??-??*.json") if date.fromisoformat(p.stem[:10]) <= today)
     if not files:
         return None
     record = json.loads(files[-1].read_text(encoding="utf-8"))
@@ -251,16 +252,10 @@ def latest(slug, today, folder=EVIDENCE):
     return {**record, "file": files[-1].relative_to(folder.parent).as_posix(), "age": age, "fresh": age <= MAX_AGE_DAYS}
 
 
-def apply(status, evidence_ref, checks, collected):
-    """Return (status, evidence reference, note) for one control after its automated checks."""
-    passed = [c for c in checks if c["result"] == "pass"]
+def apply(status, checks, collected):
+    """Return (status, automated reference, note) for one control. Checks can lower a status, never raise it."""
     failed = [c for c in checks if c["result"] == "fail"]
-    if not passed and not failed:
-        return status, evidence_ref, ""
-    ref = f"Automated checks {collected[:10]}: " + ", ".join(f"{c['id']} {c['result'].replace('_', ' ')}" for c in checks)
-    note = ""
+    ref = f"{collected[:10]}: " + ", ".join(f"{c['id']} {c['result'].replace('_', ' ')}" for c in checks)
     if failed and status == "implemented":
-        status, note = "partial", "Stated as implemented, but an automated check failed"
-    elif not failed and status == "unknown":
-        status, note = "partial", "No status stated; automated checks pass but cover only part of the control"
-    return status, "; ".join(x for x in (evidence_ref, ref) if x), note
+        return "partial", ref, "Stated as implemented, but an automated check failed"
+    return status, ref, ""

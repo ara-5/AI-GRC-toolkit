@@ -363,7 +363,7 @@ def audit_report(a, path):
     d.h1("2. Basis and limits")
     auto = []
     if ev and ev["fresh"]:
-        auto = [f"Automated checks read real settings from {joined([x['target'] for x in ev['sources']])} on {ev['collected'][:10]}. They can lower a control stated as implemented, but never prove a whole control. See section 4."]
+        auto = [f"Automated checks read real settings from {joined([x['target'] for x in ev['sources']])} on {ev['collected'][:10]}. They can lower a control stated as implemented, but never raise a score. See section 4."]
     elif ev:
         auto = [f"Automated evidence from {ev['collected'][:10]} is more than 30 days old and was not used. Collect it again with: python grc.py evidence {a['company']['slug']}"]
     d.bullets((["This is a simulated audit of a fictional company. Evidence references are illustrative" + (", except the automated checks." if auto and ev["fresh"] else ".")] if company["fictional"] else []) +

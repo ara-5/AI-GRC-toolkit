@@ -1,0 +1,377 @@
+{
+ "company": "larkmoor",
+ "collected": "2026-12-22T04:43:13+00:00",
+ "collector": "python grc.py evidence",
+ "rules": "Read-only. Evidence older than 30 days is not used.",
+ "sources": [
+  {
+   "id": "EVS-01",
+   "type": "github",
+   "target": "ara-5/AI-GRC-toolkit (main)",
+   "access": "admin",
+   "covers": "Code repository of the SYS-001 stand-in chatbot (testlab/)",
+   "calls": [
+    {
+     "call": "GET /repos/ara-5/AI-GRC-toolkit",
+     "query": "",
+     "status": 200,
+     "sha256": "d19f43774747bbbf1125ce3005de39aecb7b680427b3f5f6b610c87b1d923067",
+     "stored": {
+      "full_name": "ara-5/AI-GRC-toolkit",
+      "default_branch": "main",
+      "visibility": "public",
+      "archived": false,
+      "permissions": {
+       "admin": true,
+       "maintain": true,
+       "push": true,
+       "triage": true,
+       "pull": true
+      },
+      "security_and_analysis": {
+       "secret_scanning": {
+        "status": "enabled"
+       },
+       "secret_scanning_push_protection": {
+        "status": "enabled"
+       },
+       "dependabot_security_updates": {
+        "status": "enabled"
+       },
+       "secret_scanning_non_provider_patterns": {
+        "status": "disabled"
+       },
+       "secret_scanning_validity_checks": {
+        "status": "disabled"
+       }
+      }
+     }
+    },
+    {
+     "call": "GET /repos/ara-5/AI-GRC-toolkit/branches/main/protection",
+     "query": "",
+     "status": 404,
+     "sha256": "d6020ee3b0852c3deb66c66d159cc80caabeaa66ee301778307a2a18d486450d",
+     "stored": {
+      "message": "Branch not protected",
+      "documentation_url": "https://docs.github.com/rest/branches/branch-protection#get-branch-protection",
+      "status": "404"
+     }
+    },
+    {
+     "call": "GET /repos/ara-5/AI-GRC-toolkit/rules/branches/main",
+     "query": "",
+     "status": 200,
+     "sha256": "dce8281f2e186a8b26fa6ff4dbac88d3f38aee2a3f2ea5ab2b87dd09aacbc761",
+     "stored": [
+      {
+       "type": "deletion",
+       "ruleset_source_type": "Repository",
+       "ruleset_source": "ara-5/AI-GRC-toolkit",
+       "ruleset_id": 30188474
+      },
+      {
+       "type": "non_fast_forward",
+       "ruleset_source_type": "Repository",
+       "ruleset_source": "ara-5/AI-GRC-toolkit",
+       "ruleset_id": 30188474
+      },
+      {
+       "type": "pull_request",
+       "parameters": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews_on_push": true,
+        "required_reviewers": [],
+        "require_code_owner_review": false,
+        "require_last_push_approval": false,
+        "required_review_thread_resolution": false,
+        "require_extra_approval_for_unattributed_changes": true,
+        "allowed_merge_methods": [
+         "merge",
+         "squash",
+         "rebase"
+        ]
+       },
+       "ruleset_source_type": "Repository",
+       "ruleset_source": "ara-5/AI-GRC-toolkit",
+       "ruleset_id": 30188474
+      },
+      {
+       "type": "required_status_checks",
+       "parameters": {
+        "strict_required_status_checks_policy": false,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+         {
+          "context": "tests"
+         }
+        ]
+       },
+       "ruleset_source_type": "Repository",
+       "ruleset_source": "ara-5/AI-GRC-toolkit",
+       "ruleset_id": 30188474
+      }
+     ]
+    },
+    {
+     "call": "GET /repos/ara-5/AI-GRC-toolkit/contents/.github/workflows",
+     "query": "ref=main",
+     "status": 200,
+     "sha256": "1638ac89dc030f7401589a3962187b102e5314d8a6ed5dacb87a7ee3e9a71752",
+     "stored": [
+      {
+       "path": ".github/workflows/pages.yml",
+       "sha": "08c8fefad93b6db5b9695b10cb5122618b534bdc"
+      },
+      {
+       "path": ".github/workflows/tests.yml",
+       "sha": "f67b22cc9cd586d1176adda83dbdfcd2f76b2b22"
+      },
+      {
+       "path": ".github/workflows/update.yml",
+       "sha": "f0e20504e7a5491f2c9797fd7fe0b60cd6d5fc5d"
+      }
+     ]
+    },
+    {
+     "call": "GET /repos/ara-5/AI-GRC-toolkit/contents/.github/workflows/pages.yml",
+     "query": "ref=main",
+     "status": 200,
+     "sha256": "c26450be6049f09ad17c4c0333f287386ffe1ec554345bdceed59b8544c1ffe2",
+     "stored": {
+      "path": ".github/workflows/pages.yml",
+      "sha": "08c8fefad93b6db5b9695b10cb5122618b534bdc"
+     }
+    },
+    {
+     "call": "GET /repos/ara-5/AI-GRC-toolkit/contents/.github/workflows/tests.yml",
+     "query": "ref=main",
+     "status": 200,
+     "sha256": "49b189d2e4495c164372be5bba729c4b32335d290d0edf3417c188cd054645bd",
+     "stored": {
+      "path": ".github/workflows/tests.yml",
+      "sha": "f67b22cc9cd586d1176adda83dbdfcd2f76b2b22"
+     }
+    },
+    {
+     "call": "GET /repos/ara-5/AI-GRC-toolkit/contents/.github/workflows/update.yml",
+     "query": "ref=main",
+     "status": 200,
+     "sha256": "decb9cd32a70ca3c4ba8a16186d66ba0a72c91ec1f1b5540d2438474712c5ba1",
+     "stored": {
+      "path": ".github/workflows/update.yml",
+      "sha": "f0e20504e7a5491f2c9797fd7fe0b60cd6d5fc5d"
+     }
+    },
+    {
+     "call": "GET /repos/ara-5/AI-GRC-toolkit/secret-scanning/alerts",
+     "query": "state=open&per_page=100",
+     "status": 200,
+     "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "stored": {
+      "open_alerts": 0
+     }
+    },
+    {
+     "call": "GET /repos/ara-5/AI-GRC-toolkit/vulnerability-alerts",
+     "query": "",
+     "status": 204,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "stored": null
+    },
+    {
+     "call": "GET /repos/ara-5/AI-GRC-toolkit/dependabot/alerts",
+     "query": "state=open&severity=critical,high&per_page=100",
+     "status": 200,
+     "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+     "stored": []
+    },
+    {
+     "call": "GET /repos/ara-5/AI-GRC-toolkit/code-scanning/analyses",
+     "query": "per_page=1",
+     "status": 200,
+     "sha256": "5aaa7429c1d72a3e17f91e7961e0d330ac48b46cb90393f07dd3ed57b6bb7d10",
+     "stored": [
+      {
+       "tool": "CodeQL",
+       "created_at": "2026-12-22T04:41:54Z"
+      }
+     ]
+    },
+    {
+     "call": "GET /repos/ara-5/AI-GRC-toolkit/actions/permissions/workflow",
+     "query": "",
+     "status": 200,
+     "sha256": "b6b16dd0b1e2894083a98dcb5ff00ac0dc6e9d9586db5f00b3a323c0caeb5301",
+     "stored": {
+      "default_workflow_permissions": "read",
+      "can_approve_pull_request_reviews": true
+     }
+    },
+    {
+     "call": "GET /repos/ara-5/AI-GRC-toolkit/private-vulnerability-reporting",
+     "query": "",
+     "status": 200,
+     "sha256": "26b3426b2593763c96d0890b4a77a0bbf66d13fc512b0c6b138a23c290f30a2a",
+     "stored": {
+      "enabled": true
+     }
+    },
+    {
+     "call": "GET /repos/ara-5/AI-GRC-toolkit/contents/SECURITY.md",
+     "query": "ref=main",
+     "status": 200,
+     "sha256": "7b8c8c19a5a7dc734afd57c94354ca2b393f179239c224f139456673c48d78cc",
+     "stored": {
+      "path": "SECURITY.md",
+      "sha": "fa37230160b7f635f9dcbdcff143e2bc8d9bb1fc"
+     }
+    },
+    {
+     "call": "GET /repos/ara-5/AI-GRC-toolkit/contents/.github/SECURITY.md",
+     "query": "ref=main",
+     "status": 404,
+     "sha256": "e45906ce02e79f16fb87a838d86bb4e497e37a9591f97608fa013bbcd8b9cbc2",
+     "stored": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/repos/contents#get-repository-content",
+      "status": "404"
+     }
+    },
+    {
+     "call": "GET /repos/ara-5/AI-GRC-toolkit/contents/docs/SECURITY.md",
+     "query": "ref=main",
+     "status": 404,
+     "sha256": "e45906ce02e79f16fb87a838d86bb4e497e37a9591f97608fa013bbcd8b9cbc2",
+     "stored": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/repos/contents#get-repository-content",
+      "status": "404"
+     }
+    }
+   ]
+  }
+ ],
+ "checks": [
+  {
+   "source": "EVS-01",
+   "id": "G01",
+   "control": "CTL-29",
+   "title": "Changes to the main branch go through a pull request",
+   "expected": "Branch protection or a ruleset requires a pull request before merging",
+   "result": "pass",
+   "observed": "A pull request is required on main, with 0 approval(s)",
+   "does_not_prove": "That someone other than the author approved it. A one-person team cannot separate these duties. Model, prompt and data changes outside the repository are not covered."
+  },
+  {
+   "source": "EVS-01",
+   "id": "G02",
+   "control": "CTL-29",
+   "title": "History on the main branch cannot be rewritten or deleted",
+   "expected": "Force pushes and branch deletion are blocked",
+   "result": "pass",
+   "observed": "Force pushes and deletion of main are blocked",
+   "does_not_prove": "That changes were approved, only that the record of them cannot be rewritten."
+  },
+  {
+   "source": "EVS-01",
+   "id": "G03",
+   "control": "CTL-16",
+   "title": "Checks must pass before a change is merged",
+   "expected": "Branch protection or a ruleset lists required status checks",
+   "result": "pass",
+   "observed": "Required checks: tests",
+   "does_not_prove": "That the checks test anything meaningful, or that acceptance criteria for model quality exist."
+  },
+  {
+   "source": "EVS-01",
+   "id": "G04",
+   "control": "CTL-16",
+   "title": "Tests run automatically on every change",
+   "expected": "A workflow triggered by push or pull request runs the test suite",
+   "result": "pass",
+   "observed": "Tests run on change in: Tests (pull_request, push, workflow_dispatch)",
+   "does_not_prove": "That the tests cover the AI system's behaviour. Passing tests are not a release approval."
+  },
+  {
+   "source": "EVS-01",
+   "id": "G05",
+   "control": "CTL-11",
+   "title": "Secret scanning is on",
+   "expected": "Secret scanning is enabled",
+   "result": "pass",
+   "observed": "Secret scanning: enabled",
+   "does_not_prove": "Anything about personal or confidential data in prompts, outputs or logs. It covers credentials in code only."
+  },
+  {
+   "source": "EVS-01",
+   "id": "G06",
+   "control": "CTL-11",
+   "title": "Pushes that contain secrets are blocked",
+   "expected": "Push protection is enabled",
+   "result": "pass",
+   "observed": "Push protection: enabled",
+   "does_not_prove": "Protection for secrets that the scanner does not recognise."
+  },
+  {
+   "source": "EVS-01",
+   "id": "G07",
+   "control": "CTL-11",
+   "title": "No exposed secrets are left open",
+   "expected": "No open secret scanning alerts",
+   "result": "pass",
+   "observed": "No open secret scanning alerts",
+   "does_not_prove": "That secrets exposed before scanning began have been rotated."
+  },
+  {
+   "source": "EVS-01",
+   "id": "G08",
+   "control": "CTL-14",
+   "title": "Vulnerable dependencies are reported",
+   "expected": "Dependabot alerts are enabled",
+   "result": "pass",
+   "observed": "Dependabot alerts: enabled",
+   "does_not_prove": "That alerts are read and fixed on time, or that model files and AI services are covered."
+  },
+  {
+   "source": "EVS-01",
+   "id": "G09",
+   "control": "CTL-14",
+   "title": "No serious dependency vulnerabilities are left open",
+   "expected": "No open critical or high Dependabot alerts",
+   "result": "pass",
+   "observed": "No open critical or high dependency alerts",
+   "does_not_prove": "Resistance to AI attacks such as prompt injection. That needs the AI Security Test Plan."
+  },
+  {
+   "source": "EVS-01",
+   "id": "G10",
+   "control": "CTL-14",
+   "title": "Code is scanned for security flaws",
+   "expected": "Code scanning has at least one analysis",
+   "result": "pass",
+   "observed": "Latest analysis by CodeQL on 2026-12-22",
+   "does_not_prove": "That findings are fixed, or anything about the model itself."
+  },
+  {
+   "source": "EVS-01",
+   "id": "G11",
+   "control": "CTL-29",
+   "title": "Automated workflows cannot change code by default",
+   "expected": "The default workflow token is read-only",
+   "result": "pass",
+   "observed": "Default workflow token: read",
+   "does_not_prove": "That individual workflows ask only for the permissions they need."
+  },
+  {
+   "source": "EVS-01",
+   "id": "G12",
+   "control": "CTL-08",
+   "title": "Outsiders can report a security problem privately",
+   "expected": "Private vulnerability reporting is on, or the repository has a SECURITY.md file",
+   "result": "pass",
+   "observed": "Private vulnerability reporting: on; Security policy: SECURITY.md",
+   "does_not_prove": "That staff can raise AI concerns safely, or that reports are answered."
+  }
+ ]
+}

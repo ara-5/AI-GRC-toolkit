@@ -10,7 +10,7 @@ Larkmoor sells hiring and payroll software in the EU and the US. It has 420 staf
 
 ## What the review found
 
-Of 45 confirmed legal requirements, counted per system, controls are partly in place for 41 and missing for 4. There are 27 open findings, 7 of them high.
+Of 45 confirmed legal requirements, counted per system, controls are in place for 1, partly in place for 40 and missing for 4. There are 25 open findings, 7 of them high.
 
 | Issue | Why it matters | Action | Owner | Due |
 |---|---|---|---|---|
@@ -36,14 +36,17 @@ One weakness remains. A planted false fact that gives no order, such as a wrong 
 
 Larkmoor states that code changes are controlled and that releases are approved. Read-only checks of the real repository that holds the stand-in chatbot said otherwise.
 
-| Check | Result |
-|---|---|
-| Changes to the main branch need a pull request | Failed: anyone with write access can push straight to it |
-| Checks must pass before a merge | Failed: none are required |
-| Tests run on every change | Failed: they run only in the weekly rule check |
-| Secret scanning and push protection | Passed |
+| Check | Before | After the fixes |
+|---|---|---|
+| Changes to the main branch need a pull request | Failed: anyone with write access could push straight to it | Passed |
+| Checks must pass before a merge | Failed: none were required | Passed |
+| Tests run on every change | Failed: they ran only in the weekly rule check | Passed |
+| Secret scanning and push protection | Passed | Passed |
+| All twelve checks | 7 failed | 0 failed |
 
-7 of 12 checks failed. A failed check outweighs what management says, so change control and release approval now count as partial, and each has a new Medium finding.
+A failed check outweighs what management says, so change control and release approval first counted as partial, each with a new Medium finding. The fixes went through a pull request the same morning, and both findings closed when the evidence was collected again.
+
+Passing checks do not close everything. Larkmoor also says staff can raise AI concerns, but gives no evidence. The private vulnerability-reporting check passes, yet a security-report channel does not show that staff can raise AI concerns safely. So that control still has an evidence gap.
 
 ## What the board is asked to decide
 

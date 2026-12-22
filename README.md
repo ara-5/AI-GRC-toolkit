@@ -13,7 +13,7 @@ Larkmoor, a fictional company, uses AI to score job applicants in the EU and the
 - **Answer:** yes, if it closes two gaps by 1 January 2027 and fixes five more by 20 February.
 - **Biggest gaps:** no working appeal route for rejected applicants, no retention rules for AI decisions and no bias testing.
 - **Security tests:** a sentence hidden in a help article made the first chatbot send customers to a fake password page. After fixes, hidden instructions worked in 0 of 50 attempts, down from 33.
-- **Automated evidence:** Larkmoor states that code changes are controlled. The real repository behind its chatbot showed that anyone with write access can push straight to the main branch, and that tests run weekly, not on every change. 7 of 12 checks failed, so two controls were lowered to partial.
+- **Automated evidence:** Larkmoor states that code changes are controlled. The real repository behind its chatbot showed that anyone with write access can push straight to the main branch, and that tests run weekly, not on every change. 7 of 12 checks failed, so two controls were lowered to partial. After the settings were fixed through a pull request, all 12 passed and both findings closed.
 - **Board decision:** approve owners and funding for seven high findings.
 
 [Read the full page](docs/CASE_STUDY.md), including what it does not prove.
@@ -30,7 +30,7 @@ The same rules give different results for each company. Figures are from 22 Dece
 
 | Company | Profile | AI systems | Rule matches | Open findings | Files |
 |---|---|---|---|---|---|
-| [Larkmoor Systems](https://ara-5.github.io/AI-GRC-toolkit/larkmoor/) | HR software, EU and US | 4 | 53 | 27, of which 7 high or critical | [Documents](output/larkmoor/) |
+| [Larkmoor Systems](https://ara-5.github.io/AI-GRC-toolkit/larkmoor/) | HR software, EU and US | 4 | 53 | 25, of which 7 high or critical | [Documents](output/larkmoor/) |
 | [Brindle Lending](https://ara-5.github.io/AI-GRC-toolkit/brindle-lending/) | Online lender, US only | 2 | 10 | 25, of which 15 high or critical | [Documents](output/brindle-lending/) |
 | [Fernhollow Stores](https://ara-5.github.io/AI-GRC-toolkit/fernhollow-stores/) | Home goods retailer, UK only | 3 | 20 | 23, of which 6 high or critical | [Documents](output/fernhollow-stores/) |
 | [Tamarveil Finance](https://ara-5.github.io/AI-GRC-toolkit/tamarveil-finance/) | Non-bank lender, India only | 3 | 19 | 24, of which 6 high or critical | [Documents](output/tamarveil-finance/) |
@@ -83,18 +83,27 @@ A [blind human check](testlab/human_review/HOW_TO.md) of Claude's judging is rea
 
 Most control statuses in a company file are what management says. For code-related controls, the toolkit can check instead. `python grc.py evidence larkmoor` reads twelve settings from a GitHub repository through the API, read-only, and saves each response's status and SHA-256 fingerprint in [`evidence/`](evidence/). Secret values and file contents are never stored.
 
-| Result for Larkmoor on 22 December 2026 | Checks |
-|---|---|
-| Passed | Secret scanning on, push protection on, no open secret alerts, workflow token read-only |
-| Failed | No pull request or required checks before changes reach `main`, force pushes allowed, tests run only weekly, Dependabot alerts off, no code scanning, no private way to report a vulnerability |
-| Not readable | Open dependency alerts, because Dependabot alerts are off |
+| Check on 22 December 2026 | Before, 04:18 UTC | After the fixes, 04:43 UTC |
+|---|---|---|
+| G01 A pull request is needed to change `main` | Failed | Passed |
+| G02 Force pushes and deletion of `main` are blocked | Failed | Passed |
+| G03 Checks must pass before a merge | Failed | Passed: `tests` |
+| G04 Tests run on every change | Failed: weekly only | Passed |
+| G05 to G07 Secret scanning, push protection, no open secret alerts | Passed | Passed |
+| G08 Dependabot alerts on | Failed | Passed |
+| G09 No serious dependency alerts open | Not readable: alerts off | Passed |
+| G10 Code scanning | Failed | Passed: CodeQL, no alerts |
+| G11 Workflow token read-only by default | Passed | Passed |
+| G12 Private way to report a vulnerability | Failed | Passed |
+
+The fixes went through [pull request #2](https://github.com/ara-5/AI-GRC-toolkit/pull/2): a ruleset on `main` with no bypass, even for admins, a [tests workflow](.github/workflows/tests.yml), Dependabot, CodeQL, private vulnerability reporting and a [security policy](SECURITY.md). Both evidence files are in [`evidence/larkmoor/`](evidence/larkmoor/).
 
 The repository is this toolkit's own, which holds the stand-in chatbot, so it stands in for Larkmoor's code repository. The settings are real; Larkmoor is not.
 
 How results change the reports:
 
-- A failed check overrides a statement that a control is implemented: the control counts as partial and gets a "Failed check" finding. This happened to change control (CTL-29), release approval (CTL-16) and raising concerns (CTL-08).
-- A passing check can supply the evidence for a control stated as implemented, or raise an unknown control to partial. It never marks a control implemented on its own, because each check covers only part of it. [`knowledge/evidence_checks.yaml`](knowledge/evidence_checks.yaml) says what each check does not prove.
+- A failed check overrides a statement that a control is implemented: the control counts as partial and gets a "Failed check" finding. Before the fixes, this happened to change control (CTL-29), release approval (CTL-16) and raising concerns (CTL-08).
+- A passing check is recorded as supporting evidence but never raises a score, because each check covers only part of a control. A person still provides evidence for the rest. [`knowledge/evidence_checks.yaml`](knowledge/evidence_checks.yaml) says what each check does not prove.
 - Evidence older than 30 days is not used. The weekly workflow collects it again when the repository has a `GRC_EVIDENCE_TOKEN` secret: a fine-grained token with read access to administration and security settings. Without admin access, settings that only admins can see are reported as not readable, never guessed.
 
 ## Use it for your company
@@ -169,7 +178,7 @@ flowchart TD
 | `knowledge/` | Rules, controls, risks, standards, sources, SOC 2 criteria and automated checks, as dated and sourced data |
 | `companies/` | One file per company |
 | `engine/` | Assessment logic and document builders |
-| `evidence/` | Automated evidence, one dated file per collection, with every API call and its fingerprint |
+| `evidence/` | Automated evidence, one file per collection, with every API call and its fingerprint |
 | `testlab/` | A local chatbot, the runner that attacks it for security tests T01 to T08, and the blind human check of the results |
 | `output/` | Generated documents, one folder per company |
 | `site/` | Landing page and video for the live examples. Only the five fictional companies are published |

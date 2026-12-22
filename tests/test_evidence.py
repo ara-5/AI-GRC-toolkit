@@ -113,21 +113,33 @@ def test_record_keeps_fingerprints_but_no_secrets_or_file_contents():
     assert all(len(c["sha256"]) == 64 for c in record["sources"][0]["calls"])
 
 
-def test_apply_never_raises_a_control_to_implemented():
+def test_checks_can_lower_a_status_but_never_raise_it():
     ok, bad, unread = {"id": "G05", "result": "pass"}, {"id": "G01", "result": "fail"}, {"id": "G09", "result": "not_checked"}
     when = NOW.isoformat()
-    assert ev.apply("implemented", "", [bad], when)[0] == "partial"
-    assert ev.apply("unknown", "", [ok], when)[0] == "partial"
-    assert ev.apply("not_implemented", "", [ok], when)[0] == "not_implemented"
-    status, ref, _ = ev.apply("implemented", "", [ok], when)
-    assert status == "implemented" and "G05 pass" in ref       # passing checks supply the missing evidence
-    assert ev.apply("implemented", "", [unread], when) == ("implemented", "", "")
+    assert ev.apply("implemented", [bad], when)[0] == "partial"
+    assert ev.apply("partial", [bad], when)[0] == "partial"
+    for status in ("unknown", "not_implemented", "implemented"):
+        assert ev.apply(status, [ok], when)[0] == status
+    assert ev.apply("implemented", [unread], when)[0] == "implemented"
+    assert "G05 pass" in ev.apply("unknown", [ok], when)[1]
+
+
+def test_passing_checks_do_not_fill_an_evidence_gap():
+    company = load_company(ROOT / "companies" / "larkmoor.yaml", K)    # CTL-08 is stated as implemented with no evidence
+    record, _ = collect(strong_repo())
+    a = assess(company, K, date(2026, 12, 21), (), {**record, "fresh": True, "file": "x"})
+    ctl = {c["id"]: c for c in a["controls"]}
+    assert ctl["CTL-08"]["score"] == 0.5 and "G12 pass" in ctl["CTL-08"]["auto_ref"]
+    assert {f["id"]: f["kind"] for f in a["findings"]}["FND-08"] == "Evidence gap"
 
 
 def test_old_or_future_evidence_is_not_used(tmp_path):
     record, _ = collect(weak_repo())
     ev.save(record, tmp_path)
     assert ev.latest("acme", date(2026, 12, 20), tmp_path) is None
+    later = {**record, "collected": "2026-12-21T15:30:00+00:00"}
+    assert ev.save(later, tmp_path).name == "2026-12-21T1530.json"           # a second collection the same day is kept
+    assert ev.latest("acme", date(2026, 12, 21), tmp_path)["collected"] == later["collected"]
     assert ev.latest("acme", date(2027, 1, 20), tmp_path)["fresh"]
     assert not ev.latest("acme", date(2027, 1, 21), tmp_path)["fresh"]
 
