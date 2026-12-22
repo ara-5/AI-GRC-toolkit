@@ -145,7 +145,7 @@ The tool does not rewrite legal rules by itself. A wrong automatic edit would re
 
 New laws are not discovered automatically. Add them to `obligations.yaml`, and add their page to `sources.yaml`.
 
-A [weekly GitHub workflow](.github/workflows/update.yml) is set to run `update` every Monday. When anything changed, it opens a pull request, runs the tests on it and waits for a person to merge it. It also opens an issue when a rule needs review. In a fork, turn it on from the Actions tab, and allow GitHub Actions to create pull requests under Settings, Actions, General.
+A [weekly GitHub workflow](.github/workflows/update.yml) is set to run `update` every Monday. When anything changed, it opens a pull request. GitHub holds the tests on pull requests opened by a workflow until a person approves them, so you read the changes, approve the tests and merge. It also opens an issue when a rule needs review. In a fork, turn it on from the Actions tab, and allow GitHub Actions to create pull requests under Settings, Actions, General.
 
 ## Laws and standards covered
 

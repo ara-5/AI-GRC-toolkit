@@ -10,7 +10,6 @@ permissions:
   contents: write
   issues: write
   pull-requests: write
-  actions: write             # to run the tests on the pull request
 
 concurrency: rule-check
 
@@ -45,9 +44,8 @@ jobs:
           git push --force origin HEAD:weekly-update
           if [ -z "$(gh pr list --head weekly-update --state open --json number --jq '.[].number')" ]; then
             gh pr create --base main --head weekly-update --title "Weekly rule check" \
-              --body "Results of the weekly rule check. Read CHANGES.md in each changed company folder and updates/REVIEW.md, then merge."
+              --body "Results of the weekly rule check. 1. Read CHANGES.md in each changed company folder and updates/REVIEW.md. 2. GitHub holds the tests on pull requests opened by a workflow: choose Approve workflows to run. 3. Merge once the tests pass."
           fi
-          gh workflow run tests.yml --ref weekly-update
       - name: Open an issue when a rule needs review
         env:
           GH_TOKEN: ${{ github.token }}

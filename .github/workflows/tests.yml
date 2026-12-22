@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-  workflow_dispatch:             # lets the weekly check run the tests on the pull request it opens
+  workflow_dispatch:
 
 permissions:
   contents: read
