@@ -120,7 +120,7 @@
   controls: [CTL-01, CTL-17, CTL-22, CTL-29]
   source: https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation
   basis: official
-  last_verified: 2026-12-18
+  last_verified: 2026-12-28
   watch: [eu-aia-standards, eu-aia-art113]
 
 - id: EU-AIA-26
@@ -236,7 +236,7 @@
   controls: [CTL-09, CTL-19]
   source: https://eur-lex.europa.eu/eli/reg/2016/679/oj
   basis: general
-  last_verified: 2026-12-18
+  last_verified: 2026-12-28
   watch: [edpb-docs]
 
 - id: EU-GDPR-22
@@ -250,7 +250,7 @@
   controls: [CTL-13, CTL-24]
   source: https://eur-lex.europa.eu/eli/reg/2016/679/oj
   basis: general
-  last_verified: 2026-12-18
+  last_verified: 2026-12-28
   watch: [edpb-docs]
 
 - id: EU-GDPR-28
@@ -264,7 +264,7 @@
   controls: [CTL-25, CTL-26]
   source: https://eur-lex.europa.eu/eli/reg/2016/679/oj
   basis: general
-  last_verified: 2026-12-18
+  last_verified: 2026-12-28
   watch: [edpb-docs]
 
 - id: EU-GDPR-32
@@ -278,7 +278,7 @@
   controls: [CTL-11, CTL-23]
   source: https://eur-lex.europa.eu/eli/reg/2016/679/oj
   basis: general
-  last_verified: 2026-12-18
+  last_verified: 2026-12-28
   watch: [edpb-docs]
 
 - id: EU-GDPR-35
@@ -292,7 +292,7 @@
   controls: [CTL-07, CTL-09]
   source: https://eur-lex.europa.eu/eli/reg/2016/679/oj
   basis: general
-  last_verified: 2026-12-18
+  last_verified: 2026-12-28
   watch: [edpb-docs]
 
 - id: EU-DORA

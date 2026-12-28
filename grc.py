@@ -7,7 +7,10 @@
     python grc.py watch                  check official sources for rule changes
     python grc.py update                 watch, then rebuild companies whose results changed (use this weekly)
     python grc.py review                 show rule changes waiting for a decision
-    python grc.py accept <source> --note "..."   record your review of a change
+    python grc.py accept <source> --note "..."   record your review of a change (or --use-draft to agree with the AI first read)
+    python grc.py triage                 draft an AI first read of each queued change (needs ANTHROPIC_API_KEY)
+    python grc.py checked <source> --note "..."  record that you read a site that blocks scripts
+    python grc.py status                 list everything that needs a person, across all companies
 """
 import argparse
 import hashlib
@@ -19,9 +22,13 @@ from datetime import date, datetime
 from pathlib import Path
 
 from engine import evidence as collector
+from engine import status as health
+from engine import oscal, tracker
+from engine import triage
 from engine import watch as watcher
 from engine.assess import assess, open_findings
 from engine.dashboard import build_dashboard
+from engine.deadlines import build_calendar
 from engine.documents import build_documents
 from engine.facts import ROOT, load_company, load_knowledge
 from engine.workbook import build_workbook
@@ -44,7 +51,7 @@ def snapshot(a):
     """The facts compared between builds."""
     return {"built": a["today"].isoformat(),
             "rules": {f"{o['id']} / {o['system']}": [o["title"], o["result"], o["applies_from"].isoformat(), o["gap"], o["review"]] for o in a["obligations"]},
-            "findings": {f["id"]: [f["title"], f["severity"], f["status"]] for f in a["findings"]},
+            "findings": {f["id"]: [f["title"], f["severity"], f["status"], f["due"].isoformat()] for f in a["findings"]},
             "risks": {r["id"]: [r["title"], r["rating"]] for r in a["risks"]}}
 
 
@@ -53,7 +60,7 @@ def changes(old, new):
     if not old:
         return ["First build. Later builds list what changed here."]
     out = []
-    labels = {"rules": ["title", "result", "start date", "gap", "rule status"], "findings": ["title", "severity", "status"], "risks": ["title", "rating"]}
+    labels = {"rules": ["title", "result", "start date", "gap", "rule status"], "findings": ["title", "severity", "status", "due date"], "risks": ["title", "rating"]}
     for group, names in labels.items():
         before, after = old.get(group, {}), new[group]
         word = {"rules": "Requirement", "findings": "Finding", "risks": "Risk"}[group]
@@ -62,6 +69,9 @@ def changes(old, new):
         for k in after:
             if k in before:
                 out += [f"{word} {k} ({after[k][0]}): {n} changed from {x} to {y}" for n, x, y in zip(names, before[k], after[k]) if x != y]
+    if any(len(v) < len(new["findings"][k]) for k, v in old.get("findings", {}).items() if k in new["findings"]):
+        out.append("Due dates are now counted from the date each finding was first raised, so they no longer move with each build. "
+                   "Some are earlier than in the last build. See the Finding History sheet.")
     return out or ["No changes in requirements, findings or risk ratings."]
 
 
@@ -69,7 +79,7 @@ def content_key(a):
     """Changes only when a report would say something new. The calendar moving on does not count."""
     engine = [p.read_text(encoding="utf-8") for p in [Path(__file__), *sorted((Path(__file__).parent / "engine").glob("*.py"))]]
     facts = {k: v for k, v in snapshot(a).items() if k != "built"}
-    timing = [[o["id"], o["system"], o["timing"]] for o in a["obligations"]]
+    timing = [[o["id"], o["system"], o["timing"]] for o in a["obligations"]] + [[f["id"], f["overdue"]] for f in a["findings"]]
     ev = a["evidence"]
     checks = [ev["fresh"], [[x["source"], x["id"], x["result"], x["observed"]] for x in ev["checks"]]] if ev else None
     text = json.dumps([engine, a["company"], a["knowledge"], a["reviews"], facts, timing, checks], sort_keys=True,
@@ -107,9 +117,10 @@ def clear_old(folder, old):
 
 def build(path, knowledge, today, only_if_changed=False):
     company = load_company(path, knowledge)
-    a = assess(company, knowledge, today, watcher.load_queue(), collector.latest(path.stem, today) if company.get("evidence_sources") else None)
     folder = OUTPUT / path.stem
     folder.mkdir(parents=True, exist_ok=True)
+    history = tracker.load(folder / "tracker.json")
+    a = assess(company, knowledge, today, watcher.load_queue(), collector.latest(path.stem, today) if company.get("evidence_sources") else None, history)
     state = folder / "state.json"
     old = json.loads(state.read_text(encoding="utf-8")) if state.exists() else None
     key = content_key(a)
@@ -117,13 +128,19 @@ def build(path, knowledge, today, only_if_changed=False):
         print(f"{company['company']['name']}: nothing new, kept the reports built {old['built']}")
         return a
     clear_old(folder, old)
+    a["history"], events = tracker.update(history, a)           # this build's openings and closures appear in its reports
     files = build_documents(a, folder)
     stored = build_workbook(a, folder / WORKBOOK)
-    files = sorted(files + [WORKBOOK])
+    oscal.write_catalog(knowledge, today, OUTPUT.parent / "oscal" / oscal.CATALOG.name)
+    files = sorted(files + [WORKBOOK, build_calendar(a, folder / "11_AI_Deadlines.ics"),
+                            oscal.write(oscal.results(a), folder / oscal.RESULTS)])
     build_dashboard(a, folder / "10_AI_Risk_Dashboard.html", files)
 
     new = {**snapshot(a), "key": key}
+    tracker.save(folder / "tracker.json", a["history"])
     diff = changes(old, new)
+    # The tracker's sentences say when and why a finding opened or closed, so they replace the bare added / removed lines.
+    diff = [x for x in diff if not x.startswith(("Finding added", "Finding no longer listed", "No changes"))] + events or diff
     new["files"] = {f.name: fingerprint(f) for f in sorted(folder.glob("[01][0-9]_*.*"))}
     state.write_text(json.dumps(new, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
     (folder / "CHANGES.md").write_text(f"# Changes in the build of {a['today'].isoformat()}\n\n" + "\n".join(f"- {x}" for x in diff) + "\n", encoding="utf-8", newline="\n")
@@ -202,8 +219,25 @@ def cmd_watch(args, knowledge, today):
     print("Details: updates/REVIEW.md")
 
 
+def cmd_triage(args, knowledge, today):
+    """Draft a first read of each queued change. Needs an Anthropic credential; skipped quietly in update without one."""
+    if not triage.available():
+        print("No Anthropic credential, so no first reads were drafted. Set ANTHROPIC_API_KEY (or run 'ant auth login') to turn them on.")
+        return 0
+    queue = watcher.load_queue()
+    done, failed = triage.run(queue, knowledge, today=today)
+    watcher.save_queue(queue)
+    watcher.rewrite_review(knowledge, today)
+    print(f"First reads drafted: {', '.join(done) or 'none needed'}")
+    for source, why in failed:
+        print(f"  Could not draft {source}: {why}")
+    return 0
+
+
 def cmd_update(args, knowledge, today):
     cmd_watch(args, knowledge, today)
+    if triage.available():
+        cmd_triage(args, knowledge, today)
     args.company = None
     return cmd_build(args, knowledge, today, only_if_changed=True)
 
@@ -212,16 +246,42 @@ def cmd_review(args, knowledge, today):
     queue = watcher.load_queue()
     for item in queue:
         print(f"{item['source']}: {item['name']} (first seen {item['detected']})\n  Rules: {', '.join(item['obligations']) or 'standards only'}\n  See updates/{item['source']}.diff")
+        if item.get("triage"):
+            print(f"  AI first read: {item['triage']['verdict'].replace('_', ' ')}. {item['triage']['summary']}")
     if not queue:
         print("No rule changes are waiting for review.")
 
 
 def cmd_accept(args, knowledge, today):
+    note = args.note
+    if args.use_draft:
+        item = next((i for i in watcher.load_queue() if i["source"] == args.source), None)
+        if not item or not item.get("triage"):
+            sys.exit(f"{args.source} has no AI first read to accept. Use --note instead.")
+        t = item["triage"]
+        note = f"{note + ' ' if note else ''}Agreed with the AI first read ({t['model']}, {t['date']}, {t['verdict'].replace('_', ' ')}): {t['suggested_note']}"
+    if not note:
+        sys.exit("Give --note \"what you decided\", or --use-draft to record the AI first read you agree with.")
     try:
-        cleared = watcher.accept(args.source, args.note, knowledge, today)
+        cleared = watcher.accept(args.source, note, knowledge, today)
     except ValueError as error:
         sys.exit(str(error))
     print(f"Recorded. Rules re-verified: {', '.join(cleared) or 'none'}. Run: python grc.py build")
+
+
+def cmd_checked(args, knowledge, today):
+    try:
+        watcher.record_hand_check(args.source, args.note, knowledge, today)
+    except ValueError as error:
+        sys.exit(str(error))
+    print(f"Recorded that {args.source} was read by hand on {today.isoformat()}.")
+
+
+def cmd_status(args, knowledge, today):
+    text = health.render(health.collect(knowledge, today, company_files(), OUTPUT), today)
+    if args.write:
+        (ROOT / "updates" / "STATUS.md").write_text(text, encoding="utf-8", newline="\n")
+    print(text)
 
 
 def main():
@@ -229,7 +289,7 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--as-of", type=date.fromisoformat, default=date.today(), help="pretend today is YYYY-MM-DD")
-    sub = parser.add_subparsers(dest="command", required=True)
+    sub = parser.add_subparsers(dest="command")
     sub.add_parser("new").add_argument("name")
     for name in ("check", "build", "evidence"):
         sub.add_parser(name).add_argument("company", nargs="?")
@@ -238,8 +298,17 @@ def main():
     sub.add_parser("review")
     accept = sub.add_parser("accept")
     accept.add_argument("source")
-    accept.add_argument("--note", required=True)
+    accept.add_argument("--note", default="")
+    accept.add_argument("--use-draft", action="store_true", help="record the AI first read as your note (you still decide)")
+    sub.add_parser("triage")
+    checked = sub.add_parser("checked")
+    checked.add_argument("source")
+    checked.add_argument("--note", required=True)
+    sub.add_parser("status").add_argument("--write", action="store_true", help="also save it to updates/STATUS.md")
     args = parser.parse_args()
+    if not args.command:                         # a bare `python grc.py` shows what it can do and where to start
+        print(__doc__.strip() + "\n\nNot sure where to start? Run:  python grc.py status")
+        return 0
     return globals()[f"cmd_{args.command}"](args, load_knowledge(), args.as_of)
 
 

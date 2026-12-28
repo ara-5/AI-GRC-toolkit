@@ -1,7 +1,8 @@
 # Official pages checked by `python grc.py watch`.
 # mode: auto = fetched by script; manual = the site blocks scripts or has no stable page, so check by hand.
-- {id: eu-aia-overview, name: European Commission AI Act page, url: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", mode: auto}
-- {id: eu-aia-standards, name: European Commission AI Act standardisation, url: "https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation", mode: auto}
+# selector: the part of the page to compare. exclude: parts to drop first because they change without the rule changing (news feeds).
+- {id: eu-aia-overview, name: European Commission AI Act page, url: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", mode: auto, exclude: [.cnt-block-extra-field-highlight-area]}
+- {id: eu-aia-standards, name: European Commission AI Act standardisation, url: "https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation", mode: auto, exclude: [.cnt-block-extra-field-highlight-area]}
 - {id: eu-aia-art4, name: AI Act Art. 4, url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-4", mode: auto, selector: .cnt-content-area}
 - {id: eu-aia-art6, name: AI Act Art. 6, url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-6", mode: auto, selector: .cnt-content-area}
 - {id: eu-aia-art26, name: AI Act Art. 26, url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26", mode: auto, selector: .cnt-content-area}

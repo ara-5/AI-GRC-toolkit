@@ -30,6 +30,10 @@ def fake(responses):
     return get
 
 
+def sbom(*purls):
+    return {"sbom": {"packages": [{"name": u.split("/")[-1], "externalRefs": [{"referenceType": "purl", "referenceLocator": u}]} for u in purls]}}
+
+
 def weak_repo(admin=True):
     """A repository with almost nothing switched on, as an admin sees it."""
     info = {"full_name": "acme/app", "default_branch": "main", "permissions": {"admin": admin}}
@@ -46,6 +50,7 @@ def weak_repo(admin=True):
         f"{REPO}/code-scanning/analyses": (404, {"message": "no analysis found"}),
         f"{REPO}/actions/permissions/workflow": (200, {"default_workflow_permissions": "write"}),
         f"{REPO}/private-vulnerability-reporting": (200, {"enabled": False}),
+        f"{REPO}/dependency-graph/sbom": (200, sbom("pkg:pypi/requests", "pkg:pypi/openai@1.2")),
     }
 
 
@@ -64,6 +69,7 @@ def strong_repo():
         f"{REPO}/code-scanning/analyses": (200, [{"tool": {"name": "CodeQL"}, "created_at": "2026-12-20T10:00:00Z"}]),
         f"{REPO}/actions/permissions/workflow": (200, {"default_workflow_permissions": "read"}),
         f"{REPO}/contents/SECURITY.md": (200, {"path": "SECURITY.md", "sha": "def"}),
+        f"{REPO}/dependency-graph/sbom": (200, sbom("pkg:pypi/requests", "pkg:githubactions/actions/checkout")),
     })
     return r
 
@@ -83,7 +89,7 @@ def test_every_check_has_code_and_a_control():
 
 def test_weak_repository_fails_and_strong_one_passes():
     _, weak = collect(weak_repo())
-    assert {k for k, v in weak.items() if v == "fail"} == {"G01", "G02", "G03", "G04", "G05", "G06", "G08", "G10", "G11", "G12"}
+    assert {k for k, v in weak.items() if v == "fail"} == {"G01", "G02", "G03", "G04", "G05", "G06", "G08", "G10", "G11", "G12", "G13"}
     assert weak["G07"] == weak["G09"] == "not_checked"          # nothing to read while the feature is off
     _, strong = collect(strong_repo())
     assert set(strong.values()) == {"pass"}
@@ -165,3 +171,35 @@ def test_company_file_rejects_a_bad_source():
     data["evidence_sources"] = [{"id": "EVS-01", "type": "github", "repo": "not a repo"}, {"id": "EVS-01", "type": "jira"}]
     problems = " ".join(validate(data, K))
     assert "owner/name" in problems and "used twice" in problems and "jira" in problems
+
+
+def test_token_end_date_is_recorded_but_not_the_token(monkeypatch):
+    class Reply:
+        status_code, content = 200, b"{}"
+        headers = {"github-authentication-token-expiration": "2027-03-28 16:40:00 UTC"}
+    seen = {}
+    monkeypatch.setattr(ev.requests, "get", lambda url, headers, timeout: seen.update(headers) or Reply())
+    gh = ev.GitHub(token="secret-value")
+    gh.get("/repos/acme/app")
+    assert gh.expires.startswith("2027-03-28") and seen["Authorization"] == "Bearer secret-value"
+    assert "secret-value" not in json.dumps(gh.calls)
+
+
+def test_ai_packages_in_code_must_be_in_the_inventory():
+    repo = strong_repo()
+    repo[f"{REPO}/dependency-graph/sbom"] = (200, sbom("pkg:pypi/requests", "pkg:pypi/langchain-openai@0.3", "pkg:npm/%40anthropic-ai/sdk@0.60",
+                                                       "pkg:golang/github.com/sashabaranov/go-openai"))
+    company = {"slug": "acme", "evidence_sources": [{"id": "EVS-01", "type": "github", "repo": "acme/app"}]}
+    record = ev.collect(company, K, now=NOW, token="t", get=fake(repo))
+    g13 = next(c for c in record["checks"] if c["id"] == "G13")
+    assert g13["result"] == "fail" and all(n in g13["observed"] for n in ("langchain-openai", "@anthropic-ai/sdk", "go-openai"))
+    company["evidence_sources"][0]["declared_ai"] = {"langchain-openai": "SYS-002", "@anthropic-ai/sdk": "SYS-001", "github.com/sashabaranov/go-openai": "SYS-003"}
+    g13 = next(c for c in ev.collect(company, K, now=NOW, token="t", get=fake(repo))["checks"] if c["id"] == "G13")
+    assert g13["result"] == "pass" and "all recorded" in g13["observed"]
+    stored = json.dumps(record["sources"][0]["calls"])
+    assert "requests" not in stored                                   # only the count and the AI packages are kept
+    del repo[f"{REPO}/dependency-graph/sbom"]
+    assert collect(repo)[1]["G13"] == "not_checked"
+    bad = read_yaml(ROOT / "companies" / "larkmoor.yaml")
+    bad["evidence_sources"][0]["declared_ai"] = {"openai": ""}
+    assert any("declared_ai" in p for p in validate(bad, K))

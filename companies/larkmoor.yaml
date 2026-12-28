@@ -127,6 +127,8 @@ evidence_sources:
     repo: ara-5/AI-GRC-toolkit
     branch: main
     covers: Code repository of the SYS-001 stand-in chatbot (testlab/)
+    declared_ai:                # AI packages known to be in this repository, and where each is recorded (check G13)
+      anthropic: The toolkit's own optional rule-change triage (engine/triage.py). Not part of SYS-001; recorded here and in requirements.txt
 
 controls:
   CTL-01: {status: implemented, evidence: EV-01 policy approved 2026-09-14, tested: 2026-11-10}

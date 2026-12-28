@@ -3,6 +3,7 @@ import math
 from datetime import date, timedelta
 
 from . import evidence as auto
+from . import tracker
 from .facts import LABELS, evaluate, question
 
 MAX_REDUCTION = 0.7          # strong controls remove at most 70% of inherent risk
@@ -33,8 +34,10 @@ def coverage_label(score):
     return "Met" if score >= 0.999 else "Not met" if score <= 0.001 else "Partly met"
 
 
-def assess(company, knowledge, today=None, open_reviews=(), evidence=None):
+def assess(company, knowledge, today=None, open_reviews=(), evidence=None, history=None):
+    """history: the finding tracker (engine/tracker.py), so due dates stay fixed between builds."""
     today = today or date.today()
+    history = history or {}
     collected = evidence                                        # the loop below reuses the name for each control's evidence text
     usable = collected if collected and collected.get("fresh") else None
     systems = company["systems"]
@@ -170,14 +173,17 @@ def assess(company, knowledge, today=None, open_reviews=(), evidence=None):
         elif worst >= 10:
             level = min(level, 1 if c["score"] == 0 else 2)
         severity = SEVERITIES[level]
-        due = today + timedelta(days=DUE_DAYS[severity])
-        upcoming = [o["applies_from"] for o in sure if o["days"] > 0]
+        fid = f"FND-{c['id'][-2:]}"
+        start = tracker.opened(history, fid, today)                 # the clock starts when the finding is first raised
+        due = start + timedelta(days=DUE_DAYS[severity])
+        upcoming = [o["applies_from"] for o in sure if o["applies_from"] > start]
         if upcoming:
             due = min(due, min(upcoming))
         kind = ("Failed test" if failed else "Failed check" if broken else "Evidence gap" if c["status"] == "implemented" else
                 "Unassessed control" if c["status"] == "unknown" else "Control gap")
-        fid = f"FND-{c['id'][-2:]}"
         tracked = (company.get("findings") or {}).get(fid) or {}
+        due = tracked.get("due") or due
+        status = tracked.get("status", "Open")
         findings.append({
             "id": fid, "control": c["id"], "title": c["title"], "kind": kind, "severity": severity, "owner": c["owner"],
             "detail": {"Failed test": "Security testing failed: " + ", ".join(sorted({t["id"] for t in failed})) + ".",
@@ -192,7 +198,9 @@ def assess(company, knowledge, today=None, open_reviews=(), evidence=None):
             "checks": [x["id"] for x in broken],
             "obligations": sorted({o["id"] for o in duties}), "risks": [r["id"] for r in linked],
             "systems": sorted({o["system"] for o in duties} | {r["system"] for r in linked}) or c["scope"],
-            "due": tracked.get("due") or due, "status": tracked.get("status", "Open"), "note": tracked.get("note", "")})
+            "opened": start, "due": due, "days_open": (today - start).days,
+            "overdue": status in ("Open", "In progress") and due < today,
+            "status": status, "note": tracked.get("note", "")})
     findings.sort(key=lambda f: (SEVERITIES.index(f["severity"]), f["due"], f["id"]))
 
     # ISO 42001 statement of applicability ---------------------------
@@ -222,7 +230,7 @@ def assess(company, knowledge, today=None, open_reviews=(), evidence=None):
     return {"today": today, "company": company, "systems": systems, "controls": controls, "obligations": obligations,
             "risks": risks, "vendors": vendors, "tests": tests, "findings": findings, "soa": soa, "soc2": soc2, "clocks": clocks,
             "questions": sorted({q for o in obligations for q in o["questions"]}),
-            "knowledge": knowledge, "reviews": list(open_reviews), "evidence": collected,
+            "knowledge": knowledge, "reviews": list(open_reviews), "evidence": collected, "history": history,
             "verified": min(o["last_verified"] for o in knowledge["obligations"])}
 
 

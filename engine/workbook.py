@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 import zipfile
 from collections import Counter
+from datetime import date
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -30,6 +31,10 @@ FILLS = {"Critical": "F4B6B6", "High": "F9CFAE", "Medium": "FCE9A9", "Low": "CDE
          "Pass": "CDEBD0", "Fail": "F4B6B6", "Not readable": "DCE3EC",
          "Supported": "CDEBD0", "Partly supported": "FCE9A9", "Not supported": "F4B6B6"}
 HEAD = 4                       # header row on every register
+
+
+def _day(value):
+    return date.fromisoformat(value) if isinstance(value, str) else value
 FIRST = HEAD + 1
 
 
@@ -215,13 +220,26 @@ def build_workbook(a, path):
 
     # Findings
     ws, last_f = _sheet(wb, "Findings", tag + "Action tracker. Finding numbers follow the control number, so they stay the same between builds.",
-                        ["Finding ID", "Finding", "Type", "Severity", "Detail", "Action", "Owner", "Due", "Status", "Control", "Systems", "Laws", "Risks", "Note"],
-                        [10, 30, 16, 10, 38, 42, 22, 12, 13, 10, 20, 34, 34, 28],
+                        ["Finding ID", "Finding", "Type", "Severity", "Detail", "Action", "Owner", "Due", "Status", "Control", "Systems", "Laws", "Risks", "Note",
+                         "First found", "Days open", "Overdue"],
+                        [10, 30, 16, 10, 38, 42, 22, 12, 13, 10, 20, 34, 34, 28, 12, 9, 10],
                         [[f["id"], f["title"], f["kind"], f["severity"], f["detail"], f["action"], f["owner"], f["due"], f["status"], f["control"],
-                          ", ".join(f["systems"]), ", ".join(f["obligations"]), ", ".join(f["risks"]), f["note"]] for f in a["findings"]],
+                          ", ".join(f["systems"]), ", ".join(f["obligations"]), ", ".join(f["risks"]), f["note"], f["opened"],
+                          f"=Settings!$B$5-O{r}", f'=IF(AND(OR(I{r}="Open",I{r}="In progress"),H{r}<Settings!$B$5),"Yes","No")']
+                         for r, f in enumerate(a["findings"], FIRST)],
                         inputs=["Owner", "Due", "Status", "Note"], colour=["Severity", "Status"])
     if a["findings"]:
         _dropdown(ws, FINDING_STATUS, f"I{FIRST}:I{last_f}")
+        ws.conditional_formatting.add(f"Q{FIRST}:Q{last_f}", CellIsRule(operator="equal", formula=['"Yes"'], fill=PatternFill("solid", fgColor=FILLS["Critical"])))
+
+    # Finding history: every finding the tracker has seen, including closed ones
+    hist = sorted((a.get("history") or {}).items(), key=lambda kv: (kv[1]["closed"] is not None, kv[1]["opened"], kv[0]))
+    _sheet(wb, "Finding History", tag + "Kept between builds in tracker.json: when each finding was first raised and when and why it closed.",
+           ["Finding ID", "Finding", "Severity", "First found", "Closed", "Days open", "How it closed", "Times reopened"],
+           [10, 34, 10, 12, 12, 9, 60, 9],
+           [[k, h["title"], h["severity"], _day(h["opened"]), _day(h["closed"]),
+             ((_day(h["closed"]) or a["today"]) - _day(h["opened"])).days, h["how"] or "Still open", h.get("reopened", 0)] for k, h in hist],
+           colour=["Severity"])
 
     _settings(wb, a)
     _front(front, a, tag, last_risk, last_ctl, last_gap, last_f, last_v)
@@ -243,7 +261,7 @@ def _settings(wb, a):
             ("Partial", "50%"), ("Planned, not implemented or unknown", "0%"), (None, None),
             ("Finding severity", None), ("High", "Control missing, and a law applies now or within 90 days"), ("Medium", "Control partly in place for such a law, or missing for a later law"),
             ("Low", "Partly in place for a later law, or no direct law"), ("Raised when risk is serious", "High residual risk sets at least Medium (High if the control is missing). Critical residual risk sets at least High."),
-            ("Due dates", ", ".join(f"{s} {DUE_DAYS[s]} days" for s in SEVERITIES) + ", or the next legal start date if sooner"), (None, None),
+            ("Due dates", "From the date a finding is first raised: " + ", ".join(f"{s} {DUE_DAYS[s]} days" for s in SEVERITIES) + ", or the next legal start date if sooner. Dates do not move between builds"), (None, None),
             ("Vendor rating", None), ("Low / Medium / High", "Score 85% or more / 65% or more / below 65%"), ("Critical gaps", "A no or unknown on V01, V03 or V11 means High at best. Two or more on a Tier 1 vendor means Critical."),
             ("Tier 1", "Supports important decisions, agents or sensitive data"), (None, None),
             ("Source basis", None), ("official", "Read on a government or EU institution page"), ("secondary", "Law-firm or similar summary. Confirm against the legal text"),
@@ -293,7 +311,8 @@ def _front(ws, a, tag, last_risk, last_ctl, last_gap, last_f, last_v):
     cards = [("AI systems", f"=COUNTA('AI Inventory'!$A${FIRST}:$A${HEAD + len(a['systems'])})", "0"), ("Open findings", "=" + open_count, "0"),
              ("High or critical risks", f'=COUNTIF({risk},"Critical")+COUNTIF({risk},"High")', "0"),
              ("Average control score", f'=AVERAGEIFS(Controls!$I${FIRST}:$I${last_ctl},Controls!$E${FIRST}:$E${last_ctl},"Yes")', "0%"),
-             ("Requirements met", f"=COUNTIF('Gap Assessment'!$H${FIRST}:$H${last_gap},\"Met\")/COUNTA('Gap Assessment'!$H${FIRST}:$H${last_gap})", "0%")]
+             ("Requirements met", f"=COUNTIF('Gap Assessment'!$H${FIRST}:$H${last_gap},\"Met\")/COUNTA('Gap Assessment'!$H${FIRST}:$H${last_gap})", "0%"),
+             ("Overdue findings", f'=COUNTIF(Findings!$Q${FIRST}:$Q${max(last_f, FIRST)},"Yes")', "0")]
     for i, (label, formula, fmt) in enumerate(cards):
         put(f"A{4 + i}", label, fill=PALE)
         c = put(f"B{4 + i}", formula, True, 12, NAVY, fmt, PALE)

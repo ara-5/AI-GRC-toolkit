@@ -146,117 +146,140 @@
   "FND-14": [
    "AI security testing and red teaming",
    "Critical",
-   "Open"
+   "Open",
+   "2027-01-17"
   ],
   "FND-18": [
    "Accuracy and output validation",
    "Critical",
-   "Open"
+   "Open",
+   "2027-01-17"
   ],
   "FND-33": [
    "Isolation of agent tools, memory and messages",
    "Critical",
-   "Open"
+   "Open",
+   "2027-01-17"
   ],
   "FND-12": [
    "AI logging and traceability",
    "High",
-   "Open"
+   "Open",
+   "2027-02-16"
   ],
   "FND-13": [
    "Meaningful human oversight",
    "High",
-   "Open"
+   "Open",
+   "2027-02-16"
   ],
   "FND-24": [
    "Explanation, appeal and human review",
    "High",
-   "Open"
+   "Open",
+   "2027-02-16"
   ],
   "FND-04": [
    "AI literacy and role training",
    "Medium",
-   "Open"
+   "Open",
+   "2027-03-18"
   ],
   "FND-07": [
    "AI impact assessment",
    "Medium",
-   "Open"
+   "Open",
+   "2027-03-18"
   ],
   "FND-09": [
    "Privacy by design for AI",
    "Medium",
-   "Open"
+   "Open",
+   "2027-03-18"
   ],
   "FND-10": [
    "Data quality and provenance",
    "Medium",
-   "Open"
+   "Open",
+   "2027-03-18"
   ],
   "FND-15": [
    "Bias and fairness testing",
    "Medium",
-   "Open"
+   "Open",
+   "2027-03-18"
   ],
   "FND-16": [
    "Validation and release approval",
    "Medium",
-   "Open"
+   "Open",
+   "2027-03-18"
   ],
   "FND-17": [
    "System documentation",
    "Medium",
-   "Open"
+   "Open",
+   "2027-03-18"
   ],
   "FND-19": [
    "Transparency notices",
    "Medium",
-   "Open"
+   "Open",
+   "2027-03-18"
   ],
   "FND-21": [
    "Record retention for AI decisions",
    "Medium",
-   "Open"
+   "Open",
+   "2027-03-18"
   ],
   "FND-26": [
    "AI contract safeguards",
    "Medium",
-   "Open"
+   "Open",
+   "2027-03-18"
   ],
   "FND-27": [
    "Vendor change and exit plan",
    "Medium",
-   "Open"
+   "Open",
+   "2027-03-18"
   ],
   "FND-28": [
    "Independent AI audit",
    "Medium",
-   "Open"
+   "Open",
+   "2027-03-18"
   ],
   "FND-29": [
    "Change and retirement control",
    "Medium",
-   "Open"
+   "Open",
+   "2027-03-18"
   ],
   "FND-30": [
    "Safe responses in chat systems",
    "Medium",
-   "Open"
+   "Open",
+   "2027-03-18"
   ],
   "FND-32": [
    "Agent action approval and kill switch",
    "Medium",
-   "Open"
+   "Open",
+   "2027-03-18"
   ],
   "FND-05": [
    "AI risk assessment and treatment",
    "Low",
-   "Open"
+   "Open",
+   "2027-06-16"
   ],
   "FND-22": [
    "Production monitoring",
    "Low",
-   "Open"
+   "Open",
+   "2027-06-16"
   ]
  },
  "risks": {
@@ -397,19 +420,21 @@
    "Low"
   ]
  },
- "key": "8fb0faa05f863a969c2ef802b1c0492089ac6ddb9142fcbb4cec69b66d2b24e5",
+ "key": "bb9ccac5ab8764add624b4cba524904613c9349b5e93380e88869914bdb1ae6a",
  "files": {
-  "01_AI_Governance_Policy.docx": "9560026da4ac863bb9627eaad098de39d43e825fbb33835138f4487057df1af9",
-  "02_AI_GRC_Workbook.xlsx": "e0dd8d9c4a70eb0c1b3f54a202be360397379f6dfa4aee92b5ea6ed97e525e76",
-  "03_AI_Impact_Assessment_SYS-001.docx": "561f664a9ddf7ab2bfa77689bc6a16184eae92a17a256f77ddfd8a25bc29ef32",
-  "03_AI_Impact_Assessment_SYS-002.docx": "4c74125eb3fd3feacd4edd979b701d667035b2e6f08ca90a1af97ffb6df0421e",
-  "03_AI_Impact_Assessment_SYS-003.docx": "c81793bb105e60e3f8b3422c1ebca46e9a44ddf3246624d3eab1ebc5487fc3a0",
-  "04_Third_Party_AI_Risk_Assessment.docx": "f546f369d33882507eca37751a7589c8c32e48c360ea263a241daf318ff95c9b",
-  "05_AI_Incident_Response_Plan.docx": "ab41c66563b7d29180fce2b5e2835a7b2175822688952eba986da2270299436c",
-  "06_AI_Audit_Report.docx": "b7c7f4687270af8a336a415304b1349c0ae6791f16a18be10740554bec89021f",
-  "07_AI_Security_Test_Plan.docx": "27a24c01154bed1d4796c1d8e35c82b35ed918445a8a260fe0c17781fc18b7b4",
-  "08_Agentic_AI_Standard.docx": "00eadccfa9888edf3cb548da56f63849f4a4cb79d509201b4f84ba273dbc3f64",
-  "09_Board_Memo.docx": "ddc4ea56e2d16e3bddc47a5f578441160a12dea97451684c2d3ddb201243b2ae",
-  "10_AI_Risk_Dashboard.html": "9447d1821e8b962d75de26427bf021691b6cf610bf66cc0a92e0519c5f347242"
+  "01_AI_Governance_Policy.docx": "7b25ba3627246d5815011b2361845fe8c98c5005275cc49f6822038ff2fc15eb",
+  "02_AI_GRC_Workbook.xlsx": "72e0059f88ab85f87bf5bb03e23f0deb73f2d18d7d9b6bf889a1038f3509d98a",
+  "03_AI_Impact_Assessment_SYS-001.docx": "e1fac5b9b84e19f721b31d764aab799b228cdf1a113654fd88a1875b226256c1",
+  "03_AI_Impact_Assessment_SYS-002.docx": "ca750275cb361c4a64a4b93fe89774c9f257bb3cb1e096daa851a7eb36a23898",
+  "03_AI_Impact_Assessment_SYS-003.docx": "ff0f68e0167972db76a3419f4863d7e5ae85668d1d3354429c43eab338290bd5",
+  "04_Third_Party_AI_Risk_Assessment.docx": "5a127438b6f714d549d559c7fa716f08e0b5e46444e83917f7bd9d8dcb81dc50",
+  "05_AI_Incident_Response_Plan.docx": "c521d48baab460630ab0b6a600497cc3e6893672f3f59cb96401b20ef6166f16",
+  "06_AI_Audit_Report.docx": "2e1c4ec582908aa3215434e7b31b62edb136d668d594f5e79370bbf7ea7ba5ae",
+  "07_AI_Security_Test_Plan.docx": "2bdcc0368d9c0aa22fdb5b9be4661b1d0e1437e55756d400920bc23c9ae5e78a",
+  "08_Agentic_AI_Standard.docx": "af8f8dc728d7d14419b1fd2d01893b7474e518f90aa21805631405aa9f1ffe1e",
+  "09_Board_Memo.docx": "6c38338121f6196b5fe493e165cb2f3da8f297147196b908f25b6f2e24b9a898",
+  "10_AI_Risk_Dashboard.html": "a1c63dc737749390365e505f087df4a3dcde10db3d5ce275311df3ae741d7149",
+  "11_AI_Deadlines.ics": "78c0127fd02874d6d5b5d2ea6ca3633bb7b5c45260d8241342ace7566c2b76fe",
+  "12_OSCAL_Assessment_Results.json": "f72be8556264a81bfdfbaa8332e5ed0d811d79945d67ac3994ecf522810fc7b9"
  }
 }

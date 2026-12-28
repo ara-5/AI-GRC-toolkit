@@ -100,7 +100,7 @@ def read_yaml(path):
 
 def load_knowledge(folder=KNOWLEDGE):
     names = ["obligations", "controls", "risks", "reporting_clocks", "standards", "iso42001_annex_a",
-             "vendor_questions", "security_tests", "sources", "impacts", "evidence_checks", "soc2_tsc"]
+             "vendor_questions", "security_tests", "sources", "impacts", "evidence_checks", "soc2_tsc", "ai_packages"]
     return {n: read_yaml(Path(folder) / f"{n}.yaml") for n in names}
 
 
@@ -211,6 +211,9 @@ def validate(data, knowledge):
         one_of((s or {}).get("type"), EVIDENCE_TYPES, f"evidence_sources {eid} type")
         if (s or {}).get("type") == "github":
             need(re.fullmatch(r"[\w.-]+/[\w.-]+", str(s.get("repo", ""))), f"evidence_sources {eid}: repo must look like owner/name")
+        declared = (s or {}).get("declared_ai") or {}
+        need(isinstance(declared, dict) and all(isinstance(v, str) and v.strip() for v in declared.values()),
+             f"evidence_sources {eid}: declared_ai must map each AI package to where it is recorded, for example  anthropic: SYS-001 inventory entry")
     for fid, f in (data.get("findings") or {}).items():
         one_of((f or {}).get("status"), FINDING_STATUS, f"findings.{fid} status")
     return problems

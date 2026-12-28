@@ -1,6 +1,6 @@
 # Case study: can Larkmoor keep using AI to screen job applicants?
 
-**Short answer: yes, if it closes two gaps by 1 January 2027 and fixes five more by 20 February.**
+**Short answer: yes, if it closes two gaps by 1 January 2027 and fixes five more by 16 February.**
 
 > Larkmoor is a fictional company, and its answers about its controls are illustrative. The chatbot tests are real, run on a small local stand-in, and so are the repository checks. Claude, an AI assistant, helped build the toolkit, wrote the attacks and judged the replies. This is not legal advice.
 
@@ -16,7 +16,7 @@ Of 45 confirmed legal requirements, counted per system, controls are in place fo
 |---|---|---|---|---|
 | No working appeal route for rejected applicants | Colorado's law on automated decisions starts on 1 January 2027 | Set up appeals with deadlines, trained reviewers and a decision log | VP Product | 1 Jan 2027 |
 | No retention rules for AI decision records | Without records, a decision cannot be explained or defended | Set retention by jurisdiction | General Counsel | 1 Jan 2027 |
-| No bias testing of TalentRank | It is high-risk under the EU AI Act, and bias could go unnoticed | Test on representative data and commission an audit where required | VP Engineering | 20 Feb 2027 |
+| No bias testing of TalentRank | It is high-risk under the EU AI Act, and bias could go unnoticed | Test on representative data and commission an audit where required | VP Engineering | 16 Feb 2027 |
 
 Seven risks stay high after current controls. Two stand out: a finance agent that takes an action nobody approved, and reviewers who simply accept the AI's score.
 
@@ -47,6 +47,8 @@ Larkmoor states that code changes are controlled and that releases are approved.
 A failed check outweighs what management says, so change control and release approval first counted as partial, each with a new Medium finding. The fixes went through a pull request the same morning, and both findings closed when the evidence was collected again.
 
 Passing checks do not close everything. Larkmoor also says staff can raise AI concerns, but gives no evidence. The private vulnerability-reporting check passes, yet a security-report channel does not show that staff can raise AI concerns safely. So that control still has an evidence gap.
+
+Each finding is tracked from the day it was first raised: due dates do not move when the reports are rebuilt, and the tracker records why a finding closed. The tracker shows change control and release approval opened and closed on 22 December 2026, the day the settings were fixed. From now on a closure also names the checks that passed and the evidence file. A thirteenth check, added later, compares the AI software packages in the repository's code with the AI inventory.
 
 ## What the board is asked to decide
 

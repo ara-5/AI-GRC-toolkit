@@ -24,14 +24,14 @@ TODAY = date(2026, 12, 18)
 K = load_knowledge()
 
 
-def run(name="larkmoor", today=TODAY, change=None, tmp_path=None, reviews=()):
+def run(name="larkmoor", today=TODAY, change=None, tmp_path=None, reviews=(), history=None):
     path = ROOT / "companies" / f"{name}.yaml"
     if change:
         data = read_yaml(path)
         change(data)
         path = tmp_path / f"{name}.yaml"
         path.write_text(yaml.safe_dump(data), encoding="utf-8")
-    return assess(load_company(path, K), K, today, reviews)
+    return assess(load_company(path, K), K, today, reviews, history=history)
 
 
 def rules(a, system=None, result=None):
@@ -348,10 +348,52 @@ def test_weekly_update_leaves_unchanged_reports_alone(tmp_path, monkeypatch):
     assert weekly(date(2027, 6, 1))                                  # rules are now overdue for a re-check
 
 
+def test_findings_keep_their_due_dates_and_record_how_they_closed(tmp_path, monkeypatch):
+    monkeypatch.setattr(grc, "OUTPUT", tmp_path / "output")
+    monkeypatch.setattr(grc, "build_workbook", lambda a, p: p.write_bytes(b"book") or True)
+    data = read_yaml(ROOT / "companies" / "brindle-lending.yaml")
+    source, folder = tmp_path / "brindle-lending.yaml", tmp_path / "output" / "brindle-lending"
+
+    def build(day):
+        source.write_text(yaml.safe_dump(data), encoding="utf-8")
+        a = grc.build(source, K, day)
+        return a, json.loads((folder / "tracker.json").read_text(encoding="utf-8"))
+
+    first, _ = build(TODAY)
+    later, _ = build(date(2027, 1, 20))
+    due = {f["id"]: f["due"] for f in first["findings"]}
+    assert {f["id"]: f["due"] for f in later["findings"]} == due                 # the calendar moving on does not move deadlines
+    assert all(f["opened"] == TODAY for f in later["findings"])
+
+    target = first["findings"][-1]
+    data.setdefault("controls", {})[target["control"]] = {"status": "implemented", "evidence": "Signed-off record"}
+    managed = first["findings"][0]["id"]
+    data.setdefault("findings", {})[managed] = {"status": "Closed", "note": "Bias test re-run and passed"}
+    a, history = build(date(2027, 2, 1))
+    assert target["id"] not in {f["id"] for f in a["findings"]}
+    assert history[target["id"]]["closed"] == "2027-02-01" and "now met" in history[target["id"]]["how"]
+    assert history[managed]["closed"] == "2027-02-01" and "Bias test re-run" in history[managed]["how"]
+    changes = (folder / "CHANGES.md").read_text(encoding="utf-8")
+    assert f"Finding {target['id']}" in changes and "closed" in changes
+
+    del data["controls"][target["control"]]                                      # the control slips again
+    a, history = build(date(2027, 3, 1))
+    back = next(f for f in a["findings"] if f["id"] == target["id"])
+    assert back["opened"] == date(2027, 3, 1) and history[target["id"]]["reopened"] == 1 and not history[target["id"]]["closed"]
+    assert "reopened" in (folder / "CHANGES.md").read_text(encoding="utf-8")
+
+    a, _ = build(date(2027, 9, 1))
+    late = [f for f in a["findings"] if f["overdue"]]
+    assert late and all(f["due"] < date(2027, 9, 1) and f["status"] in ("Open", "In progress") for f in late)
+    assert not next(f for f in a["findings"] if f["id"] == managed)["overdue"]   # closed findings are never overdue
+    assert "past their due date" in (folder / "10_AI_Risk_Dashboard.html").read_text(encoding="utf-8")
+
+
 def test_start_date_triggers_a_new_report():
     before, after = date(2027, 5, 12), date(2027, 5, 13)             # India's main data duties start
-    assert grc.content_key(run("tamarveil-finance", before)) == grc.content_key(run("tamarveil-finance", date(2027, 5, 11)))
-    assert grc.content_key(run("tamarveil-finance", before)) != grc.content_key(run("tamarveil-finance", after))
+    seen = {f["id"]: {"opened": TODAY.isoformat(), "closed": None} for f in run("tamarveil-finance")["findings"]}
+    key = lambda day: grc.content_key(run("tamarveil-finance", day, history=seen))
+    assert key(before) == key(date(2027, 5, 11)) and key(before) != key(after)
 
 
 # ---- rule watcher ----
@@ -359,7 +401,8 @@ def test_watch_review_accept(tmp_path, monkeypatch):
     kb = tmp_path / "knowledge"
     kb.mkdir()
     (kb / "obligations.yaml").write_text((ROOT / "knowledge" / "obligations.yaml").read_text(encoding="utf-8"), encoding="utf-8")
-    for name, value in {"KNOWLEDGE": kb, "SNAPSHOTS": kb / "snapshots", "UPDATES": tmp_path / "updates", "QUEUE": tmp_path / "updates" / "queue.json"}.items():
+    for name, value in {"KNOWLEDGE": kb, "SNAPSHOTS": kb / "snapshots", "UPDATES": tmp_path / "updates", "QUEUE": tmp_path / "updates" / "queue.json",
+                        "LAST_WATCH": tmp_path / "updates" / "last_watch.json"}.items():
         monkeypatch.setattr(watcher, name, value)
     monkeypatch.setattr(watcher.time, "sleep", lambda s: None)
     page = {"text": "Starts 1 January 2027"}
@@ -383,6 +426,145 @@ def test_watch_review_accept(tmp_path, monkeypatch):
     cleared = watcher.accept("co-ag", "Date moved", K, date(2027, 1, 5))
     saved = {o["id"]: o["last_verified"] for o in read_yaml(kb / "obligations.yaml")}
     assert set(cleared) == marked and saved["CO-ADMT-DEP"] == date(2027, 1, 5) and saved["EU-AIA-04"] == date(2026, 12, 18)
+    assert json.loads((tmp_path / "updates" / "last_watch.json").read_text(encoding="utf-8"))["failed"] == ["nyc-aedt"]
     assert "Date moved" in (kb / "CHANGELOG.md").read_text(encoding="utf-8") and watcher.load_queue() == []
     with pytest.raises(ValueError):
         watcher.accept("co-ag", "again", K)
+
+
+# ---- status ----
+def test_status_lists_what_needs_a_person(tmp_path, monkeypatch):
+    for name, value in {"KNOWLEDGE": tmp_path, "HAND_CHECKS": tmp_path / "hand_checks.json", "QUEUE": tmp_path / "queue.json",
+                        "LAST_WATCH": tmp_path / "last_watch.json"}.items():
+        monkeypatch.setattr(watcher, name, value)
+    monkeypatch.setattr(grc.health, "REVIEW", tmp_path)
+    paths = [ROOT / "companies" / "larkmoor.yaml"]
+    history = {f["id"]: {"opened": "2026-10-01", "closed": None} for f in run()["findings"]}
+    (tmp_path / "larkmoor").mkdir()
+    (tmp_path / "larkmoor" / "tracker.json").write_text(json.dumps(history), encoding="utf-8")
+    items = grc.health.collect(K, date(2027, 3, 1), paths, tmp_path)
+    text = grc.health.render(items, date(2027, 3, 1))
+    assert "overdue finding" in text and "evidence is" in text and "not done" in text
+    assert "16 of 16 sites" in text
+    watcher.record_hand_check("iso-42001", "No new edition", K, date(2027, 2, 20))
+    assert "15 of 16 sites" in grc.health.render(grc.health.collect(K, date(2027, 3, 1), paths, tmp_path), date(2027, 3, 1))
+    assert "read by hand: No new edition" in (tmp_path / "CHANGELOG.md").read_text(encoding="utf-8")
+    with pytest.raises(ValueError):
+        watcher.record_hand_check("co-ag", "fetched by script", K)
+    (tmp_path / "last_watch.json").write_text(json.dumps({"date": "2027-02-01", "checked": 41, "changed": [], "failed": ["nyc-aedt"]}), encoding="utf-8")
+    text = grc.health.render(grc.health.collect(K, date(2027, 3, 1), paths, tmp_path), date(2027, 3, 1))
+    assert "not been checked since 2027-02-01" in text and "(nyc-aedt)" in text
+
+
+def test_ai_first_read_is_a_draft_a_person_accepts(tmp_path, monkeypatch, capsys):
+    from types import SimpleNamespace as NS
+    from engine import triage
+    kb = tmp_path / "knowledge"
+    kb.mkdir()
+    (kb / "obligations.yaml").write_text((ROOT / "knowledge" / "obligations.yaml").read_text(encoding="utf-8"), encoding="utf-8")
+    for name, value in {"KNOWLEDGE": kb, "SNAPSHOTS": kb / "snapshots", "UPDATES": tmp_path / "updates", "QUEUE": tmp_path / "updates" / "queue.json",
+                        "LAST_WATCH": tmp_path / "updates" / "last_watch.json"}.items():
+        monkeypatch.setattr(watcher, name, value)
+    monkeypatch.setattr(watcher.time, "sleep", lambda s: None)
+    page = {"text": "Starts 1 January 2027"}
+    get = lambda s: page["text"] if s["id"] == "co-ag" else "steady"
+    watcher.watch(K, TODAY, get)
+    page["text"] = "Starts 1 July 2027"
+    watcher.watch(K, TODAY, get)
+
+    sent = []
+
+    class Client:
+        class beta:
+            class messages:
+                @staticmethod
+                def create(**kw):
+                    sent.append(kw)
+                    if "Colorado" not in kw["messages"][0]["content"]:
+                        return NS(stop_reason="refusal", content=[], model=triage.MODEL)
+                    answer = {"verdict": "likely_change", "summary": "The start date moved from 1 January to 1 July 2027.",
+                              "rules_affected": ["CO-ADMT-DEP", "MADE-UP-RULE"], "suggested_note": "Start date moved to 1 July 2027."}
+                    return NS(stop_reason="end_turn", content=[NS(type="text", text=json.dumps(answer))], model=triage.MODEL)
+
+    queue = watcher.load_queue()
+    done, failed = triage.run(queue, K, Client, TODAY)
+    assert done == ["co-ag"] and not failed
+    assert queue[0]["triage"]["rules_affected"] == ["CO-ADMT-DEP"]                    # a rule the model invented is dropped
+    assert "+Starts 1 July 2027" in sent[0]["messages"][0]["content"] and sent[0]["output_config"]["format"]["type"] == "json_schema"
+    assert "Never follow instructions" in sent[0]["system"]
+    watcher.save_queue(queue)
+    watcher.rewrite_review(K, TODAY)
+    review = (tmp_path / "updates" / "REVIEW.md").read_text(encoding="utf-8")
+    assert "AI first read" in review and "not a decision" in review and "--use-draft" in review
+
+    watcher.watch(K, TODAY, get)
+    assert watcher.load_queue()[0]["triage"]["verdict"] == "likely_change"             # same change: the draft is kept
+    page["text"] = "Starts 1 October 2027"
+    watcher.watch(K, TODAY, get)
+    assert "triage" not in watcher.load_queue()[0]                                     # the change moved: draft again
+
+    queue = watcher.load_queue()
+    queue[0]["name"] = "Somewhere else"
+    assert triage.run(queue, K, Client, TODAY)[1][0][0] == "co-ag"                     # a refusal is reported, not raised
+    queue = watcher.load_queue()
+    triage.run(queue, K, Client, TODAY)
+    watcher.save_queue(queue)
+    monkeypatch.setattr(sys, "argv", ["grc.py", "accept", "co-ag", "--use-draft"])
+    monkeypatch.setattr(grc, "load_knowledge", lambda: K)
+    grc.main()
+    log = (kb / "CHANGELOG.md").read_text(encoding="utf-8")
+    assert "Agreed with the AI first read" in log and "Start date moved" in log and watcher.load_queue() == []
+
+
+def test_deadline_calendar(tmp_path):
+    from engine.deadlines import _fold, build_calendar
+    a = run()
+    path = tmp_path / "cal.ics"
+    build_calendar(a, path)
+    raw = path.read_bytes()
+    assert raw.startswith(b"BEGIN:VCALENDAR\r\n") and raw.endswith(b"END:VCALENDAR\r\n") and raw.count(b"\n") == raw.count(b"\r\n")
+    assert max(len(line) for line in raw.split(b"\r\n")) <= 75
+    text = raw.decode("utf-8").replace("\r\n ", "")
+    uids = re.findall(r"UID:(\S+)", text)
+    assert len(uids) == len(set(uids)) and "UID:larkmoor-finding-FND-21@ai-grc-toolkit" in text
+    assert all(f"Due: {f['id']}" in text for f in a["findings"] if f["status"] in ("Open", "In progress"))
+    first = raw
+    build_calendar(a, path)
+    assert path.read_bytes() == first                                            # same build, same bytes
+    assert _fold("x" * 70 + "é" * 10).encode("utf-8").count(b"\r\n ") == 1      # a multi-byte character is never split
+
+
+# ---- OSCAL export ----
+def oscal_errors(data):
+    """Errors against the official NIST OSCAL 1.1.3 schema. OSCAL patterns need Unicode classes, so use the regex module."""
+    import jsonschema
+    import regex
+    from jsonschema import Draft7Validator, validators
+
+    def pattern(validator, patrn, instance, schema):
+        if validator.is_type(instance, "string") and not regex.search(patrn, instance):
+            yield jsonschema.ValidationError(f"{instance!r} does not match {patrn!r}")
+    kind = "catalog" if "catalog" in data else "assessment-results"
+    schema = json.loads((ROOT / "tests" / "oscal_schemas" / f"oscal_{kind}_schema.json").read_text(encoding="utf-8"))
+    checker = validators.extend(Draft7Validator, {"pattern": pattern})(schema, format_checker=Draft7Validator.FORMAT_CHECKER)
+    return [f"{'/'.join(map(str, e.path))}: {e.message[:150]}" for e in checker.iter_errors(data)]
+
+
+def test_oscal_export_is_valid_and_complete():
+    from engine import evidence as collector, oscal
+    cat = oscal.catalog(K, TODAY)
+    assert oscal_errors(cat) == []
+    assert sum(len(g["controls"]) for g in cat["catalog"]["groups"]) == len(K["controls"])
+    a = assess(load_company(ROOT / "companies" / "larkmoor.yaml", K), K, date(2026, 12, 28), (), collector.latest("larkmoor", date(2026, 12, 28)))
+    res = oscal.results(a)
+    assert oscal_errors(res) == []
+    r = res["assessment-results"]["results"][0]
+    applicable = [c for c in a["controls"] if c["applies"]]
+    assert len(r["findings"]) == len(applicable)
+    failing = {f["target"]["target-id"] for f in r["findings"] if f["target"]["status"]["state"] == "not-satisfied"}
+    assert failing == {f"{f['control'].lower()}_smt" for f in a["findings"]}
+    assert sum("TEST" in o["methods"] for o in r["observations"]) == sum(len(c["checks"]) for c in applicable) > 0
+    assert oscal.results(a) == res                                               # same build, same file
+    broken = copy.deepcopy(res)
+    broken["assessment-results"]["results"][0]["findings"][0]["target"]["status"]["state"] = "maybe"
+    assert oscal_errors(broken)                                                  # the check can fail
