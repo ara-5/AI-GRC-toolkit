@@ -37,3 +37,6 @@
 - {id: G12, source: github, control: CTL-08, title: Outsiders can report a security problem privately,
    expected: "Private vulnerability reporting is on, or the repository has a SECURITY.md file",
    does_not_prove: "That staff can raise AI concerns safely, or that reports are answered."}
+- {id: G13, source: github, control: CTL-02, title: AI services used in the code are in the AI inventory,
+   expected: "Every AI SDK in the repository's dependency graph is recorded under declared_ai for this evidence source",
+   does_not_prove: "That no AI is used elsewhere: through browsers, SaaS tools, plain HTTP calls without an SDK, or other repositories. Packages are matched against knowledge/ai_packages.yaml, which can miss new ones."}

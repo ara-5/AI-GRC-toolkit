@@ -88,7 +88,23 @@ def _triggers(doc):
     return set(on or [])
 
 
-def collect_github(source, gh):
+def ai_packages(sbom, catalogue):
+    """AI packages in an SPDX dependency graph: [(name, provider)], using knowledge/ai_packages.yaml."""
+    found = set()
+    for p in (sbom or {}).get("sbom", {}).get("packages", []):
+        purl = next((r["referenceLocator"] for r in p.get("externalRefs", []) if r.get("referenceType") == "purl"), "")
+        if not purl.startswith("pkg:"):
+            continue
+        ecosystem, _, name = purl[4:].partition("/")
+        name = name.split("@")[0].replace("%40", "@").lower()
+        for pattern, provider in (catalogue.get(ecosystem) or {}).items():
+            pattern = pattern.lower()
+            if name == pattern or (pattern.endswith("*") and name.startswith(pattern[:-1])):
+                found.add((name, provider))
+    return sorted(found)
+
+
+def collect_github(source, gh, knowledge=None):
     """Return {check id: (result, observed)} for one repository."""
     repo = source["repo"]
     r = f"/repos/{repo}"
@@ -210,6 +226,22 @@ def collect_github(source, gh):
         out["G12"] = ("fail", "Private vulnerability reporting is off and there is no SECURITY.md")
     else:
         out["G12"] = ("not_checked", f"Reporting setting could not be read (HTTP {vr}) and there is no SECURITY.md")
+    # AI discovery: the dependency graph lists every package; compare the AI ones with what the company declared.
+    catalogue = (knowledge or {}).get("ai_packages") or {}
+    gs, sbom = gh.get(f"{r}/dependency-graph/sbom", keep=lambda x: {"packages": len(x.get("sbom", {}).get("packages", [])),
+                                                                     "ai": [n for n, _ in ai_packages(x, catalogue)]})
+    if gs == 200:
+        found = ai_packages(sbom, catalogue)
+        declared = {k.lower() for k in (source.get("declared_ai") or {})}
+        missing = [f"{n} ({p})" for n, p in found if n not in declared]
+        known = [n for n, _ in found if n in declared]
+        if missing:
+            out["G13"] = ("fail", "AI packages not recorded in the inventory: " + ", ".join(missing))
+        else:
+            out["G13"] = ("pass", ("AI packages found, all recorded: " + ", ".join(known)) if known else
+                          f"No AI packages among {len(sbom.get('sbom', {}).get('packages', []))} dependencies")
+    else:
+        out["G13"] = ("not_checked", f"The dependency graph could not be read (HTTP {gs}): {_message(sbom) or 'it may be switched off'}")
     access = "admin" if admin else "read" if gh.token else "anonymous"
     return out, f"{repo} ({branch})", access
 
@@ -223,7 +255,7 @@ def collect(company, knowledge, now=None, token=None, get=None):
     sources, checks = [], []
     for s in company.get("evidence_sources") or []:
         gh = GitHub(token=token, get=get)
-        found, target, access = COLLECTORS[s["type"]](s, gh)
+        found, target, access = COLLECTORS[s["type"]](s, gh, knowledge)
         for c in knowledge["evidence_checks"]:
             if c["source"] != s["type"]:
                 continue

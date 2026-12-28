@@ -1,0 +1,49 @@
+# Software packages that call AI models or run them. Used by evidence check G13 to find AI use in code
+# that is missing from the AI inventory. Matched against the repository's dependency graph (SBOM).
+# A trailing * matches any suffix. Ecosystems follow package URLs (pkg:pypi/..., pkg:npm/...).
+pypi:
+  anthropic: Anthropic
+  openai: OpenAI or an OpenAI-compatible service
+  google-generativeai: Google Gemini
+  google-genai: Google Gemini
+  google-cloud-aiplatform: Google Vertex AI
+  vertexai: Google Vertex AI
+  mistralai: Mistral AI
+  cohere: Cohere
+  groq: Groq
+  together: Together AI
+  replicate: Replicate
+  ollama: Ollama (local models)
+  litellm: Many model providers through one library
+  huggingface-hub: Hugging Face
+  transformers: Hugging Face models run locally
+  sentence-transformers: Embedding models run locally
+  langchain: LangChain (calls a model provider)
+  langchain-*: LangChain (calls a model provider)
+  llama-index: LlamaIndex (calls a model provider)
+  llama-index-*: LlamaIndex (calls a model provider)
+  crewai: CrewAI agents
+  autogen-agentchat: AutoGen agents
+npm:
+  "@anthropic-ai/sdk": Anthropic
+  openai: OpenAI or an OpenAI-compatible service
+  "@google/generative-ai": Google Gemini
+  "@google/genai": Google Gemini
+  "@mistralai/mistralai": Mistral AI
+  cohere-ai: Cohere
+  ollama: Ollama (local models)
+  ai: Vercel AI SDK (calls a model provider)
+  "@ai-sdk/*": Vercel AI SDK provider
+  langchain: LangChain (calls a model provider)
+  "@langchain/*": LangChain (calls a model provider)
+  llamaindex: LlamaIndex (calls a model provider)
+  "@huggingface/inference": Hugging Face
+golang:
+  github.com/anthropics/anthropic-sdk-go: Anthropic
+  github.com/openai/openai-go: OpenAI
+  github.com/sashabaranov/go-openai: OpenAI or an OpenAI-compatible service
+  github.com/tmc/langchaingo: LangChain (calls a model provider)
+maven:
+  com.anthropic/anthropic-java: Anthropic
+  com.openai/openai-java: OpenAI
+  dev.langchain4j/*: LangChain4j (calls a model provider)
