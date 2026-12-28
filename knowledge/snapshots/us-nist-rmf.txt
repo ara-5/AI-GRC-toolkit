@@ -20,10 +20,10 @@ Super Intelligence Risk Management Framework
 (SI RMF) 2.0, the first update to the 2023 AI RMF. The draft responds to the White House’s July 2025 AI Action Plan and reflects community feedback about their experience using this Framework. NIST is soliciting public comments before
 February 8, 2027
 .
-NIST will host a webinar on
+NIST hosted a webinar on
 December 15, 2026
 about the newly released draft. ⁠
-Learn more and register
+View Recording
 .
 Quick Links
 Download the AI RMF 1.0
