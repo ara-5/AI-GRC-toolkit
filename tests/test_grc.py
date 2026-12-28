@@ -530,3 +530,39 @@ def test_deadline_calendar(tmp_path):
     build_calendar(a, path)
     assert path.read_bytes() == first                                            # same build, same bytes
     assert _fold("x" * 70 + "é" * 10).encode("utf-8").count(b"\r\n ") == 1      # a multi-byte character is never split
+
+
+# ---- OSCAL export ----
+def oscal_errors(data):
+    """Errors against the official NIST OSCAL 1.1.3 schema. OSCAL patterns need Unicode classes, so use the regex module."""
+    import jsonschema
+    import regex
+    from jsonschema import Draft7Validator, validators
+
+    def pattern(validator, patrn, instance, schema):
+        if validator.is_type(instance, "string") and not regex.search(patrn, instance):
+            yield jsonschema.ValidationError(f"{instance!r} does not match {patrn!r}")
+    kind = "catalog" if "catalog" in data else "assessment-results"
+    schema = json.loads((ROOT / "tests" / "oscal_schemas" / f"oscal_{kind}_schema.json").read_text(encoding="utf-8"))
+    checker = validators.extend(Draft7Validator, {"pattern": pattern})(schema, format_checker=Draft7Validator.FORMAT_CHECKER)
+    return [f"{'/'.join(map(str, e.path))}: {e.message[:150]}" for e in checker.iter_errors(data)]
+
+
+def test_oscal_export_is_valid_and_complete():
+    from engine import evidence as collector, oscal
+    cat = oscal.catalog(K, TODAY)
+    assert oscal_errors(cat) == []
+    assert sum(len(g["controls"]) for g in cat["catalog"]["groups"]) == len(K["controls"])
+    a = assess(load_company(ROOT / "companies" / "larkmoor.yaml", K), K, date(2026, 12, 28), (), collector.latest("larkmoor", date(2026, 12, 28)))
+    res = oscal.results(a)
+    assert oscal_errors(res) == []
+    r = res["assessment-results"]["results"][0]
+    applicable = [c for c in a["controls"] if c["applies"]]
+    assert len(r["findings"]) == len(applicable)
+    failing = {f["target"]["target-id"] for f in r["findings"] if f["target"]["status"]["state"] == "not-satisfied"}
+    assert failing == {f"{f['control'].lower()}_smt" for f in a["findings"]}
+    assert sum("TEST" in o["methods"] for o in r["observations"]) == sum(len(c["checks"]) for c in applicable) > 0
+    assert oscal.results(a) == res                                               # same build, same file
+    broken = copy.deepcopy(res)
+    broken["assessment-results"]["results"][0]["findings"][0]["target"]["status"]["state"] = "maybe"
+    assert oscal_errors(broken)                                                  # the check can fail

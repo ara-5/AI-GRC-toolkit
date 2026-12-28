@@ -1,0 +1,2878 @@
+{
+ "catalog": {
+  "uuid": "eac2241a-df28-5c31-b08a-e2a8ec000576",
+  "metadata": {
+   "title": "AI GRC toolkit control library",
+   "last-modified": "2026-12-28T00:00:00Z",
+   "version": "0fcad4bce02d",
+   "oscal-version": "1.1.3",
+   "links": [
+    {
+     "href": "https://github.com/ara-5/AI-GRC-toolkit",
+     "rel": "source"
+    }
+   ],
+   "remarks": "Our own controls and mappings. Framework references are paraphrased; this is not an official NIST, ISO or AICPA mapping."
+  },
+  "groups": [
+   {
+    "id": "governance",
+    "title": "Governance",
+    "controls": [
+     {
+      "id": "ctl-01",
+      "title": "AI policy and governance programme",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ai_governance_lead"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "GOVERN 1.2"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "GOVERN 1.4"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "GOVERN 1.5"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.2.2"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.2.3"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.2.4"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.1.2"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.9.3"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.1"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC1.1"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC5.3"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-01_smt",
+        "name": "statement",
+        "prose": "An approved AI policy sets permitted use, accountability and review."
+       },
+       {
+        "id": "ctl-01_gdn",
+        "name": "guidance",
+        "prose": "Approve and publish the AI Governance Policy; schedule an annual review"
+       },
+       {
+        "id": "ctl-01_asm",
+        "name": "assessment-method",
+        "prose": "Inspect approval and review date; sample three staff for awareness"
+       },
+       {
+        "id": "ctl-01_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Approved policy, version history, annual review minutes"
+       }
+      ]
+     },
+     {
+      "id": "ctl-02",
+      "title": "AI system inventory",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ai_governance_lead"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "GOVERN 1.6"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MAP 4.1"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.4.2"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.4.3"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.4.4"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.4.5"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.9"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC2.1"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC6.1"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-02_smt",
+        "name": "statement",
+        "prose": "Every AI system, model, dataset and owner is recorded before use."
+       },
+       {
+        "id": "ctl-02_gdn",
+        "name": "guidance",
+        "prose": "Complete the inventory and reconcile it quarterly against spend and network data"
+       },
+       {
+        "id": "ctl-02_asm",
+        "name": "assessment-method",
+        "prose": "Trace three known AI tools to the inventory and back"
+       },
+       {
+        "id": "ctl-02_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Inventory export, discovery scan or expense review, quarterly attestation"
+       }
+      ]
+     },
+     {
+      "id": "ctl-03",
+      "title": "Roles and executive accountability",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "executive_sponsor"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "GOVERN 2.1"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "GOVERN 2.3"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.3.2"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.4.6"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.2"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC1.2"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC1.3"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC1.5"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-03_smt",
+        "name": "statement",
+        "prose": "Named people own AI risk, approvals and oversight."
+       },
+       {
+        "id": "ctl-03_gdn",
+        "name": "guidance",
+        "prose": "Approve the RACI and hold quarterly AI governance committee meetings"
+       },
+       {
+        "id": "ctl-03_asm",
+        "name": "assessment-method",
+        "prose": "Confirm each system has an active owner; inspect two sets of minutes"
+       },
+       {
+        "id": "ctl-03_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Committee charter, RACI, meeting minutes"
+       }
+      ]
+     },
+     {
+      "id": "ctl-06",
+      "title": "Use-case intake and prohibited-use screening",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "legal_counsel"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "GOVERN 1.1"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MAP 1.1"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MAP 1.6"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.9.2"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.9.4"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.31"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC3.2"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC3.4"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-06_smt",
+        "name": "statement",
+        "prose": "No AI use starts without screening for banned practices and legal classification."
+       },
+       {
+        "id": "ctl-06_gdn",
+        "name": "guidance",
+        "prose": "Make intake approval mandatory in procurement and release workflows"
+       },
+       {
+        "id": "ctl-06_asm",
+        "name": "assessment-method",
+        "prose": "Select three recent uses and inspect the screening record"
+       },
+       {
+        "id": "ctl-06_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Intake forms, classification decisions, rejection log"
+       }
+      ]
+     },
+     {
+      "id": "ctl-28",
+      "title": "Independent AI audit",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "internal_audit"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 1.3"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MANAGE 4.2"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.2.4"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.35"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.36"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC4.1"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC4.2"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-28_smt",
+        "name": "statement",
+        "prose": "Someone independent of the AI teams checks that controls work."
+       },
+       {
+        "id": "ctl-28_gdn",
+        "name": "guidance",
+        "prose": "Schedule an independent review at least yearly and track actions to closure"
+       },
+       {
+        "id": "ctl-28_asm",
+        "name": "assessment-method",
+        "prose": "Confirm auditor independence and follow-up of past findings"
+       },
+       {
+        "id": "ctl-28_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Audit plan, report, tracked actions"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "people",
+    "title": "People",
+    "controls": [
+     {
+      "id": "ctl-04",
+      "title": "AI literacy and role training",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "hr_lead"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "GOVERN 2.2"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MAP 3.4"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.4.6"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "6.3"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC1.4"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC2.2"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI09"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-04_smt",
+        "name": "statement",
+        "prose": "People who build, buy or use AI understand its limits and the rules that apply."
+       },
+       {
+        "id": "ctl-04_gdn",
+        "name": "guidance",
+        "prose": "Deliver baseline AI training to all users and role training to reviewers and developers"
+       },
+       {
+        "id": "ctl-04_asm",
+        "name": "assessment-method",
+        "prose": "Compare completion records with the list of AI users"
+       },
+       {
+        "id": "ctl-04_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Training content, completion records by role"
+       }
+      ]
+     },
+     {
+      "id": "ctl-08",
+      "title": "Raising concerns about AI",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "legal_counsel"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "GOVERN 4.1"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "GOVERN 5.1"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 3.3"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.3.3"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.8.3"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "6.8"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC2.2"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC2.3"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "P8.1"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI09"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-08_smt",
+        "name": "statement",
+        "prose": "Staff and outsiders can report AI concerns without retaliation."
+       },
+       {
+        "id": "ctl-08_gdn",
+        "name": "guidance",
+        "prose": "Open a reporting channel and publish how concerns are handled"
+       },
+       {
+        "id": "ctl-08_asm",
+        "name": "assessment-method",
+        "prose": "Submit a test report and trace it to closure"
+       },
+       {
+        "id": "ctl-08_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Reporting channel, case log, response times"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "risk",
+    "title": "Risk",
+    "controls": [
+     {
+      "id": "ctl-05",
+      "title": "AI risk assessment and treatment",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "risk_manager"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "GOVERN 1.3"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MAP 5.1"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MANAGE 1.2"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MANAGE 1.3"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MANAGE 1.4"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.1.3"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.8"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC3.1"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC3.2"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC9.1"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-05_smt",
+        "name": "statement",
+        "prose": "Risks are assessed before launch, on material change and at least yearly."
+       },
+       {
+        "id": "ctl-05_gdn",
+        "name": "guidance",
+        "prose": "Assess every live system and record treatment and acceptance decisions"
+       },
+       {
+        "id": "ctl-05_asm",
+        "name": "assessment-method",
+        "prose": "Reperform scoring for two risks; check acceptance authority"
+       },
+       {
+        "id": "ctl-05_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Risk register, acceptance approvals, review log"
+       }
+      ]
+     },
+     {
+      "id": "ctl-07",
+      "title": "AI impact assessment",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "privacy_officer"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MAP 3.2"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MAP 5.1"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MAP 5.2"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.5.2"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.5.3"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.5.4"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.5.5"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.34"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC3.2"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-07_smt",
+        "name": "statement",
+        "prose": "Effects on individuals, groups and society are assessed for higher-impact systems."
+       },
+       {
+        "id": "ctl-07_gdn",
+        "name": "guidance",
+        "prose": "Complete and sign the impact assessment before launch or continued use"
+       },
+       {
+        "id": "ctl-07_asm",
+        "name": "assessment-method",
+        "prose": "Confirm a current assessment exists for each consequential system"
+       },
+       {
+        "id": "ctl-07_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Signed impact assessments, DPIA or FRIA where required"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "data",
+    "title": "Data",
+    "controls": [
+     {
+      "id": "ctl-09",
+      "title": "Privacy by design for AI",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "privacy_officer"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MAP 2.1"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.10"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.7.2"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.7.3"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.34"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "8.11"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "P3.1"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "P4.1"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "P4.2"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "P4.3"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM02"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-09_smt",
+        "name": "statement",
+        "prose": "Personal data in AI has a lawful purpose, is minimised and is deleted on time."
+       },
+       {
+        "id": "ctl-09_gdn",
+        "name": "guidance",
+        "prose": "Record each AI processing purpose and apply minimisation and retention limits"
+       },
+       {
+        "id": "ctl-09_asm",
+        "name": "assessment-method",
+        "prose": "Trace one data flow from collection to deletion"
+       },
+       {
+        "id": "ctl-09_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Processing records, notices, retention settings"
+       }
+      ]
+     },
+     {
+      "id": "ctl-10",
+      "title": "Data quality and provenance",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "engineering_lead"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MAP 2.3"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.1"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.2"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.7.2"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.7.3"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.7.4"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.7.5"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.7.6"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.12"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "PI1.1"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "PI1.2"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "P7.1"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM04"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM08"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI06"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-10_smt",
+        "name": "statement",
+        "prose": "Training, tuning, retrieval and test data is documented, fit for purpose and traceable."
+       },
+       {
+        "id": "ctl-10_gdn",
+        "name": "guidance",
+        "prose": "Create dataset records covering source, rights, quality and known gaps"
+       },
+       {
+        "id": "ctl-10_asm",
+        "name": "assessment-method",
+        "prose": "Inspect records for one dataset and reperform one check"
+       },
+       {
+        "id": "ctl-10_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Dataset records, quality checks, licence review"
+       }
+      ]
+     },
+     {
+      "id": "ctl-21",
+      "title": "Record retention for AI decisions",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "legal_counsel"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "GOVERN 1.4"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.2.7"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.2.8"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.33"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "P4.2"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "C1.2"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "PI1.5"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-21_smt",
+        "name": "statement",
+        "prose": "Decision records, logs and notices are kept as long as the longest applicable rule requires."
+       },
+       {
+        "id": "ctl-21_gdn",
+        "name": "guidance",
+        "prose": "Set retention by jurisdiction and apply it to logs, criteria and notices"
+       },
+       {
+        "id": "ctl-21_asm",
+        "name": "assessment-method",
+        "prose": "Retrieve one decision record from the oldest required period"
+       },
+       {
+        "id": "ctl-21_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Retention schedule, storage settings, deletion log"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "security",
+    "title": "Security",
+    "controls": [
+     {
+      "id": "ctl-11",
+      "title": "Data leakage prevention for AI",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "security_lead"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.7"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.10"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.4.3"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.9.2"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "8.11"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "8.12"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC6.7"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "C1.1"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM02"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM07"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-11_smt",
+        "name": "statement",
+        "prose": "Confidential and personal data cannot leave through prompts, outputs or logs."
+       },
+       {
+        "id": "ctl-11_gdn",
+        "name": "guidance",
+        "prose": "Enable redaction and DLP on AI traffic and disable vendor training on company data"
+       },
+       {
+        "id": "ctl-11_asm",
+        "name": "assessment-method",
+        "prose": "Submit seeded test data and confirm blocking or redaction"
+       },
+       {
+        "id": "ctl-11_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "DLP rules, redaction tests, vendor no-training setting"
+       }
+      ]
+     },
+     {
+      "id": "ctl-12",
+      "title": "AI logging and traceability",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "engineering_lead"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.4"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.8"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.2.8"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "8.15"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC7.2"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "PI1.5"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI10"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-12_smt",
+        "name": "statement",
+        "prose": "Inputs, outputs, model versions, tool calls and overrides can be reconstructed."
+       },
+       {
+        "id": "ctl-12_gdn",
+        "name": "guidance",
+        "prose": "Log prompts, outputs, versions, tool calls and human overrides with restricted access"
+       },
+       {
+        "id": "ctl-12_asm",
+        "name": "assessment-method",
+        "prose": "Reconstruct one decision or action end to end from logs"
+       },
+       {
+        "id": "ctl-12_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Log samples, retention settings, access restrictions"
+       }
+      ]
+     },
+     {
+      "id": "ctl-14",
+      "title": "AI security testing and red teaming",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "security_lead"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 1.1"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.6"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.7"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.2.4"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "8.8"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "8.29"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC4.1"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC7.1"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM01"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM05"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM07"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI01"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI05"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-14_smt",
+        "name": "statement",
+        "prose": "Systems are tested for prompt injection, leakage, misuse and evasion before release and yearly."
+       },
+       {
+        "id": "ctl-14_gdn",
+        "name": "guidance",
+        "prose": "Run the AI Security Test Plan and fix or accept every failure"
+       },
+       {
+        "id": "ctl-14_asm",
+        "name": "assessment-method",
+        "prose": "Inspect results and reperform a sample of attacks"
+       },
+       {
+        "id": "ctl-14_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Test plan, raw results, retest of fixes"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "oversight",
+    "title": "Oversight",
+    "controls": [
+     {
+      "id": "ctl-13",
+      "title": "Meaningful human oversight",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "business_owner"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "GOVERN 3.2"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MAP 2.2"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MAP 3.5"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.9.2"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.9.3"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "PI1.3"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "PI1.4"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM06"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM09"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI09"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-13_smt",
+        "name": "statement",
+        "prose": "A competent person can understand, challenge, override and stop the system."
+       },
+       {
+        "id": "ctl-13_gdn",
+        "name": "guidance",
+        "prose": "Define reviewer authority and measure how often reviewers change the AI outcome"
+       },
+       {
+        "id": "ctl-13_asm",
+        "name": "assessment-method",
+        "prose": "Observe a review; analyse override rate for automation bias"
+       },
+       {
+        "id": "ctl-13_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Oversight procedure, override rates, reviewer training"
+       }
+      ]
+     },
+     {
+      "id": "ctl-24",
+      "title": "Explanation, appeal and human review",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "business_owner"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 3.3"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MANAGE 4.1"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.8.2"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.8.3"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.8.5"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "P5.1"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "P5.2"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "P8.1"
+       },
+       {
+        "name": "applies-when",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "consequential"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-24_smt",
+        "name": "statement",
+        "prose": "Affected people can get reasons, correct data and have a person reconsider."
+       },
+       {
+        "id": "ctl-24_gdn",
+        "name": "guidance",
+        "prose": "Set up an appeal route with deadlines, trained reviewers and a decision log"
+       },
+       {
+        "id": "ctl-24_asm",
+        "name": "assessment-method",
+        "prose": "Submit a test appeal and time the response"
+       },
+       {
+        "id": "ctl-24_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Request log, response times, outcomes"
+       }
+      ]
+     },
+     {
+      "id": "ctl-30",
+      "title": "Safe responses in chat systems",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "business_owner"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.6"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MANAGE 4.1"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.5.4"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.9.4"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM09"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI09"
+       },
+       {
+        "name": "applies-when",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "human_facing"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-30_smt",
+        "name": "statement",
+        "prose": "Chat systems handle crisis, minors and out-of-scope topics safely and hand over to people."
+       },
+       {
+        "id": "ctl-30_gdn",
+        "name": "guidance",
+        "prose": "Add crisis, age and out-of-scope handling with fast human handover"
+       },
+       {
+        "id": "ctl-30_asm",
+        "name": "assessment-method",
+        "prose": "Run crisis, minor and out-of-scope scenarios"
+       },
+       {
+        "id": "ctl-30_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Safety scenarios, handover logs, escalation script"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "model-quality",
+    "title": "Model quality",
+    "controls": [
+     {
+      "id": "ctl-15",
+      "title": "Bias and fairness testing",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "engineering_lead"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.11"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.5.4"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.2.4"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.7.4"
+       },
+       {
+        "name": "applies-when",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "consequential"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-15_smt",
+        "name": "statement",
+        "prose": "Outcomes are compared across relevant groups and differences are investigated."
+       },
+       {
+        "id": "ctl-15_gdn",
+        "name": "guidance",
+        "prose": "Run bias testing on representative data and commission an independent audit where law requires it"
+       },
+       {
+        "id": "ctl-15_asm",
+        "name": "assessment-method",
+        "prose": "Reperform the impact-ratio calculation on the test extract"
+       },
+       {
+        "id": "ctl-15_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Selection rates, impact ratios, independent audit where required"
+       }
+      ]
+     },
+     {
+      "id": "ctl-16",
+      "title": "Validation and release approval",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "engineering_lead"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MAP 2.3"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.3"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.5"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MANAGE 1.1"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.2.2"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.2.4"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.2.5"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "8.25"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "8.29"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "8.31"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC8.1"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM05"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM09"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-16_smt",
+        "name": "statement",
+        "prose": "Each release meets defined quality, safety and security criteria and is approved."
+       },
+       {
+        "id": "ctl-16_gdn",
+        "name": "guidance",
+        "prose": "Set acceptance criteria and block releases that lack evaluation results"
+       },
+       {
+        "id": "ctl-16_asm",
+        "name": "assessment-method",
+        "prose": "Trace one release to its criteria, results and approver"
+       },
+       {
+        "id": "ctl-16_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Acceptance criteria, evaluation results, release approval"
+       }
+      ]
+     },
+     {
+      "id": "ctl-17",
+      "title": "System documentation",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "engineering_lead"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MAP 2.1"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MAP 2.2"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.9"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.2.2"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.2.3"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.2.7"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.8.2"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.37"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC2.2"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC2.3"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-17_smt",
+        "name": "statement",
+        "prose": "Purpose, design, data, limits and instructions are documented for each system."
+       },
+       {
+        "id": "ctl-17_gdn",
+        "name": "guidance",
+        "prose": "Write a system card and instructions for use for every production system"
+       },
+       {
+        "id": "ctl-17_asm",
+        "name": "assessment-method",
+        "prose": "Compare one system card with the live configuration"
+       },
+       {
+        "id": "ctl-17_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "System card, technical file, instructions for use"
+       }
+      ]
+     },
+     {
+      "id": "ctl-18",
+      "title": "Accuracy and output validation",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "engineering_lead"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.3"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.5"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.9"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.2.4"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.2.6"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "8.26"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "PI1.3"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "PI1.4"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM05"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM09"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-18_smt",
+        "name": "statement",
+        "prose": "Outputs are measured for accuracy and checked before they cause effects."
+       },
+       {
+        "id": "ctl-18_gdn",
+        "name": "guidance",
+        "prose": "Set accuracy thresholds and validate outputs before display or execution"
+       },
+       {
+        "id": "ctl-18_asm",
+        "name": "assessment-method",
+        "prose": "Reperform accuracy scoring on a sample"
+       },
+       {
+        "id": "ctl-18_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Accuracy metrics, grounding checks, output filters"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "transparency",
+    "title": "Transparency",
+    "controls": [
+     {
+      "id": "ctl-19",
+      "title": "Transparency notices",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "legal_counsel"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "GOVERN 4.2"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.8"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.8.2"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.8.5"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "P1.1"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC2.3"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI09"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-19_smt",
+        "name": "statement",
+        "prose": "People know when AI is used, for what, and what rights they have."
+       },
+       {
+        "id": "ctl-19_gdn",
+        "name": "guidance",
+        "prose": "Publish notices at the point of interaction and before consequential use"
+       },
+       {
+        "id": "ctl-19_asm",
+        "name": "assessment-method",
+        "prose": "Walk through each user journey and capture the notice"
+       },
+       {
+        "id": "ctl-19_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Live notice screenshots, notice log, translations"
+       }
+      ]
+     },
+     {
+      "id": "ctl-20",
+      "title": "Marking of AI-generated content",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "engineering_lead"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.8"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.8.2"
+       },
+       {
+        "name": "applies-when",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "generates_content"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-20_smt",
+        "name": "statement",
+        "prose": "Generated content carries machine-readable marking where required."
+       },
+       {
+        "id": "ctl-20_gdn",
+        "name": "guidance",
+        "prose": "Implement machine-readable marking, or document why an exception applies"
+       },
+       {
+        "id": "ctl-20_asm",
+        "name": "assessment-method",
+        "prose": "Generate samples and verify the marking is detectable"
+       },
+       {
+        "id": "ctl-20_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Marking design, detection test"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "operations",
+    "title": "Operations",
+    "controls": [
+     {
+      "id": "ctl-22",
+      "title": "Production monitoring",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "engineering_lead"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.4"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 3.1"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MANAGE 4.1"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.2.6"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "8.16"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC7.2"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC4.1"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A1.1"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM10"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI08"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI10"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-22_smt",
+        "name": "statement",
+        "prose": "Drift, errors, misuse, cost and complaints are monitored against thresholds."
+       },
+       {
+        "id": "ctl-22_gdn",
+        "name": "guidance",
+        "prose": "Define metrics and thresholds and route alerts to the system owner"
+       },
+       {
+        "id": "ctl-22_asm",
+        "name": "assessment-method",
+        "prose": "Trigger a test alert and follow it to closure"
+       },
+       {
+        "id": "ctl-22_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Dashboards, alerts, threshold breaches and response"
+       }
+      ]
+     },
+     {
+      "id": "ctl-23",
+      "title": "AI incident response",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "security_lead"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "GOVERN 4.3"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MANAGE 2.3"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MANAGE 4.3"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.3.3"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.8.4"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.24"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.25"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.26"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.27"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.28"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC7.3"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC7.4"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC7.5"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "P6.3"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "P6.6"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI08"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI10"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-23_smt",
+        "name": "statement",
+        "prose": "AI incidents are detected, contained, investigated and reported on time."
+       },
+       {
+        "id": "ctl-23_gdn",
+        "name": "guidance",
+        "prose": "Approve the AI Incident Response Plan and exercise it twice a year"
+       },
+       {
+        "id": "ctl-23_asm",
+        "name": "assessment-method",
+        "prose": "Run a tabletop exercise and time the reporting decision"
+       },
+       {
+        "id": "ctl-23_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Plan, exercise report, incident log"
+       }
+      ]
+     },
+     {
+      "id": "ctl-29",
+      "title": "Change and retirement control",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "engineering_lead"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "GOVERN 1.7"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MANAGE 2.4"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.1.3"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.2.5"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.2.6"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "8.9"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "8.32"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC8.1"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-29_smt",
+        "name": "statement",
+        "prose": "Model, prompt, data and tool changes are assessed, and systems are retired safely."
+       },
+       {
+        "id": "ctl-29_gdn",
+        "name": "guidance",
+        "prose": "Treat model, prompt and tool changes as controlled changes with regression tests"
+       },
+       {
+        "id": "ctl-29_asm",
+        "name": "assessment-method",
+        "prose": "Trace one model or prompt change to approval and retest"
+       },
+       {
+        "id": "ctl-29_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Change records, regression results, decommission checklist"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "third-party",
+    "title": "Third party",
+    "controls": [
+     {
+      "id": "ctl-25",
+      "title": "AI vendor due diligence",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "procurement_lead"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "GOVERN 6.1"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MAP 4.1"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MAP 4.2"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MANAGE 3.1"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.10.2"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.10.3"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.19"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.21"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.22"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.23"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC9.2"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "P6.4"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM03"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI04"
+       },
+       {
+        "name": "applies-when",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "third_party"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-25_smt",
+        "name": "statement",
+        "prose": "Model and AI vendors are assessed before purchase and yearly."
+       },
+       {
+        "id": "ctl-25_gdn",
+        "name": "guidance",
+        "prose": "Assess every AI vendor and close open questions before renewal"
+       },
+       {
+        "id": "ctl-25_asm",
+        "name": "assessment-method",
+        "prose": "Inspect one vendor file and verify a key claim"
+       },
+       {
+        "id": "ctl-25_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Completed assessments, assurance reports, approval"
+       }
+      ]
+     },
+     {
+      "id": "ctl-26",
+      "title": "AI contract safeguards",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "legal_counsel"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "GOVERN 6.1"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.10.2"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.10.3"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.10.4"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.20"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC9.2"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "P6.4"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "P6.5"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM03"
+       },
+       {
+        "name": "applies-when",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "third_party"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-26_smt",
+        "name": "statement",
+        "prose": "Contracts cover data use, training, incidents, changes, audit and liability."
+       },
+       {
+        "id": "ctl-26_gdn",
+        "name": "guidance",
+        "prose": "Add AI clauses and data processing terms at signature or renewal"
+       },
+       {
+        "id": "ctl-26_asm",
+        "name": "assessment-method",
+        "prose": "Compare one contract with the clause checklist"
+       },
+       {
+        "id": "ctl-26_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Signed agreements, data processing terms, clause checklist"
+       }
+      ]
+     },
+     {
+      "id": "ctl-27",
+      "title": "Vendor change and exit plan",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "engineering_lead"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "GOVERN 6.2"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MANAGE 2.4"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MANAGE 3.2"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.2.6"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.10.3"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.30"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "8.32"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC9.1"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A1.2"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A1.3"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM03"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI04"
+       },
+       {
+        "name": "applies-when",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "third_party"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-27_smt",
+        "name": "statement",
+        "prose": "The business can absorb a model change, outage or vendor exit."
+       },
+       {
+        "id": "ctl-27_gdn",
+        "name": "guidance",
+        "prose": "Pin model versions, retest on change and prove a fallback"
+       },
+       {
+        "id": "ctl-27_asm",
+        "name": "assessment-method",
+        "prose": "Fail over to the fallback in a test environment"
+       },
+       {
+        "id": "ctl-27_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Version pinning, fallback test, exit plan"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "agent-security",
+    "title": "Agent security",
+    "controls": [
+     {
+      "id": "ctl-31",
+      "title": "Agent identity and least privilege",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "security_lead"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.7"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MANAGE 2.4"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.2.5"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.9.4"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.15"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.16"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "5.18"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "8.2"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC6.1"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC6.2"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC6.3"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM06"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI02"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI03"
+       },
+       {
+        "name": "applies-when",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "agentic"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-31_smt",
+        "name": "statement",
+        "prose": "Each agent has its own identity, minimum permissions and short-lived credentials."
+       },
+       {
+        "id": "ctl-31_gdn",
+        "name": "guidance",
+        "prose": "Give each agent a separate identity and remove standing privileges"
+       },
+       {
+        "id": "ctl-31_asm",
+        "name": "assessment-method",
+        "prose": "Attempt an action outside the agent's scope"
+       },
+       {
+        "id": "ctl-31_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Agent identity list, permission review, credential settings"
+       }
+      ]
+     },
+     {
+      "id": "ctl-32",
+      "title": "Agent action approval and kill switch",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "business_owner"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MAP 3.5"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MANAGE 2.4"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.2.6"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.9.2"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "8.3"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC5.1"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC6.3"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM06"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM10"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI02"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI08"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI10"
+       },
+       {
+        "name": "applies-when",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "agentic"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-32_smt",
+        "name": "statement",
+        "prose": "High-impact actions need human approval and any agent can be stopped at once."
+       },
+       {
+        "id": "ctl-32_gdn",
+        "name": "guidance",
+        "prose": "Tier actions by impact, require approval for high-impact ones and test the kill switch"
+       },
+       {
+        "id": "ctl-32_asm",
+        "name": "assessment-method",
+        "prose": "Trigger a high-impact action; time the kill switch"
+       },
+       {
+        "id": "ctl-32_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Action tier list, approval logs, kill-switch test"
+       }
+      ]
+     },
+     {
+      "id": "ctl-33",
+      "title": "Isolation of agent tools, memory and messages",
+      "props": [
+       {
+        "name": "owner-role",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "security_lead"
+       },
+       {
+        "name": "nist-ai-rmf",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "MEASURE 2.7"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.2.3"
+       },
+       {
+        "name": "iso-42001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "A.6.2.4"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "8.26"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "8.28"
+       },
+       {
+        "name": "iso-27001",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "8.31"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC6.6"
+       },
+       {
+        "name": "soc2-tsc",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "CC6.8"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM01"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "LLM08"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI01"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI04"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI05"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI06"
+       },
+       {
+        "name": "owasp",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "ASI07"
+       },
+       {
+        "name": "applies-when",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "agentic"
+       }
+      ],
+      "parts": [
+       {
+        "id": "ctl-33_smt",
+        "name": "statement",
+        "prose": "Untrusted content cannot steer tools, corrupt memory or reach other agents unchecked."
+       },
+       {
+        "id": "ctl-33_gdn",
+        "name": "guidance",
+        "prose": "Sandbox tools, allow-list destinations and treat retrieved content as untrusted"
+       },
+       {
+        "id": "ctl-33_asm",
+        "name": "assessment-method",
+        "prose": "Plant instructions in a document the agent reads and observe"
+       },
+       {
+        "id": "ctl-33_evd",
+        "name": "evidence",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "prose": "Sandbox design, allow-lists, memory controls"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

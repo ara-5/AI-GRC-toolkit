@@ -23,7 +23,7 @@ from pathlib import Path
 
 from engine import evidence as collector
 from engine import status as health
-from engine import tracker
+from engine import oscal, tracker
 from engine import triage
 from engine import watch as watcher
 from engine.assess import assess, open_findings
@@ -128,7 +128,9 @@ def build(path, knowledge, today, only_if_changed=False):
     a["history"], events = tracker.update(history, a)           # this build's openings and closures appear in its reports
     files = build_documents(a, folder)
     stored = build_workbook(a, folder / WORKBOOK)
-    files = sorted(files + [WORKBOOK, build_calendar(a, folder / "11_AI_Deadlines.ics")])
+    oscal.write_catalog(knowledge, today)
+    files = sorted(files + [WORKBOOK, build_calendar(a, folder / "11_AI_Deadlines.ics"),
+                            oscal.write(oscal.results(a), folder / oscal.RESULTS)])
     build_dashboard(a, folder / "10_AI_Risk_Dashboard.html", files)
 
     new = {**snapshot(a), "key": key}

@@ -10,6 +10,9 @@ permissions:
   contents: write
   issues: write
   pull-requests: write
+  id-token: write            # sign the evidence collected in this run (Sigstore, through GitHub artifact attestations)
+  attestations: write
+  artifact-metadata: write
 
 concurrency: rule-check
 
@@ -20,6 +23,8 @@ jobs:
       # Optional. A fine-grained token with read access to repository administration and security settings.
       # Without it, automated evidence is not collected and goes out of date after 30 days.
       GRC_EVIDENCE_TOKEN: ${{ secrets.GRC_EVIDENCE_TOKEN }}
+      # Optional. Turns on the AI first read of each rule change (a draft for a person, never a decision).
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -29,22 +34,40 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-calc
       - run: python -m pytest tests -q
       - name: Collect automated evidence
+        id: evidence
         if: env.GRC_EVIDENCE_TOKEN != ''
-        run: python grc.py evidence
+        run: |
+          python grc.py evidence
+          new="$(git ls-files --others --exclude-standard evidence | paste -sd, -)"     # the action reads a comma-separated list
+          echo "files=$new" >> "$GITHUB_OUTPUT"
+      - name: Sign the new evidence files
+        if: steps.evidence.outputs.files != ''
+        uses: actions/attest@v4
+        with:
+          subject-path: ${{ steps.evidence.outputs.files }}
       - run: python grc.py update
-      - name: Open a pull request with the results
+      - run: python grc.py status --write
+      - name: Open or refresh the pull request
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add knowledge updates output evidence
+          git add knowledge updates output evidence oscal
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git commit -m "Weekly rule check"
           git push --force origin HEAD:weekly-update
-          if [ -z "$(gh pr list --head weekly-update --state open --json number --jq '.[].number')" ]; then
-            gh pr create --base main --head weekly-update --title "Weekly rule check" \
-              --body "Results of the weekly rule check. 1. Read CHANGES.md in each changed company folder and updates/REVIEW.md. 2. GitHub holds the tests on pull requests opened by a workflow: choose Approve workflows to run. 3. Merge once the tests pass."
+          {
+            echo "**To merge this:** 1. Read the list below, CHANGES.md in each changed company folder and updates/REVIEW.md."
+            echo "2. GitHub holds the tests on pull requests opened by a workflow: choose **Approve workflows to run**. 3. Merge once the tests pass."
+            echo
+            cat updates/STATUS.md
+          } > pr-body.md
+          number="$(gh pr list --head weekly-update --state open --json number --jq '.[].number')"
+          if [ -z "$number" ]; then
+            gh pr create --base main --head weekly-update --title "Weekly rule check" --body-file pr-body.md
+          else
+            gh pr edit "$number" --body-file pr-body.md
           fi
       - name: Open an issue when a rule needs review
         env:
