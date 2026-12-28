@@ -512,3 +512,21 @@ def test_ai_first_read_is_a_draft_a_person_accepts(tmp_path, monkeypatch, capsys
     grc.main()
     log = (kb / "CHANGELOG.md").read_text(encoding="utf-8")
     assert "Agreed with the AI first read" in log and "Start date moved" in log and watcher.load_queue() == []
+
+
+def test_deadline_calendar(tmp_path):
+    from engine.deadlines import _fold, build_calendar
+    a = run()
+    path = tmp_path / "cal.ics"
+    build_calendar(a, path)
+    raw = path.read_bytes()
+    assert raw.startswith(b"BEGIN:VCALENDAR\r\n") and raw.endswith(b"END:VCALENDAR\r\n") and raw.count(b"\n") == raw.count(b"\r\n")
+    assert max(len(line) for line in raw.split(b"\r\n")) <= 75
+    text = raw.decode("utf-8").replace("\r\n ", "")
+    uids = re.findall(r"UID:(\S+)", text)
+    assert len(uids) == len(set(uids)) and "UID:larkmoor-finding-FND-21@ai-grc-toolkit" in text
+    assert all(f"Due: {f['id']}" in text for f in a["findings"] if f["status"] in ("Open", "In progress"))
+    first = raw
+    build_calendar(a, path)
+    assert path.read_bytes() == first                                            # same build, same bytes
+    assert _fold("x" * 70 + "é" * 10).encode("utf-8").count(b"\r\n ") == 1      # a multi-byte character is never split
