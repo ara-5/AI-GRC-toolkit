@@ -396,7 +396,7 @@ def audit_report(a, path):
         d.h2(f"{f['id']} {f['title']} ({f['severity']})")
         worst = max((r for r in a["risks"] if r["id"] in f["risks"]), key=lambda r: r["residual"], default=None)
         d.facts([["Expected", c["objective"]], ["Found", f["detail"]], ["Why it matters", (f"{worst['title']}: {worst['consequence'][0].lower() + worst['consequence'][1:]}" if worst else "Weakens assurance over AI use")],
-                 ["Systems", name_list(a, f["systems"])], ["Requirements", ", ".join(f["obligations"]) or "Company policy and good practice"], ["Action", f["action"]], ["Owner and due date", f"{f['owner']}, {f['due']:%d %B %Y}"], ["Evidence to close", c["evidence"]],
+                 ["Systems", name_list(a, f["systems"])], ["Requirements", ", ".join(f["obligations"]) or "Company policy and good practice"], ["Action", f["action"]], ["Owner and due date", f"{f['owner']}, {f['due']:%d %B %Y}" + (" (overdue)" if f["overdue"] else "") + f"; first found {f['opened']:%d %B %Y}"], ["Evidence to close", c["evidence"]],
                  ["Management response", f["note"] or TO_FILL]])
     d.h1("6. Other findings")
     rest = [f for f in found if f["severity"] not in ("Critical", "High")]

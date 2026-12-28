@@ -90,6 +90,12 @@ def build_dashboard(a, path, files):
         notes.append("Fictional company with illustrative data.")
     if a["reviews"]:
         notes.append(f"{len(a['reviews'])} official source(s) changed since the last review. Linked rules are marked until someone checks them: " + ", ".join(i["name"] for i in a["reviews"]) + ".")
+    def overdue(f):
+        return '<br><b style="color:var(--Critical)">Overdue</b>' if f["overdue"] else ""
+
+    late = [f["id"] for f in found if f["overdue"]]
+    if late:
+        notes.append(f"{len(late)} finding(s) are past their due date: " + ", ".join(late) + ".")
     stale = {o["id"] for o in a["obligations"] if o["review"] == "Re-check due"}
     if stale:
         notes.append(f"{len(stale)} rule(s) have not been re-checked for over 90 days.")
@@ -115,7 +121,7 @@ def build_dashboard(a, path, files):
 <section class="card"><h2>Open findings</h2><div class="filters"><select name="severity" aria-label="Severity"><option value="">All severities</option>{options('severity')}</select>
 <select name="owner" aria-label="Owner"><option value="">All owners</option>{options('owner')}</select><span class="soft" id="count" style="align-self:center"></span></div>
 <div class="scroll"><table id="findings"><thead><tr><th>ID</th><th>Finding</th><th>Severity</th><th>Action</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead><tbody>
-{''.join(f'<tr data-severity="{f["severity"]}" data-owner="{e(f["owner"])}"><td class="tag">{f["id"]}</td><td>{e(f["title"])}<br><span class="soft">{e(f["kind"])}</span></td><td>{tag(f["severity"])}</td><td>{e(f["action"])}</td><td>{e(f["owner"])}</td><td class="tag">{f["due"]:%d %b %Y}</td><td class="tag">{e(f["status"])}</td></tr>' for f in found)}
+{''.join(f'<tr data-severity="{f["severity"]}" data-owner="{e(f["owner"])}"><td class="tag">{f["id"]}</td><td>{e(f["title"])}<br><span class="soft">{e(f["kind"])}</span></td><td>{tag(f["severity"])}</td><td>{e(f["action"])}</td><td>{e(f["owner"])}</td><td class="tag">{f["due"]:%d %b %Y}{overdue(f)}<br><span class="soft">found {f["opened"]:%d %b}</span></td><td class="tag">{e(f["status"])}</td></tr>' for f in found)}
 </tbody></table></div></section>
 <section class="card" style="margin-top:16px"><h2>Documents</h2><ul>{''.join(f'<li><a href="{e(f)}">{e(f)}</a></li>' for f in files)}</ul></section>
 </main><div id="tip"></div><script>{JS}</script></body></html>"""

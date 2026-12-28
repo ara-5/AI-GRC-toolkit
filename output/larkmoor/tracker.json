@@ -1,0 +1,245 @@
+{
+ "FND-04": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "Medium",
+  "title": "AI literacy and role training"
+ },
+ "FND-06": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "Medium",
+  "title": "Use-case intake and prohibited-use screening"
+ },
+ "FND-07": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "Medium",
+  "title": "AI impact assessment"
+ },
+ "FND-08": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "Low",
+  "title": "Raising concerns about AI"
+ },
+ "FND-09": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "Medium",
+  "title": "Privacy by design for AI"
+ },
+ "FND-10": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "Medium",
+  "title": "Data quality and provenance"
+ },
+ "FND-12": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "Medium",
+  "title": "AI logging and traceability"
+ },
+ "FND-13": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "Medium",
+  "title": "Meaningful human oversight"
+ },
+ "FND-14": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "Medium",
+  "title": "AI security testing and red teaming"
+ },
+ "FND-15": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "High",
+  "title": "Bias and fairness testing"
+ },
+ "FND-16": {
+  "closed": "2026-12-22",
+  "how": "No longer raised (reconstructed from the git history of state.json)",
+  "opened": "2026-12-22",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "Medium",
+  "title": "Validation and release approval"
+ },
+ "FND-17": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "Medium",
+  "title": "System documentation"
+ },
+ "FND-18": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "Medium",
+  "title": "Accuracy and output validation"
+ },
+ "FND-19": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "Medium",
+  "title": "Transparency notices"
+ },
+ "FND-20": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "High",
+  "title": "Marking of AI-generated content"
+ },
+ "FND-21": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "High",
+  "title": "Record retention for AI decisions"
+ },
+ "FND-22": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "Low",
+  "title": "Production monitoring"
+ },
+ "FND-23": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "High",
+  "title": "AI incident response"
+ },
+ "FND-24": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "High",
+  "title": "Explanation, appeal and human review"
+ },
+ "FND-26": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "Medium",
+  "title": "AI contract safeguards"
+ },
+ "FND-27": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "Medium",
+  "title": "Vendor change and exit plan"
+ },
+ "FND-28": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "High",
+  "title": "Independent AI audit"
+ },
+ "FND-29": {
+  "closed": "2026-12-22",
+  "how": "No longer raised (reconstructed from the git history of state.json)",
+  "opened": "2026-12-22",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "Medium",
+  "title": "Change and retirement control"
+ },
+ "FND-30": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "Medium",
+  "title": "Safe responses in chat systems"
+ },
+ "FND-31": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "Medium",
+  "title": "Agent identity and least privilege"
+ },
+ "FND-32": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "Medium",
+  "title": "Agent action approval and kill switch"
+ },
+ "FND-33": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-18",
+  "recorded_from": "git history of state.json",
+  "reopened": 0,
+  "severity": "High",
+  "title": "Isolation of agent tools, memory and messages"
+ }
+}

@@ -19,6 +19,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 from engine import evidence as collector
+from engine import tracker
 from engine import watch as watcher
 from engine.assess import assess, open_findings
 from engine.dashboard import build_dashboard
@@ -44,7 +45,7 @@ def snapshot(a):
     """The facts compared between builds."""
     return {"built": a["today"].isoformat(),
             "rules": {f"{o['id']} / {o['system']}": [o["title"], o["result"], o["applies_from"].isoformat(), o["gap"], o["review"]] for o in a["obligations"]},
-            "findings": {f["id"]: [f["title"], f["severity"], f["status"]] for f in a["findings"]},
+            "findings": {f["id"]: [f["title"], f["severity"], f["status"], f["due"].isoformat()] for f in a["findings"]},
             "risks": {r["id"]: [r["title"], r["rating"]] for r in a["risks"]}}
 
 
@@ -53,7 +54,7 @@ def changes(old, new):
     if not old:
         return ["First build. Later builds list what changed here."]
     out = []
-    labels = {"rules": ["title", "result", "start date", "gap", "rule status"], "findings": ["title", "severity", "status"], "risks": ["title", "rating"]}
+    labels = {"rules": ["title", "result", "start date", "gap", "rule status"], "findings": ["title", "severity", "status", "due date"], "risks": ["title", "rating"]}
     for group, names in labels.items():
         before, after = old.get(group, {}), new[group]
         word = {"rules": "Requirement", "findings": "Finding", "risks": "Risk"}[group]
@@ -69,7 +70,7 @@ def content_key(a):
     """Changes only when a report would say something new. The calendar moving on does not count."""
     engine = [p.read_text(encoding="utf-8") for p in [Path(__file__), *sorted((Path(__file__).parent / "engine").glob("*.py"))]]
     facts = {k: v for k, v in snapshot(a).items() if k != "built"}
-    timing = [[o["id"], o["system"], o["timing"]] for o in a["obligations"]]
+    timing = [[o["id"], o["system"], o["timing"]] for o in a["obligations"]] + [[f["id"], f["overdue"]] for f in a["findings"]]
     ev = a["evidence"]
     checks = [ev["fresh"], [[x["source"], x["id"], x["result"], x["observed"]] for x in ev["checks"]]] if ev else None
     text = json.dumps([engine, a["company"], a["knowledge"], a["reviews"], facts, timing, checks], sort_keys=True,
@@ -107,9 +108,10 @@ def clear_old(folder, old):
 
 def build(path, knowledge, today, only_if_changed=False):
     company = load_company(path, knowledge)
-    a = assess(company, knowledge, today, watcher.load_queue(), collector.latest(path.stem, today) if company.get("evidence_sources") else None)
     folder = OUTPUT / path.stem
     folder.mkdir(parents=True, exist_ok=True)
+    history = tracker.load(folder / "tracker.json")
+    a = assess(company, knowledge, today, watcher.load_queue(), collector.latest(path.stem, today) if company.get("evidence_sources") else None, history)
     state = folder / "state.json"
     old = json.loads(state.read_text(encoding="utf-8")) if state.exists() else None
     key = content_key(a)
@@ -117,13 +119,17 @@ def build(path, knowledge, today, only_if_changed=False):
         print(f"{company['company']['name']}: nothing new, kept the reports built {old['built']}")
         return a
     clear_old(folder, old)
+    a["history"], events = tracker.update(history, a)           # this build's openings and closures appear in its reports
     files = build_documents(a, folder)
     stored = build_workbook(a, folder / WORKBOOK)
     files = sorted(files + [WORKBOOK])
     build_dashboard(a, folder / "10_AI_Risk_Dashboard.html", files)
 
     new = {**snapshot(a), "key": key}
+    tracker.save(folder / "tracker.json", a["history"])
     diff = changes(old, new)
+    # The tracker's sentences say when and why a finding opened or closed, so they replace the bare added / removed lines.
+    diff = [x for x in diff if not x.startswith(("Finding added", "Finding no longer listed", "No changes"))] + events or diff
     new["files"] = {f.name: fingerprint(f) for f in sorted(folder.glob("[01][0-9]_*.*"))}
     state.write_text(json.dumps(new, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
     (folder / "CHANGES.md").write_text(f"# Changes in the build of {a['today'].isoformat()}\n\n" + "\n".join(f"- {x}" for x in diff) + "\n", encoding="utf-8", newline="\n")

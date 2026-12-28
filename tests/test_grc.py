@@ -24,14 +24,14 @@ TODAY = date(2026, 12, 18)
 K = load_knowledge()
 
 
-def run(name="larkmoor", today=TODAY, change=None, tmp_path=None, reviews=()):
+def run(name="larkmoor", today=TODAY, change=None, tmp_path=None, reviews=(), history=None):
     path = ROOT / "companies" / f"{name}.yaml"
     if change:
         data = read_yaml(path)
         change(data)
         path = tmp_path / f"{name}.yaml"
         path.write_text(yaml.safe_dump(data), encoding="utf-8")
-    return assess(load_company(path, K), K, today, reviews)
+    return assess(load_company(path, K), K, today, reviews, history=history)
 
 
 def rules(a, system=None, result=None):
@@ -348,10 +348,52 @@ def test_weekly_update_leaves_unchanged_reports_alone(tmp_path, monkeypatch):
     assert weekly(date(2027, 6, 1))                                  # rules are now overdue for a re-check
 
 
+def test_findings_keep_their_due_dates_and_record_how_they_closed(tmp_path, monkeypatch):
+    monkeypatch.setattr(grc, "OUTPUT", tmp_path / "output")
+    monkeypatch.setattr(grc, "build_workbook", lambda a, p: p.write_bytes(b"book") or True)
+    data = read_yaml(ROOT / "companies" / "brindle-lending.yaml")
+    source, folder = tmp_path / "brindle-lending.yaml", tmp_path / "output" / "brindle-lending"
+
+    def build(day):
+        source.write_text(yaml.safe_dump(data), encoding="utf-8")
+        a = grc.build(source, K, day)
+        return a, json.loads((folder / "tracker.json").read_text(encoding="utf-8"))
+
+    first, _ = build(TODAY)
+    later, _ = build(date(2027, 1, 20))
+    due = {f["id"]: f["due"] for f in first["findings"]}
+    assert {f["id"]: f["due"] for f in later["findings"]} == due                 # the calendar moving on does not move deadlines
+    assert all(f["opened"] == TODAY for f in later["findings"])
+
+    target = first["findings"][-1]
+    data.setdefault("controls", {})[target["control"]] = {"status": "implemented", "evidence": "Signed-off record"}
+    managed = first["findings"][0]["id"]
+    data.setdefault("findings", {})[managed] = {"status": "Closed", "note": "Bias test re-run and passed"}
+    a, history = build(date(2027, 2, 1))
+    assert target["id"] not in {f["id"] for f in a["findings"]}
+    assert history[target["id"]]["closed"] == "2027-02-01" and "now met" in history[target["id"]]["how"]
+    assert history[managed]["closed"] == "2027-02-01" and "Bias test re-run" in history[managed]["how"]
+    changes = (folder / "CHANGES.md").read_text(encoding="utf-8")
+    assert f"Finding {target['id']}" in changes and "closed" in changes
+
+    del data["controls"][target["control"]]                                      # the control slips again
+    a, history = build(date(2027, 3, 1))
+    back = next(f for f in a["findings"] if f["id"] == target["id"])
+    assert back["opened"] == date(2027, 3, 1) and history[target["id"]]["reopened"] == 1 and not history[target["id"]]["closed"]
+    assert "reopened" in (folder / "CHANGES.md").read_text(encoding="utf-8")
+
+    a, _ = build(date(2027, 9, 1))
+    late = [f for f in a["findings"] if f["overdue"]]
+    assert late and all(f["due"] < date(2027, 9, 1) and f["status"] in ("Open", "In progress") for f in late)
+    assert not next(f for f in a["findings"] if f["id"] == managed)["overdue"]   # closed findings are never overdue
+    assert "past their due date" in (folder / "10_AI_Risk_Dashboard.html").read_text(encoding="utf-8")
+
+
 def test_start_date_triggers_a_new_report():
     before, after = date(2027, 5, 12), date(2027, 5, 13)             # India's main data duties start
-    assert grc.content_key(run("tamarveil-finance", before)) == grc.content_key(run("tamarveil-finance", date(2027, 5, 11)))
-    assert grc.content_key(run("tamarveil-finance", before)) != grc.content_key(run("tamarveil-finance", after))
+    seen = {f["id"]: {"opened": TODAY.isoformat(), "closed": None} for f in run("tamarveil-finance")["findings"]}
+    key = lambda day: grc.content_key(run("tamarveil-finance", day, history=seen))
+    assert key(before) == key(date(2027, 5, 11)) and key(before) != key(after)
 
 
 # ---- rule watcher ----
