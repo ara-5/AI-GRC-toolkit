@@ -8,6 +8,8 @@
     python grc.py update                 watch, then rebuild companies whose results changed (use this weekly)
     python grc.py review                 show rule changes waiting for a decision
     python grc.py accept <source> --note "..."   record your review of a change
+    python grc.py checked <source> --note "..."  record that you read a site that blocks scripts
+    python grc.py status                 list everything that needs a person, across all companies
 """
 import argparse
 import hashlib
@@ -19,6 +21,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 from engine import evidence as collector
+from engine import status as health
 from engine import tracker
 from engine import watch as watcher
 from engine.assess import assess, open_findings
@@ -230,6 +233,21 @@ def cmd_accept(args, knowledge, today):
     print(f"Recorded. Rules re-verified: {', '.join(cleared) or 'none'}. Run: python grc.py build")
 
 
+def cmd_checked(args, knowledge, today):
+    try:
+        watcher.record_hand_check(args.source, args.note, knowledge, today)
+    except ValueError as error:
+        sys.exit(str(error))
+    print(f"Recorded that {args.source} was read by hand on {today.isoformat()}.")
+
+
+def cmd_status(args, knowledge, today):
+    text = health.render(health.collect(knowledge, today, company_files(), OUTPUT), today)
+    if args.write:
+        (ROOT / "updates" / "STATUS.md").write_text(text, encoding="utf-8", newline="\n")
+    print(text)
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -245,6 +263,10 @@ def main():
     accept = sub.add_parser("accept")
     accept.add_argument("source")
     accept.add_argument("--note", required=True)
+    checked = sub.add_parser("checked")
+    checked.add_argument("source")
+    checked.add_argument("--note", required=True)
+    sub.add_parser("status").add_argument("--write", action="store_true", help="also save it to updates/STATUS.md")
     args = parser.parse_args()
     return globals()[f"cmd_{args.command}"](args, load_knowledge(), args.as_of)
 

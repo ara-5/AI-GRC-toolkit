@@ -50,7 +50,7 @@ class GitHub:
     """Read-only GitHub REST client that records every call."""
 
     def __init__(self, token=None, get=None):
-        self.token, self.calls = token, []
+        self.token, self.calls, self.expires = token, [], None
         self._get = get or self._http
 
     def _http(self, path):
@@ -61,6 +61,7 @@ class GitHub:
             r = requests.get(API + path, headers=headers, timeout=30)
         except requests.RequestException as error:
             return 0, json.dumps({"message": f"Request failed: {type(error).__name__}"}).encode()
+        self.expires = r.headers.get("github-authentication-token-expiration") or self.expires   # fine-grained tokens report their end date
         return r.status_code, r.content
 
     def get(self, path, keep=None):
@@ -229,7 +230,8 @@ def collect(company, knowledge, now=None, token=None, get=None):
             result, observed = found.get(c["id"], ("not_checked", target if not found else "Not collected"))
             checks.append({"source": s["id"], "id": c["id"], "control": c["control"], "title": c["title"], "expected": c["expected"],
                            "result": result, "observed": observed, "does_not_prove": c["does_not_prove"]})
-        sources.append({"id": s["id"], "type": s["type"], "target": target, "access": access, "covers": s.get("covers", ""), "calls": gh.calls})
+        sources.append({"id": s["id"], "type": s["type"], "target": target, "access": access, "covers": s.get("covers", ""),
+                        "token_expires": gh.expires, "calls": gh.calls})
     return {"company": company["slug"], "collected": now.isoformat(timespec="seconds"), "collector": "python grc.py evidence",
             "rules": f"Read-only. Evidence older than {MAX_AGE_DAYS} days is not used.", "sources": sources, "checks": checks}
 

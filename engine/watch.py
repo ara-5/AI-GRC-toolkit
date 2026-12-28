@@ -19,6 +19,8 @@ from .facts import KNOWLEDGE, ROOT
 SNAPSHOTS = KNOWLEDGE / "snapshots"
 UPDATES = ROOT / "updates"
 QUEUE = UPDATES / "queue.json"
+LAST_WATCH = UPDATES / "last_watch.json"
+HAND_CHECKS = KNOWLEDGE / "hand_checks.json"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; grc-rule-watch/1.0)"}
 MIN_TEXT = 200                 # shorter pages are treated as blocked or broken, not as a change
 
@@ -57,6 +59,32 @@ def fetch(source):
 
 def load_queue():
     return json.loads(QUEUE.read_text(encoding="utf-8")) if QUEUE.exists() else []
+
+
+def load_last_watch():
+    return json.loads(LAST_WATCH.read_text(encoding="utf-8")) if LAST_WATCH.exists() else None
+
+
+def load_hand_checks():
+    return json.loads(HAND_CHECKS.read_text(encoding="utf-8")) if HAND_CHECKS.exists() else {}
+
+
+def record_hand_check(source_id, note, knowledge, today=None):
+    """Record that a person read a site that blocks scripts. Logged like any other review."""
+    today = today or date.today()
+    manual = {s["id"]: s for s in knowledge["sources"] if s["mode"] == "manual"}
+    if source_id not in manual:
+        raise ValueError(f"{source_id} is not a hand-checked source. Choose one of: {', '.join(manual)}")
+    checks = load_hand_checks()
+    checks[source_id] = {"date": today.isoformat(), "note": note}
+    HAND_CHECKS.write_text(json.dumps(checks, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    _log(f"`{source_id}` read by hand: {note}", today)
+
+
+def _log(text, today):
+    log = KNOWLEDGE / "CHANGELOG.md"
+    old = log.read_text(encoding="utf-8") if log.exists() else "# Rule change log\n"
+    log.write_text(old.rstrip() + f"\n\n- {today.isoformat()} {text}\n", encoding="utf-8", newline="\n")
 
 
 def save_queue(items):
@@ -120,6 +148,8 @@ def watch(knowledge, today=None, get=fetch):
         summary["changed"].append(s["id"])
     save_queue(list(queue.values()))
     _write_review(list(queue.values()), summary, knowledge, today)
+    LAST_WATCH.write_text(json.dumps({"date": today.isoformat(), "checked": len(results), "changed": summary["changed"],
+                                      "failed": [i for i, _ in summary["failed"]]}, indent=1) + "\n", encoding="utf-8", newline="\n")
     return summary
 
 
@@ -164,9 +194,7 @@ def accept(source_id, note, knowledge, today=None):
             blocks[n] = re.sub(r"last_verified: \S+", f"last_verified: {today.isoformat()}", block)
     path.write_text("".join(blocks), encoding="utf-8", newline="\n")
 
-    log = KNOWLEDGE / "CHANGELOG.md"
-    text = log.read_text(encoding="utf-8") if log.exists() else "# Rule change log\n"
-    log.write_text(text.rstrip() + f"\n\n- {today.isoformat()} `{source_id}`: {note} (rules re-verified: {', '.join(cleared) or 'none'})\n", encoding="utf-8", newline="\n")
+    _log(f"`{source_id}`: {note} (rules re-verified: {', '.join(cleared) or 'none'})", today)
     save_queue(rest)
     _write_review(rest, {"failed": []}, knowledge, today)
     return cleared

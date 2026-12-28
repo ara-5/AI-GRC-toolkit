@@ -165,3 +165,15 @@ def test_company_file_rejects_a_bad_source():
     data["evidence_sources"] = [{"id": "EVS-01", "type": "github", "repo": "not a repo"}, {"id": "EVS-01", "type": "jira"}]
     problems = " ".join(validate(data, K))
     assert "owner/name" in problems and "used twice" in problems and "jira" in problems
+
+
+def test_token_end_date_is_recorded_but_not_the_token(monkeypatch):
+    class Reply:
+        status_code, content = 200, b"{}"
+        headers = {"github-authentication-token-expiration": "2027-03-28 16:40:00 UTC"}
+    seen = {}
+    monkeypatch.setattr(ev.requests, "get", lambda url, headers, timeout: seen.update(headers) or Reply())
+    gh = ev.GitHub(token="secret-value")
+    gh.get("/repos/acme/app")
+    assert gh.expires.startswith("2027-03-28") and seen["Authorization"] == "Bearer secret-value"
+    assert "secret-value" not in json.dumps(gh.calls)

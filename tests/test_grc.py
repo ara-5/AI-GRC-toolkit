@@ -428,3 +428,27 @@ def test_watch_review_accept(tmp_path, monkeypatch):
     assert "Date moved" in (kb / "CHANGELOG.md").read_text(encoding="utf-8") and watcher.load_queue() == []
     with pytest.raises(ValueError):
         watcher.accept("co-ag", "again", K)
+
+
+# ---- status ----
+def test_status_lists_what_needs_a_person(tmp_path, monkeypatch):
+    for name, value in {"KNOWLEDGE": tmp_path, "HAND_CHECKS": tmp_path / "hand_checks.json", "QUEUE": tmp_path / "queue.json",
+                        "LAST_WATCH": tmp_path / "last_watch.json"}.items():
+        monkeypatch.setattr(watcher, name, value)
+    monkeypatch.setattr(grc.health, "REVIEW", tmp_path)
+    paths = [ROOT / "companies" / "larkmoor.yaml"]
+    history = {f["id"]: {"opened": "2026-10-01", "closed": None} for f in run()["findings"]}
+    (tmp_path / "larkmoor").mkdir()
+    (tmp_path / "larkmoor" / "tracker.json").write_text(json.dumps(history), encoding="utf-8")
+    items = grc.health.collect(K, date(2027, 3, 1), paths, tmp_path)
+    text = grc.health.render(items, date(2027, 3, 1))
+    assert "overdue finding" in text and "evidence is" in text and "not done" in text
+    assert "16 of 16 sites" in text
+    watcher.record_hand_check("iso-42001", "No new edition", K, date(2027, 2, 20))
+    assert "15 of 16 sites" in grc.health.render(grc.health.collect(K, date(2027, 3, 1), paths, tmp_path), date(2027, 3, 1))
+    assert "read by hand: No new edition" in (tmp_path / "CHANGELOG.md").read_text(encoding="utf-8")
+    with pytest.raises(ValueError):
+        watcher.record_hand_check("co-ag", "fetched by script", K)
+    (tmp_path / "last_watch.json").write_text(json.dumps({"date": "2027-02-01", "checked": 41, "changed": [], "failed": ["nyc-aedt"]}), encoding="utf-8")
+    text = grc.health.render(grc.health.collect(K, date(2027, 3, 1), paths, tmp_path), date(2027, 3, 1))
+    assert "not been checked since 2027-02-01" in text and "(nyc-aedt)" in text
