@@ -7,7 +7,8 @@
     python grc.py watch                  check official sources for rule changes
     python grc.py update                 watch, then rebuild companies whose results changed (use this weekly)
     python grc.py review                 show rule changes waiting for a decision
-    python grc.py accept <source> --note "..."   record your review of a change
+    python grc.py accept <source> --note "..."   record your review of a change (or --use-draft to agree with the AI first read)
+    python grc.py triage                 draft an AI first read of each queued change (needs ANTHROPIC_API_KEY)
     python grc.py checked <source> --note "..."  record that you read a site that blocks scripts
     python grc.py status                 list everything that needs a person, across all companies
 """
@@ -23,6 +24,7 @@ from pathlib import Path
 from engine import evidence as collector
 from engine import status as health
 from engine import tracker
+from engine import triage
 from engine import watch as watcher
 from engine.assess import assess, open_findings
 from engine.dashboard import build_dashboard
@@ -211,8 +213,25 @@ def cmd_watch(args, knowledge, today):
     print("Details: updates/REVIEW.md")
 
 
+def cmd_triage(args, knowledge, today):
+    """Draft a first read of each queued change. Needs an Anthropic credential; skipped quietly in update without one."""
+    if not triage.available():
+        print("No Anthropic credential, so no first reads were drafted. Set ANTHROPIC_API_KEY (or run 'ant auth login') to turn them on.")
+        return 0
+    queue = watcher.load_queue()
+    done, failed = triage.run(queue, knowledge, today=today)
+    watcher.save_queue(queue)
+    watcher.rewrite_review(knowledge, today)
+    print(f"First reads drafted: {', '.join(done) or 'none needed'}")
+    for source, why in failed:
+        print(f"  Could not draft {source}: {why}")
+    return 0
+
+
 def cmd_update(args, knowledge, today):
     cmd_watch(args, knowledge, today)
+    if triage.available():
+        cmd_triage(args, knowledge, today)
     args.company = None
     return cmd_build(args, knowledge, today, only_if_changed=True)
 
@@ -221,13 +240,24 @@ def cmd_review(args, knowledge, today):
     queue = watcher.load_queue()
     for item in queue:
         print(f"{item['source']}: {item['name']} (first seen {item['detected']})\n  Rules: {', '.join(item['obligations']) or 'standards only'}\n  See updates/{item['source']}.diff")
+        if item.get("triage"):
+            print(f"  AI first read: {item['triage']['verdict'].replace('_', ' ')}. {item['triage']['summary']}")
     if not queue:
         print("No rule changes are waiting for review.")
 
 
 def cmd_accept(args, knowledge, today):
+    note = args.note
+    if args.use_draft:
+        item = next((i for i in watcher.load_queue() if i["source"] == args.source), None)
+        if not item or not item.get("triage"):
+            sys.exit(f"{args.source} has no AI first read to accept. Use --note instead.")
+        t = item["triage"]
+        note = f"{note + ' ' if note else ''}Agreed with the AI first read ({t['model']}, {t['date']}, {t['verdict'].replace('_', ' ')}): {t['suggested_note']}"
+    if not note:
+        sys.exit("Give --note \"what you decided\", or --use-draft to record the AI first read you agree with.")
     try:
-        cleared = watcher.accept(args.source, args.note, knowledge, today)
+        cleared = watcher.accept(args.source, note, knowledge, today)
     except ValueError as error:
         sys.exit(str(error))
     print(f"Recorded. Rules re-verified: {', '.join(cleared) or 'none'}. Run: python grc.py build")
@@ -262,7 +292,9 @@ def main():
     sub.add_parser("review")
     accept = sub.add_parser("accept")
     accept.add_argument("source")
-    accept.add_argument("--note", required=True)
+    accept.add_argument("--note", default="")
+    accept.add_argument("--use-draft", action="store_true", help="record the AI first read as your note (you still decide)")
+    sub.add_parser("triage")
     checked = sub.add_parser("checked")
     checked.add_argument("source")
     checked.add_argument("--note", required=True)

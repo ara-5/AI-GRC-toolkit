@@ -25,13 +25,17 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; grc-rule-watch/1.0)"}
 MIN_TEXT = 200                 # shorter pages are treated as blocked or broken, not as a change
 
 
-def extract(body, selector=None):
-    """Reduce a page to comparable lines of text."""
+def extract(body, selector=None, exclude=()):
+    """Reduce a page to comparable lines of text. exclude: CSS selectors of parts that change without
+    the rule changing, such as a news feed next to the legal text."""
     if body.lstrip().startswith(("{", "[")):
         return json.dumps(json.loads(body), indent=1, ensure_ascii=False)
     soup = BeautifulSoup(body, "html.parser")
     for tag in soup(["script", "style", "nav", "footer", "header", "noscript", "form"]):
         tag.decompose()
+    for part in exclude or ():
+        for tag in soup.select(part):
+            tag.decompose()
     node = soup.select_one(selector) if selector else (soup.find("main") or soup.body or soup)
     if node is None:
         raise ValueError(f"page layout changed: {selector} not found")
@@ -51,7 +55,7 @@ def fetch(source):
         raise ValueError(f"site answered {response.status_code}")
     if "charset" not in response.headers.get("Content-Type", "").lower():
         response.encoding = response.apparent_encoding
-    text = extract(response.text, source.get("selector"))
+    text = extract(response.text, source.get("selector"), source.get("exclude"))
     if len(text) < MIN_TEXT:
         raise ValueError("page was nearly empty, probably blocked")
     return text
@@ -142,9 +146,12 @@ def watch(knowledge, today=None, get=fetch):
         diff, added, removed = compare(old, text)
         (UPDATES / f"{s['id']}.diff").write_text("\n".join(diff), encoding="utf-8", newline="\n")
         (UPDATES / f"{s['id']}.pending.txt").write_text(text, encoding="utf-8", newline="\n")
-        first = queue.get(s["id"], {}).get("detected", today.isoformat())
-        queue[s["id"]] = {"source": s["id"], "name": s["name"], "url": s["url"], "detected": first, "added": added[:12], "removed": removed[:12],
+        before = queue.get(s["id"], {})
+        queue[s["id"]] = {"source": s["id"], "name": s["name"], "url": s["url"], "detected": before.get("detected", today.isoformat()),
+                          "added": added[:12], "removed": removed[:12],
                           "obligations": [o["id"] for o in knowledge["obligations"] if s["id"] in o["watch"]]}
+        if before.get("triage") and (before["added"], before["removed"]) == (added[:12], removed[:12]):
+            queue[s["id"]]["triage"] = before["triage"]          # same change, so the first read still applies
         summary["changed"].append(s["id"])
     save_queue(list(queue.values()))
     _write_review(list(queue.values()), summary, knowledge, today)
@@ -160,15 +167,26 @@ def _write_review(queue, summary, knowledge, today):
     for item in queue:
         lines += [f"## {item['name']} (`{item['source']}`)", "", f"- Page: {item['url']}", f"- First seen: {item['detected']}",
                   f"- Rules affected: {', '.join(item['obligations']) or 'none directly; check standards.yaml'}", f"- Full comparison: updates/{item['source']}.diff", ""]
+        t = item.get("triage")
+        if t:
+            lines += [f"**AI first read ({t['model']}, {t['date']}): {t['verdict'].replace('_', ' ')}.** A draft for you to check, not a decision.", "",
+                      f"> {t['summary']}", "", f"Suggested note: {t['suggested_note']}", ""]
         for label, key in (("Added", "added"), ("Removed", "removed")):
             if item[key]:
                 lines += [f"**{label}**", ""] + [f"> {t[:300]}" for t in item[key]] + [""]
         lines += ["After reviewing, edit the rule if needed, then run:", "", f"    python grc.py accept {item['source']} --note \"what you decided\"", ""]
+        if t:
+            lines += ["or, if you agree with the first read:", "", f"    python grc.py accept {item['source']} --use-draft", ""]
     if summary["failed"]:
         lines += ["## Could not be checked", ""] + [f"- {i}: {e}" for i, e in summary["failed"]] + [""]
     lines += ["## Check by hand", "", "These sites block scripts or have no stable page.", ""]
     lines += [f"- [{s['name']}]({s['url']})" for s in knowledge["sources"] if s["mode"] == "manual"]
     (UPDATES / "REVIEW.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+
+
+def rewrite_review(knowledge, today=None):
+    last = load_last_watch() or {}
+    _write_review(load_queue(), {"failed": [(i, "could not be read") for i in last.get("failed", [])]}, knowledge, today or date.today())
 
 
 def accept(source_id, note, knowledge, today=None):

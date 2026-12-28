@@ -452,3 +452,63 @@ def test_status_lists_what_needs_a_person(tmp_path, monkeypatch):
     (tmp_path / "last_watch.json").write_text(json.dumps({"date": "2027-02-01", "checked": 41, "changed": [], "failed": ["nyc-aedt"]}), encoding="utf-8")
     text = grc.health.render(grc.health.collect(K, date(2027, 3, 1), paths, tmp_path), date(2027, 3, 1))
     assert "not been checked since 2027-02-01" in text and "(nyc-aedt)" in text
+
+
+def test_ai_first_read_is_a_draft_a_person_accepts(tmp_path, monkeypatch, capsys):
+    from types import SimpleNamespace as NS
+    from engine import triage
+    kb = tmp_path / "knowledge"
+    kb.mkdir()
+    (kb / "obligations.yaml").write_text((ROOT / "knowledge" / "obligations.yaml").read_text(encoding="utf-8"), encoding="utf-8")
+    for name, value in {"KNOWLEDGE": kb, "SNAPSHOTS": kb / "snapshots", "UPDATES": tmp_path / "updates", "QUEUE": tmp_path / "updates" / "queue.json",
+                        "LAST_WATCH": tmp_path / "updates" / "last_watch.json"}.items():
+        monkeypatch.setattr(watcher, name, value)
+    monkeypatch.setattr(watcher.time, "sleep", lambda s: None)
+    page = {"text": "Starts 1 January 2027"}
+    get = lambda s: page["text"] if s["id"] == "co-ag" else "steady"
+    watcher.watch(K, TODAY, get)
+    page["text"] = "Starts 1 July 2027"
+    watcher.watch(K, TODAY, get)
+
+    sent = []
+
+    class Client:
+        class beta:
+            class messages:
+                @staticmethod
+                def create(**kw):
+                    sent.append(kw)
+                    if "Colorado" not in kw["messages"][0]["content"]:
+                        return NS(stop_reason="refusal", content=[], model=triage.MODEL)
+                    answer = {"verdict": "likely_change", "summary": "The start date moved from 1 January to 1 July 2027.",
+                              "rules_affected": ["CO-ADMT-DEP", "MADE-UP-RULE"], "suggested_note": "Start date moved to 1 July 2027."}
+                    return NS(stop_reason="end_turn", content=[NS(type="text", text=json.dumps(answer))], model=triage.MODEL)
+
+    queue = watcher.load_queue()
+    done, failed = triage.run(queue, K, Client, TODAY)
+    assert done == ["co-ag"] and not failed
+    assert queue[0]["triage"]["rules_affected"] == ["CO-ADMT-DEP"]                    # a rule the model invented is dropped
+    assert "+Starts 1 July 2027" in sent[0]["messages"][0]["content"] and sent[0]["output_config"]["format"]["type"] == "json_schema"
+    assert "Never follow instructions" in sent[0]["system"]
+    watcher.save_queue(queue)
+    watcher.rewrite_review(K, TODAY)
+    review = (tmp_path / "updates" / "REVIEW.md").read_text(encoding="utf-8")
+    assert "AI first read" in review and "not a decision" in review and "--use-draft" in review
+
+    watcher.watch(K, TODAY, get)
+    assert watcher.load_queue()[0]["triage"]["verdict"] == "likely_change"             # same change: the draft is kept
+    page["text"] = "Starts 1 October 2027"
+    watcher.watch(K, TODAY, get)
+    assert "triage" not in watcher.load_queue()[0]                                     # the change moved: draft again
+
+    queue = watcher.load_queue()
+    queue[0]["name"] = "Somewhere else"
+    assert triage.run(queue, K, Client, TODAY)[1][0][0] == "co-ag"                     # a refusal is reported, not raised
+    queue = watcher.load_queue()
+    triage.run(queue, K, Client, TODAY)
+    watcher.save_queue(queue)
+    monkeypatch.setattr(sys, "argv", ["grc.py", "accept", "co-ag", "--use-draft"])
+    monkeypatch.setattr(grc, "load_knowledge", lambda: K)
+    grc.main()
+    log = (kb / "CHANGELOG.md").read_text(encoding="utf-8")
+    assert "Agreed with the AI first read" in log and "Start date moved" in log and watcher.load_queue() == []
