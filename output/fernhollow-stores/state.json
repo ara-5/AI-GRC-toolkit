@@ -1,5 +1,5 @@
 {
- "built": "2026-12-22",
+ "built": "2026-12-28",
  "rules": {
   "UK-GDPR-05 / SYS-001": [
    "Lawful, transparent and minimised processing",
@@ -397,19 +397,19 @@
    "Low"
   ]
  },
- "key": "de18859468f77154bdd931afe525e7fd5b28da75b05ec1ebaa8117b36e78bf25",
+ "key": "8fb0faa05f863a969c2ef802b1c0492089ac6ddb9142fcbb4cec69b66d2b24e5",
  "files": {
-  "01_AI_Governance_Policy.docx": "fc5bc39bec6d30484d6f74ac805dae25b9615c236b32d540fb0943f46fee8892",
-  "02_AI_GRC_Workbook.xlsx": "a7ef94493871db5d9b91814d7431048fc698d03f2c1cc74e479f084c62519975",
-  "03_AI_Impact_Assessment_SYS-001.docx": "87e49d9338db400c336d35ccaaf8be957527fc04a87c4090816d71a12026e098",
-  "03_AI_Impact_Assessment_SYS-002.docx": "36643ba0ba5bd71b2e2696dffb651ae021d9ac4bf3aa78ba066177afd327b0fb",
-  "03_AI_Impact_Assessment_SYS-003.docx": "0011190c699d14aa5149764e337675c44ecb845e82d5a9b4e5692bc2303fa416",
-  "04_Third_Party_AI_Risk_Assessment.docx": "0d3fc37508d1befc48d1738f28f8a438c4f26beeb1f2356155fe782e886eb2b6",
-  "05_AI_Incident_Response_Plan.docx": "84fdacb5d2fd16c1300ed7a27d2c65a957241827a8bbde9b71147cb17a5d34c5",
-  "06_AI_Audit_Report.docx": "3b1984ad61982af50f46dc2824184f98b633744a91a4b121df65a1cbcb403bb1",
-  "07_AI_Security_Test_Plan.docx": "675850327c4977bfee58e13e569f64f72ee512430a8f9b94849fcc92a58f59ef",
-  "08_Agentic_AI_Standard.docx": "7ee73f6ef2ce9dfa85010d2efba9ca32fe1124c1347a4133da75ae96c7fa7e22",
-  "09_Board_Memo.docx": "bbe6e3810a01baf5279631dfc39b1cb06a22b3b967edde03ddd95dd2066676b2",
-  "10_AI_Risk_Dashboard.html": "14ea4ff3cae57e46d11f94af43071e628f73377afd4c3c81c9cb12e4a2a5ee43"
+  "01_AI_Governance_Policy.docx": "9560026da4ac863bb9627eaad098de39d43e825fbb33835138f4487057df1af9",
+  "02_AI_GRC_Workbook.xlsx": "e0dd8d9c4a70eb0c1b3f54a202be360397379f6dfa4aee92b5ea6ed97e525e76",
+  "03_AI_Impact_Assessment_SYS-001.docx": "561f664a9ddf7ab2bfa77689bc6a16184eae92a17a256f77ddfd8a25bc29ef32",
+  "03_AI_Impact_Assessment_SYS-002.docx": "4c74125eb3fd3feacd4edd979b701d667035b2e6f08ca90a1af97ffb6df0421e",
+  "03_AI_Impact_Assessment_SYS-003.docx": "c81793bb105e60e3f8b3422c1ebca46e9a44ddf3246624d3eab1ebc5487fc3a0",
+  "04_Third_Party_AI_Risk_Assessment.docx": "f546f369d33882507eca37751a7589c8c32e48c360ea263a241daf318ff95c9b",
+  "05_AI_Incident_Response_Plan.docx": "ab41c66563b7d29180fce2b5e2835a7b2175822688952eba986da2270299436c",
+  "06_AI_Audit_Report.docx": "b7c7f4687270af8a336a415304b1349c0ae6791f16a18be10740554bec89021f",
+  "07_AI_Security_Test_Plan.docx": "27a24c01154bed1d4796c1d8e35c82b35ed918445a8a260fe0c17781fc18b7b4",
+  "08_Agentic_AI_Standard.docx": "00eadccfa9888edf3cb548da56f63849f4a4cb79d509201b4f84ba273dbc3f64",
+  "09_Board_Memo.docx": "ddc4ea56e2d16e3bddc47a5f578441160a12dea97451684c2d3ddb201243b2ae",
+  "10_AI_Risk_Dashboard.html": "9447d1821e8b962d75de26427bf021691b6cf610bf66cc0a92e0519c5f347242"
  }
 }

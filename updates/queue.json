@@ -49,5 +49,26 @@
       "Learn more and register"
     ],
     "obligations": []
+  },
+  {
+    "source": "eu-aia-standards",
+    "name": "European Commission AI Act standardisation",
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation",
+    "detected": "2026-12-28",
+    "added": [
+      "News article",
+      "23 December 2026",
+      "AI Office presents expert findings on Frontier Robotics",
+      "The European AI Office presents the main findings of a position paper authored by members of the GRAIL project, drawing on discussions at a high-level expert workshop on Frontier AI in Robotics, exploring how Europe can strengthen its competitiveness and strategic autonomy in Physical AI and robotics."
+    ],
+    "removed": [
+      "News article",
+      "14 December 2026",
+      "Commission and High Representative present Blueprint to counter foreign information manipulation and interference",
+      "The European Commission and the High Representative of the Union for Foreign Affairs and Security Policy have published a Blueprint for countering foreign information manipulation and interference (FIMI)."
+    ],
+    "obligations": [
+      "EU-AIA-17"
+    ]
   }
 ]
