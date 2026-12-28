@@ -401,7 +401,8 @@ def test_watch_review_accept(tmp_path, monkeypatch):
     kb = tmp_path / "knowledge"
     kb.mkdir()
     (kb / "obligations.yaml").write_text((ROOT / "knowledge" / "obligations.yaml").read_text(encoding="utf-8"), encoding="utf-8")
-    for name, value in {"KNOWLEDGE": kb, "SNAPSHOTS": kb / "snapshots", "UPDATES": tmp_path / "updates", "QUEUE": tmp_path / "updates" / "queue.json"}.items():
+    for name, value in {"KNOWLEDGE": kb, "SNAPSHOTS": kb / "snapshots", "UPDATES": tmp_path / "updates", "QUEUE": tmp_path / "updates" / "queue.json",
+                        "LAST_WATCH": tmp_path / "updates" / "last_watch.json"}.items():
         monkeypatch.setattr(watcher, name, value)
     monkeypatch.setattr(watcher.time, "sleep", lambda s: None)
     page = {"text": "Starts 1 January 2027"}
@@ -425,6 +426,7 @@ def test_watch_review_accept(tmp_path, monkeypatch):
     cleared = watcher.accept("co-ag", "Date moved", K, date(2027, 1, 5))
     saved = {o["id"]: o["last_verified"] for o in read_yaml(kb / "obligations.yaml")}
     assert set(cleared) == marked and saved["CO-ADMT-DEP"] == date(2027, 1, 5) and saved["EU-AIA-04"] == date(2026, 12, 18)
+    assert json.loads((tmp_path / "updates" / "last_watch.json").read_text(encoding="utf-8"))["failed"] == ["nyc-aedt"]
     assert "Date moved" in (kb / "CHANGELOG.md").read_text(encoding="utf-8") and watcher.load_queue() == []
     with pytest.raises(ValueError):
         watcher.accept("co-ag", "again", K)

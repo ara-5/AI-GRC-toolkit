@@ -1,0 +1,462 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AI GRC toolkit//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Larkmoor Systems AI governance deadlines
+BEGIN:VEVENT
+UID:larkmoor-rule-CA-RISK@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:Starts: Privacy risk assessments (CA-RISK)
+DESCRIPTION:CCPA regulations (California) Cal. Code Regs. tit. 11\, Art. 10
+ . Systems: SYS-002. Gap today: Partly met. Source: https://www.mofo.com/re
+ sources/insights/251007-ccpa-regulations-on-cybersecurity-risk-assessments
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-rule-IL-HB3773@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:Starts: Notice and non-discrimination for AI in employment (IL-HB37
+ 73)
+DESCRIPTION:Illinois HB 3773 Illinois Human Rights Act amendment. Systems: 
+ SYS-002. Gap today: Partly met. Source: https://www.recordinglaw.com/us-la
+ ws/ai-laws/illinois-ai-laws/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-rule-TX-TRAIGA@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:Starts: No intentionally harmful or discriminatory AI (TX-TRAIGA)
+DESCRIPTION:Texas HB 149 (TRAIGA) Prohibited AI uses. Systems: SYS-001\, SY
+ S-002\, SYS-003\, SYS-004. Gap today: Partly met. Source: https://www.nort
+ onrosefulbright.com/en/knowledge/publications/c6c60e0c/the-texas-responsib
+ le-ai-governance-act
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-rule-EU-AIA-50-1@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20260802
+DTEND;VALUE=DATE:20260803
+SUMMARY:Starts: Tell people they are interacting with AI (EU-AIA-50-1)
+DESCRIPTION:EU AI Act Art. 50(1). Systems: SYS-001. Gap today: Partly met. 
+ Source: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-rule-EU-AIA-50-2@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20260802
+DTEND;VALUE=DATE:20260803
+SUMMARY:Starts: Machine-readable marking of AI-generated content (EU-AIA-50
+ -2)
+DESCRIPTION:EU AI Act Art. 50(2). Systems: SYS-001. Gap today: Not met. Sou
+ rce: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-rule-CO-ADMT-DEV@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Starts: Documentation for deployers of covered ADMT (CO-ADMT-DEV)
+DESCRIPTION:Colorado SB 26-189 Developer duties. Systems: SYS-002. Gap toda
+ y: Partly met. Source: https://leg.colorado.gov/bills/sb26-189
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-rule-CO-ADMT-DEP@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Starts: Notice\, adverse-outcome explanation and human review (CO-A
+ DMT-DEP)
+DESCRIPTION:Colorado SB 26-189 Deployer duties. Systems: SYS-002. Gap today
+ : Partly met. Source: https://leg.colorado.gov/bills/sb26-189
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-rule-CO-CHATBOT@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Starts: Conversational AI disclosure and minor safeguards (CO-CHATB
+ OT)
+DESCRIPTION:Colorado HB 26-1263 Chatbot Safety Act. Systems: SYS-001. Gap t
+ oday: Partly met. Source: https://coag.gov/ai/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-rule-CT-SB5@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
+SUMMARY:Starts: Notice of automated employment decision technology (CT-SB5)
+DESCRIPTION:Connecticut SB 5 (PA 26-15) Employment provisions. Systems: SYS
+ -002. Gap today: Partly met. Source: https://www.mofo.com/resources/insigh
+ ts/260608-connecticut-enacts-sweeping-ai-law
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-rule-EU-AIA-09@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20271202
+DTEND;VALUE=DATE:20271203
+SUMMARY:Starts: Risk management system for high-risk AI (EU-AIA-09)
+DESCRIPTION:EU AI Act Art. 9. Systems: SYS-002. Gap today: Met. Source: htt
+ ps://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-rule-EU-AIA-10@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20271202
+DTEND;VALUE=DATE:20271203
+SUMMARY:Starts: Data governance and bias examination (EU-AIA-10)
+DESCRIPTION:EU AI Act Art. 10\, 4a. Systems: SYS-002. Gap today: Partly met
+ . Source: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-rule-EU-AIA-11@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20271202
+DTEND;VALUE=DATE:20271203
+SUMMARY:Starts: Technical documentation\, logs and instructions for use (EU
+ -AIA-11)
+DESCRIPTION:EU AI Act Art. 11-13\, 18-19. Systems: SYS-002. Gap today: Part
+ ly met. Source: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article
+ -113
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-rule-EU-AIA-14@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20271202
+DTEND;VALUE=DATE:20271203
+SUMMARY:Starts: Human oversight\, accuracy\, robustness and cybersecurity (
+ EU-AIA-14)
+DESCRIPTION:EU AI Act Art. 14-15. Systems: SYS-002. Gap today: Partly met. 
+ Source: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-rule-EU-AIA-17@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20271202
+DTEND;VALUE=DATE:20271203
+SUMMARY:Starts: Quality management\, conformity assessment and registration
+  (EU-AIA-17)
+DESCRIPTION:EU AI Act Art. 17\, 43\, 47-49\, 72. Systems: SYS-002. Gap toda
+ y: Partly met. Source: https://digital-strategy.ec.europa.eu/en/policies/a
+ i-act-standardisation
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-rule-EU-AIA-26@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20271202
+DTEND;VALUE=DATE:20271203
+SUMMARY:Starts: Deployer duties for high-risk AI (EU-AIA-26)
+DESCRIPTION:EU AI Act Art. 26. Systems: SYS-002. Gap today: Partly met. Sou
+ rce: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-26
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-rule-EU-AIA-73@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20271202
+DTEND;VALUE=DATE:20271203
+SUMMARY:Starts: Report serious incidents (EU-AIA-73)
+DESCRIPTION:EU AI Act Art. 73. Systems: SYS-002. Gap today: Not met. Source
+ : https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-73
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-rule-EU-AIA-86@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20271202
+DTEND;VALUE=DATE:20271203
+SUMMARY:Starts: Right to an explanation of individual decisions (EU-AIA-86)
+DESCRIPTION:EU AI Act Art. 86. Systems: SYS-002. Gap today: Not met. Source
+ : https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-86
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-21@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Due: FND-21 Record retention for AI decisions (High)
+DESCRIPTION:Owner: General Counsel. Action: Set retention by jurisdiction a
+ nd apply it to logs\, criteria and notices First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-24@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Due: FND-24 Explanation\, appeal and human review (High)
+DESCRIPTION:Owner: VP Product. Action: Set up an appeal route with deadline
+ s\, trained reviewers and a decision log First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-15@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-15 Bias and fairness testing (High)
+DESCRIPTION:Owner: VP Engineering. Action: Run bias testing on representati
+ ve data and commission an independent audit where law requires it First fo
+ und 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-20@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-20 Marking of AI-generated content (High)
+DESCRIPTION:Owner: VP Engineering. Action: Implement machine-readable marki
+ ng\, or document why an exception applies First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-23@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-23 AI incident response (High)
+DESCRIPTION:Owner: Chief Information Security Officer. Action: Approve the 
+ AI Incident Response Plan and exercise it twice a year First found 18 Dece
+ mber 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-28@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-28 Independent AI audit (High)
+DESCRIPTION:Owner: Head of Internal Audit. Action: Schedule an independent 
+ review at least yearly and track actions to closure First found 18 Decembe
+ r 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-33@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-33 Isolation of agent tools\, memory and messages (High)
+DESCRIPTION:Owner: Chief Information Security Officer. Action: Sandbox tool
+ s\, allow-list destinations and treat retrieved content as untrusted First
+  found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-12@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Due: FND-12 AI logging and traceability (Medium)
+DESCRIPTION:Owner: VP Engineering. Action: Log prompts\, outputs\, versions
+ \, tool calls and human overrides with restricted access First found 18 De
+ cember 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-13@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Due: FND-13 Meaningful human oversight (Medium)
+DESCRIPTION:Owner: VP Product. Action: Define reviewer authority and measur
+ e how often reviewers change the AI outcome First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-17@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Due: FND-17 System documentation (Medium)
+DESCRIPTION:Owner: VP Engineering. Action: Write a system card and instruct
+ ions for use for every production system First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-19@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Due: FND-19 Transparency notices (Medium)
+DESCRIPTION:Owner: General Counsel. Action: Publish notices at the point of
+  interaction and before consequential use First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-30@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Due: FND-30 Safe responses in chat systems (Medium)
+DESCRIPTION:Owner: VP Product. Action: Add crisis\, age and out-of-scope ha
+ ndling with fast human handover First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-04@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-04 AI literacy and role training (Medium)
+DESCRIPTION:Owner: Chief People Officer. Action: Deliver baseline AI traini
+ ng to all users and role training to reviewers and developers First found 
+ 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-06@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-06 Use-case intake and prohibited-use screening (Medium)
+DESCRIPTION:Owner: General Counsel. Action: Make intake approval mandatory 
+ in procurement and release workflows First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-07@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-07 AI impact assessment (Medium)
+DESCRIPTION:Owner: Data Protection Officer. Action: Complete and sign the i
+ mpact assessment before launch or continued use First found 18 December 20
+ 26.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-09@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-09 Privacy by design for AI (Medium)
+DESCRIPTION:Owner: Data Protection Officer. Action: Record each AI processi
+ ng purpose and apply minimisation and retention limits First found 18 Dece
+ mber 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-10@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-10 Data quality and provenance (Medium)
+DESCRIPTION:Owner: VP Engineering. Action: Create dataset records covering 
+ source\, rights\, quality and known gaps First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-14@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-14 AI security testing and red teaming (Medium)
+DESCRIPTION:Owner: Chief Information Security Officer. Action: Run the AI S
+ ecurity Test Plan and fix or accept every failure First found 18 December 
+ 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-18@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-18 Accuracy and output validation (Medium)
+DESCRIPTION:Owner: VP Engineering. Action: Set accuracy thresholds and vali
+ date outputs before display or execution First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-26@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-26 AI contract safeguards (Medium)
+DESCRIPTION:Owner: General Counsel. Action: Add AI clauses and data process
+ ing terms at signature or renewal First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-27@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-27 Vendor change and exit plan (Medium)
+DESCRIPTION:Owner: VP Engineering. Action: Pin model versions\, retest on c
+ hange and prove a fallback First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-31@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-31 Agent identity and least privilege (Medium)
+DESCRIPTION:Owner: Chief Information Security Officer. Action: Give each ag
+ ent a separate identity and remove standing privileges First found 18 Dece
+ mber 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-32@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-32 Agent action approval and kill switch (Medium)
+DESCRIPTION:Owner: VP Product. Action: Tier actions by impact\, require app
+ roval for high-impact ones and test the kill switch First found 18 Decembe
+ r 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-08@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
+SUMMARY:Due: FND-08 Raising concerns about AI (Low)
+DESCRIPTION:Owner: General Counsel. Action: Provide evidence: reporting cha
+ nnel\, case log\, response times First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-22@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
+SUMMARY:Due: FND-22 Production monitoring (Low)
+DESCRIPTION:Owner: VP Engineering. Action: Define metrics and thresholds an
+ d route alerts to the system owner First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-evidence-stale@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:Automated evidence goes stale
+DESCRIPTION:Collect again before this date: python grc.py evidence larkmoor
+ . Last collection: evidence/larkmoor/2026-12-28T1646.json
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,298 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AI GRC toolkit//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Brindle Lending AI governance deadlines
+BEGIN:VEVENT
+UID:brindle-lending-rule-TX-TRAIGA@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20260101
+DTEND;VALUE=DATE:20260102
+SUMMARY:Starts: No intentionally harmful or discriminatory AI (TX-TRAIGA)
+DESCRIPTION:Texas HB 149 (TRAIGA) Prohibited AI uses. Systems: SYS-001\, SY
+ S-002. Gap today: Partly met. Source: https://www.nortonrosefulbright.com/
+ en/knowledge/publications/c6c60e0c/the-texas-responsible-ai-governance-act
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-rule-CO-ADMT-DEP@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Starts: Notice\, adverse-outcome explanation and human review (CO-A
+ DMT-DEP)
+DESCRIPTION:Colorado SB 26-189 Deployer duties. Systems: SYS-001. Gap today
+ : Partly met. Source: https://leg.colorado.gov/bills/sb26-189
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-rule-CO-CHATBOT@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Starts: Conversational AI disclosure and minor safeguards (CO-CHATB
+ OT)
+DESCRIPTION:Colorado HB 26-1263 Chatbot Safety Act. Systems: SYS-002. Gap t
+ oday: Partly met. Source: https://coag.gov/ai/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-13@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Due: FND-13 Meaningful human oversight (High)
+DESCRIPTION:Owner: Head of Lending. Action: Define reviewer authority and m
+ easure how often reviewers change the AI outcome First found 18 December 2
+ 026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-21@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Due: FND-21 Record retention for AI decisions (High)
+DESCRIPTION:Owner: Outside counsel. Action: Set retention by jurisdiction a
+ nd apply it to logs\, criteria and notices First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-30@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Due: FND-30 Safe responses in chat systems (High)
+DESCRIPTION:Owner: Head of Lending. Action: Add crisis\, age and out-of-sco
+ pe handling with fast human handover First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-04@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-04 AI literacy and role training (High)
+DESCRIPTION:Owner: Head of People. Action: Deliver baseline AI training to 
+ all users and role training to reviewers and developers First found 18 Dec
+ ember 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-06@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-06 Use-case intake and prohibited-use screening (High)
+DESCRIPTION:Owner: Outside counsel. Action: Make intake approval mandatory 
+ in procurement and release workflows First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-07@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-07 AI impact assessment (High)
+DESCRIPTION:Owner: Chief Compliance Officer. Action: Complete and sign the 
+ impact assessment before launch or continued use First found 18 December 2
+ 026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-10@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-10 Data quality and provenance (High)
+DESCRIPTION:Owner: Head of Data. Action: Create dataset records covering so
+ urce\, rights\, quality and known gaps First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-12@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-12 AI logging and traceability (High)
+DESCRIPTION:Owner: Head of Data. Action: Log prompts\, outputs\, versions\,
+  tool calls and human overrides with restricted access First found 18 Dece
+ mber 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-14@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-14 AI security testing and red teaming (High)
+DESCRIPTION:Owner: Head of IT. Action: Run the AI Security Test Plan and fi
+ x or accept every failure First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-16@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-16 Validation and release approval (High)
+DESCRIPTION:Owner: Head of Data. Action: Set acceptance criteria and block 
+ releases that lack evaluation results First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-17@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-17 System documentation (High)
+DESCRIPTION:Owner: Head of Data. Action: Write a system card and instructio
+ ns for use for every production system First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-18@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-18 Accuracy and output validation (High)
+DESCRIPTION:Owner: Head of Data. Action: Set accuracy thresholds and valida
+ te outputs before display or execution First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-22@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-22 Production monitoring (High)
+DESCRIPTION:Owner: Head of Data. Action: Define metrics and thresholds and 
+ route alerts to the system owner First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-23@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-23 AI incident response (High)
+DESCRIPTION:Owner: Head of IT. Action: Approve the AI Incident Response Pla
+ n and exercise it twice a year First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-29@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-29 Change and retirement control (High)
+DESCRIPTION:Owner: Head of Data. Action: Treat model\, prompt and tool chan
+ ges as controlled changes with regression tests First found 18 December 20
+ 26.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-19@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Due: FND-19 Transparency notices (Medium)
+DESCRIPTION:Owner: Outside counsel. Action: Publish notices at the point of
+  interaction and before consequential use First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-01@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-01 AI policy and governance programme (Medium)
+DESCRIPTION:Owner: Chief Compliance Officer. Action: Approve and publish th
+ e AI Governance Policy\; schedule an annual review First found 18 December
+  2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-03@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-03 Roles and executive accountability (Medium)
+DESCRIPTION:Owner: Chief Executive Officer. Action: Approve the RACI and ho
+ ld quarterly AI governance committee meetings First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-05@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-05 AI risk assessment and treatment (Medium)
+DESCRIPTION:Owner: Chief Compliance Officer. Action: Assess every live syst
+ em and record treatment and acceptance decisions First found 18 December 2
+ 026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-08@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-08 Raising concerns about AI (Medium)
+DESCRIPTION:Owner: Outside counsel. Action: Open a reporting channel and pu
+ blish how concerns are handled First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-09@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-09 Privacy by design for AI (Medium)
+DESCRIPTION:Owner: Chief Compliance Officer. Action: Record each AI process
+ ing purpose and apply minimisation and retention limits First found 18 Dec
+ ember 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-25@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-25 AI vendor due diligence (Medium)
+DESCRIPTION:Owner: Head of Operations. Action: Assess every AI vendor and c
+ lose open questions before renewal First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-26@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-26 AI contract safeguards (Medium)
+DESCRIPTION:Owner: Outside counsel. Action: Add AI clauses and data process
+ ing terms at signature or renewal First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-27@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-27 Vendor change and exit plan (Medium)
+DESCRIPTION:Owner: Head of Data. Action: Pin model versions\, retest on cha
+ nge and prove a fallback First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:brindle-lending-finding-FND-28@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-28 Independent AI audit (Medium)
+DESCRIPTION:Owner: Not assigned. Action: Schedule an independent review at 
+ least yearly and track actions to closure First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,273 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AI GRC toolkit//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Fernhollow Stores AI governance deadlines
+BEGIN:VEVENT
+UID:fernhollow-stores-rule-UK-GDPR-22@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20260205
+DTEND;VALUE=DATE:20260206
+SUMMARY:Starts: Safeguards for solely automated decisions (UK-GDPR-22)
+DESCRIPTION:UK GDPR Art. 22A-22C. Systems: SYS-001. Gap today: Partly met. 
+ Source: https://www.legislation.gov.uk/eur/2016/679/article/22C
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-rule-UK-COMPLAINTS@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20260619
+DTEND;VALUE=DATE:20260620
+SUMMARY:Starts: Data protection complaints procedure (UK-COMPLAINTS)
+DESCRIPTION:UK Data Protection Act 2018 Section 164A. Systems: SYS-001\, SY
+ S-002\, SYS-003. Gap today: Partly met. Source: https://www.legislation.go
+ v.uk/ukpga/2018/12/section/164A
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-14@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Due: FND-14 AI security testing and red teaming (Critical)
+DESCRIPTION:Owner: Head of Information Security. Action: Run the AI Securit
+ y Test Plan and fix or accept every failure First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-18@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Due: FND-18 Accuracy and output validation (Critical)
+DESCRIPTION:Owner: Director of Technology. Action: Set accuracy thresholds 
+ and validate outputs before display or execution First found 18 December 2
+ 026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-33@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Due: FND-33 Isolation of agent tools\, memory and messages (Critica
+ l)
+DESCRIPTION:Owner: Head of Information Security. Action: Sandbox tools\, al
+ low-list destinations and treat retrieved content as untrusted First found
+  18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-12@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-12 AI logging and traceability (High)
+DESCRIPTION:Owner: Director of Technology. Action: Log prompts\, outputs\, 
+ versions\, tool calls and human overrides with restricted access First fou
+ nd 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-13@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-13 Meaningful human oversight (High)
+DESCRIPTION:Owner: Customer Director. Action: Define reviewer authority and
+  measure how often reviewers change the AI outcome First found 18 December
+  2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-24@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-24 Explanation\, appeal and human review (High)
+DESCRIPTION:Owner: Customer Director. Action: Set up an appeal route with d
+ eadlines\, trained reviewers and a decision log First found 18 December 20
+ 26.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-04@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-04 AI literacy and role training (Medium)
+DESCRIPTION:Owner: People Director. Action: Deliver baseline AI training to
+  all users and role training to reviewers and developers First found 18 De
+ cember 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-07@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-07 AI impact assessment (Medium)
+DESCRIPTION:Owner: Data Protection Officer. Action: Complete and sign the i
+ mpact assessment before launch or continued use First found 18 December 20
+ 26.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-09@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-09 Privacy by design for AI (Medium)
+DESCRIPTION:Owner: Data Protection Officer. Action: Record each AI processi
+ ng purpose and apply minimisation and retention limits First found 18 Dece
+ mber 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-10@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-10 Data quality and provenance (Medium)
+DESCRIPTION:Owner: Director of Technology. Action: Create dataset records c
+ overing source\, rights\, quality and known gaps First found 18 December 2
+ 026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-15@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-15 Bias and fairness testing (Medium)
+DESCRIPTION:Owner: Director of Technology. Action: Run bias testing on repr
+ esentative data and commission an independent audit where law requires it 
+ First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-16@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-16 Validation and release approval (Medium)
+DESCRIPTION:Owner: Director of Technology. Action: Set acceptance criteria 
+ and block releases that lack evaluation results First found 18 December 20
+ 26.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-17@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-17 System documentation (Medium)
+DESCRIPTION:Owner: Director of Technology. Action: Write a system card and 
+ instructions for use for every production system First found 18 December 2
+ 026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-19@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-19 Transparency notices (Medium)
+DESCRIPTION:Owner: Company Solicitor. Action: Publish notices at the point 
+ of interaction and before consequential use First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-21@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-21 Record retention for AI decisions (Medium)
+DESCRIPTION:Owner: Company Solicitor. Action: Set retention by jurisdiction
+  and apply it to logs\, criteria and notices First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-26@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-26 AI contract safeguards (Medium)
+DESCRIPTION:Owner: Company Solicitor. Action: Add AI clauses and data proce
+ ssing terms at signature or renewal First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-27@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-27 Vendor change and exit plan (Medium)
+DESCRIPTION:Owner: Director of Technology. Action: Pin model versions\, ret
+ est on change and prove a fallback First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-28@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-28 Independent AI audit (Medium)
+DESCRIPTION:Owner: Not assigned. Action: Schedule an independent review at 
+ least yearly and track actions to closure First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-29@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-29 Change and retirement control (Medium)
+DESCRIPTION:Owner: Director of Technology. Action: Treat model\, prompt and
+  tool changes as controlled changes with regression tests First found 18 D
+ ecember 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-30@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-30 Safe responses in chat systems (Medium)
+DESCRIPTION:Owner: Customer Director. Action: Add crisis\, age and out-of-s
+ cope handling with fast human handover First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-32@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-32 Agent action approval and kill switch (Medium)
+DESCRIPTION:Owner: Customer Director. Action: Tier actions by impact\, requ
+ ire approval for high-impact ones and test the kill switch First found 18 
+ December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-05@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
+SUMMARY:Due: FND-05 AI risk assessment and treatment (Low)
+DESCRIPTION:Owner: Head of Risk. Action: Assess every live system and recor
+ d treatment and acceptance decisions First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:fernhollow-stores-finding-FND-22@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
+SUMMARY:Due: FND-22 Production monitoring (Low)
+DESCRIPTION:Owner: Director of Technology. Action: Define metrics and thres
+ holds and route alerts to the system owner First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

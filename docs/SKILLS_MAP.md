@@ -20,11 +20,11 @@ Mapped to the [AIGP Body of Knowledge](https://iapp.org/certify/body-of-knowledg
 | **III. Governing AI development** (21 to 25 questions) | | |
 | III.A Designing and building the system | 03 AI Impact Assessment, system documentation (CTL-17), provider and deployer roles | |
 | III.B Data for training and testing | Data quality and provenance (CTL-10), bias testing (CTL-15), invented test data in [`testlab/data.yaml`](../testlab/data.yaml) | Training a model, or a real bias test on real data |
-| III.C Release, monitoring and maintenance | Release and change controls, [automated repository checks](../knowledge/evidence_checks.yaml), the chatbot's before-and-after test runs | Monitoring a live system over time |
+| III.C Release, monitoring and maintenance | Release and change controls, [automated repository checks](../knowledge/evidence_checks.yaml) collected and signed weekly, the chatbot's before-and-after test runs | Monitoring a live system's outputs over time |
 | **IV. Governing AI deployment and use** (21 to 25 questions) | | |
 | IV.A Deciding whether to deploy | 04 Third-Party AI Risk Assessment, risk register, applicability screening | |
 | IV.B Assessing the AI system | Impact assessments, 07 AI Security Test Plan with [real test runs](../testlab/README.md), the [blind human check](../testlab/human_review/HOW_TO.md) of the AI reviewer | |
-| IV.C Governing deployment and use | 05 AI Incident Response Plan, 06 AI Audit Report, findings tracker, weekly rule check | Running an incident for real |
+| IV.C Governing deployment and use | 05 AI Incident Response Plan, 06 AI Audit Report, findings tracked to closure, weekly rule check with an optional AI first read and a person's sign-off, AI discovery in code (check G13) against the inventory | Running an incident for real; finding AI used outside code |
 
 ## ISO/IEC 42001 Lead Auditor
 
@@ -36,7 +36,8 @@ Lead auditor courses are run by training providers such as PECB and BSI. They co
 | Objective evidence | Read-only checks of a real repository, with each API response fingerprinted in [`evidence/`](../evidence/); a failed check overrides what management stated | Interviews, document review and observation |
 | Sampling | A fixed-seed, two-part sample of 100 test verdicts for a [blind human check](../testlab/human_review/HOW_TO.md) | Sampling control operation over a period |
 | Findings and reporting | 06 AI Audit Report: expected, found, why it matters, action, owner and due date | Grading nonconformities as major or minor |
-| Follow-up | Finding numbers stay the same between builds, and CHANGES.md lists what moved | |
+| Follow-up | Each finding keeps its first-found date, due date and closure reason between builds ([`tracker.json`](../output/larkmoor/tracker.json) and the Finding History sheet); overdue findings are flagged; CHANGES.md says what opened, closed or reopened and why | Verifying corrective action on site |
+| Machine-readable results | Assessment results and the control library in OSCAL 1.1.3, validated against NIST's schemas in the tests | |
 | Management system clauses 4 to 10 | Not assessed. The toolkit assesses controls, not context, leadership, planning, support, performance evaluation or improvement | This is the main gap to close before an ISO 42001 audit |
 
 ## SOC 2

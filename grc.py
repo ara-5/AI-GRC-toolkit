@@ -69,6 +69,9 @@ def changes(old, new):
         for k in after:
             if k in before:
                 out += [f"{word} {k} ({after[k][0]}): {n} changed from {x} to {y}" for n, x, y in zip(names, before[k], after[k]) if x != y]
+    if any(len(v) < len(new["findings"][k]) for k, v in old.get("findings", {}).items() if k in new["findings"]):
+        out.append("Due dates are now counted from the date each finding was first raised, so they no longer move with each build. "
+                   "Some are earlier than in the last build. See the Finding History sheet.")
     return out or ["No changes in requirements, findings or risk ratings."]
 
 
@@ -128,7 +131,7 @@ def build(path, knowledge, today, only_if_changed=False):
     a["history"], events = tracker.update(history, a)           # this build's openings and closures appear in its reports
     files = build_documents(a, folder)
     stored = build_workbook(a, folder / WORKBOOK)
-    oscal.write_catalog(knowledge, today)
+    oscal.write_catalog(knowledge, today, OUTPUT.parent / "oscal" / oscal.CATALOG.name)
     files = sorted(files + [WORKBOOK, build_calendar(a, folder / "11_AI_Deadlines.ics"),
                             oscal.write(oscal.results(a), folder / oscal.RESULTS)])
     build_dashboard(a, folder / "10_AI_Risk_Dashboard.html", files)
@@ -286,7 +289,7 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--as-of", type=date.fromisoformat, default=date.today(), help="pretend today is YYYY-MM-DD")
-    sub = parser.add_subparsers(dest="command", required=True)
+    sub = parser.add_subparsers(dest="command")
     sub.add_parser("new").add_argument("name")
     for name in ("check", "build", "evidence"):
         sub.add_parser(name).add_argument("company", nargs="?")
@@ -303,6 +306,9 @@ def main():
     checked.add_argument("--note", required=True)
     sub.add_parser("status").add_argument("--write", action="store_true", help="also save it to updates/STATUS.md")
     args = parser.parse_args()
+    if not args.command:                         # a bare `python grc.py` shows what it can do and where to start
+        print(__doc__.strip() + "\n\nNot sure where to start? Run:  python grc.py status")
+        return 0
     return globals()[f"cmd_{args.command}"](args, load_knowledge(), args.as_of)
 
 

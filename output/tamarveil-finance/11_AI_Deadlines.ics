@@ -1,0 +1,314 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AI GRC toolkit//Deadlines//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tamarveil Finance AI governance deadlines
+BEGIN:VEVENT
+UID:tamarveil-finance-rule-IN-RBI-MODEL@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:Starts: Model risk management for lenders (IN-RBI-MODEL)
+DESCRIPTION:Reserve Bank of India guidance on model risk Guidance of 3 Dece
+ mber 2026. Systems: SYS-001\, SYS-002\, SYS-003. Gap today: Partly met. So
+ urce: https://taxguru.in/rbi/rbi-issues-final-guidance-regulatory-principl
+ es-model-risk-management-2026.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-rule-IN-DPDP-CORE@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270514
+SUMMARY:Starts: Consent notice or a listed legitimate use (IN-DPDP-CORE)
+DESCRIPTION:India Digital Personal Data Protection Act Sections 4-7\; Rule 
+ 3. Systems: SYS-001\, SYS-002\, SYS-003. Gap today: Partly met. Source: ht
+ tps://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c4
+ 2aa5.pdf
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-rule-IN-DPDP-DECISION@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270514
+SUMMARY:Starts: Accurate data for decisions about people (IN-DPDP-DECISION)
+DESCRIPTION:India Digital Personal Data Protection Act Section 8(3). System
+ s: SYS-001\, SYS-003. Gap today: Partly met. Source: https://www.meity.gov
+ .in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-rule-IN-DPDP-SEC@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270514
+SUMMARY:Starts: Security\, logs\, breach reporting and transfers (IN-DPDP-S
+ EC)
+DESCRIPTION:India Digital Personal Data Protection Act Section 8\; Rules 6-
+ 8 and 15. Systems: SYS-001\, SYS-002\, SYS-003. Gap today: Partly met. Sou
+ rce: https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd7
+ 8686cadad39.pdf
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-04@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-04 AI literacy and role training (High)
+DESCRIPTION:Owner: Head of Human Resources. Action: Deliver baseline AI tra
+ ining to all users and role training to reviewers and developers First fou
+ nd 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-06@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-06 Use-case intake and prohibited-use screening (High)
+DESCRIPTION:Owner: Company Secretary and Legal Head. Action: Make intake ap
+ proval mandatory in procurement and release workflows First found 18 Decem
+ ber 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-07@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-07 AI impact assessment (High)
+DESCRIPTION:Owner: Data Protection Officer. Action: Complete and sign the i
+ mpact assessment before launch or continued use First found 18 December 20
+ 26.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-14@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-14 AI security testing and red teaming (High)
+DESCRIPTION:Owner: Chief Information Security Officer. Action: Run the AI S
+ ecurity Test Plan and fix or accept every failure First found 18 December 
+ 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-15@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-15 Bias and fairness testing (High)
+DESCRIPTION:Owner: Chief Technology Officer. Action: Run bias testing on re
+ presentative data and commission an independent audit where law requires i
+ t First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-17@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Due: FND-17 System documentation (High)
+DESCRIPTION:Owner: Chief Technology Officer. Action: Write a system card an
+ d instructions for use for every production system First found 18 December
+  2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-01@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-01 AI policy and governance programme (Medium)
+DESCRIPTION:Owner: Chief Compliance Officer. Action: Approve and publish th
+ e AI Governance Policy\; schedule an annual review First found 18 December
+  2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-03@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-03 Roles and executive accountability (Medium)
+DESCRIPTION:Owner: Managing Director. Action: Approve the RACI and hold qua
+ rterly AI governance committee meetings First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-08@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-08 Raising concerns about AI (Medium)
+DESCRIPTION:Owner: Company Secretary and Legal Head. Action: Open a reporti
+ ng channel and publish how concerns are handled First found 18 December 20
+ 26.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-09@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-09 Privacy by design for AI (Medium)
+DESCRIPTION:Owner: Data Protection Officer. Action: Record each AI processi
+ ng purpose and apply minimisation and retention limits First found 18 Dece
+ mber 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-12@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-12 AI logging and traceability (Medium)
+DESCRIPTION:Owner: Chief Technology Officer. Action: Log prompts\, outputs\
+ , versions\, tool calls and human overrides with restricted access First f
+ ound 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-13@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-13 Meaningful human oversight (Medium)
+DESCRIPTION:Owner: Head of Lending. Action: Define reviewer authority and m
+ easure how often reviewers change the AI outcome First found 18 December 2
+ 026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-19@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-19 Transparency notices (Medium)
+DESCRIPTION:Owner: Company Secretary and Legal Head. Action: Publish notice
+ s at the point of interaction and before consequential use First found 18 
+ December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-20@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-20 Marking of AI-generated content (Medium)
+DESCRIPTION:Owner: Chief Technology Officer. Action: Implement machine-read
+ able marking\, or document why an exception applies First found 18 Decembe
+ r 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-21@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-21 Record retention for AI decisions (Medium)
+DESCRIPTION:Owner: Company Secretary and Legal Head. Action: Set retention 
+ by jurisdiction and apply it to logs\, criteria and notices First found 18
+  December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-23@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-23 AI incident response (Medium)
+DESCRIPTION:Owner: Chief Information Security Officer. Action: Approve the 
+ AI Incident Response Plan and exercise it twice a year First found 18 Dece
+ mber 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-24@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-24 Explanation\, appeal and human review (Medium)
+DESCRIPTION:Owner: Head of Lending. Action: Set up an appeal route with dea
+ dlines\, trained reviewers and a decision log First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-25@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-25 AI vendor due diligence (Medium)
+DESCRIPTION:Owner: Head of Vendor Management. Action: Assess every AI vendo
+ r and close open questions before renewal First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-27@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-27 Vendor change and exit plan (Medium)
+DESCRIPTION:Owner: Chief Technology Officer. Action: Pin model versions\, r
+ etest on change and prove a fallback First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-28@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-28 Independent AI audit (Medium)
+DESCRIPTION:Owner: Head of Internal Audit. Action: Schedule an independent 
+ review at least yearly and track actions to closure First found 18 Decembe
+ r 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-29@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-29 Change and retirement control (Medium)
+DESCRIPTION:Owner: Chief Technology Officer. Action: Treat model\, prompt a
+ nd tool changes as controlled changes with regression tests First found 18
+  December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-30@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Due: FND-30 Safe responses in chat systems (Medium)
+DESCRIPTION:Owner: Head of Lending. Action: Add crisis\, age and out-of-sco
+ pe handling with fast human handover First found 18 December 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-18@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270514
+SUMMARY:Due: FND-18 Accuracy and output validation (Low)
+DESCRIPTION:Owner: Chief Technology Officer. Action: Set accuracy threshold
+ s and validate outputs before display or execution First found 18 December
+  2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tamarveil-finance-finding-FND-26@ai-grc-toolkit
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270514
+SUMMARY:Due: FND-26 AI contract safeguards (Low)
+DESCRIPTION:Owner: Company Secretary and Legal Head. Action: Add AI clauses
+  and data processing terms at signature or renewal First found 18 December
+  2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
