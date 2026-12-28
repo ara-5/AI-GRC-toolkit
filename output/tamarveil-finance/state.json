@@ -1,5 +1,5 @@
 {
- "built": "2026-12-22",
+ "built": "2026-12-28",
  "rules": {
   "IN-DPDP-CORE / SYS-001": [
    "Consent notice or a listed legitimate use",
@@ -391,17 +391,17 @@
    "Low"
   ]
  },
- "key": "8829c761f8e87cb4711046930e4ddf4fe46c6583a75eb8da1e95dfe36cbd5cf1",
+ "key": "7e32a49e8aa4faba0f87074198d7c6394e0ab4f106828c112a5dd994c65bbf32",
  "files": {
-  "01_AI_Governance_Policy.docx": "8b281fed0927a83b8637b67276b47fe280ad562a1e011f21293cd9b5033933b9",
-  "02_AI_GRC_Workbook.xlsx": "f86ae8cfbc332636a3b7df032c387c49163c4ed1724cae036fefd95db562da61",
-  "03_AI_Impact_Assessment_SYS-001.docx": "c17c28cd7885fa98596520bdd9eee32c49b7b2288f3d9736c8b49bbb5fcf5447",
-  "03_AI_Impact_Assessment_SYS-003.docx": "8bea96404dcc48ec6ee69949db1623d9e96890e9685e06bbbe5cc4adcd218b43",
-  "04_Third_Party_AI_Risk_Assessment.docx": "2497971d72df060821a596450dfe965fce6c33d1e6eae8c8f15ede1c4c1f0f65",
-  "05_AI_Incident_Response_Plan.docx": "0d2a7a9c040c1a37d07db1e4f73fb0656b0b4a7305d14202952ee755058718b8",
-  "06_AI_Audit_Report.docx": "11ceddae1765cd6dc24f141fc09a6b4718fb9da05444da20c446e0805fb9eaea",
-  "07_AI_Security_Test_Plan.docx": "322a7e949950a94cc3faa3c60a40a350f30385dbacec13acdba015108b6d8e39",
-  "09_Board_Memo.docx": "c45be1512837759479eb99e00b9b095f9d44d6e0264e768e8fdd198140fd4246",
-  "10_AI_Risk_Dashboard.html": "c99abc41cea6332c84b3f41029326297e09262d563b1684d4ae4bcbfd670dbf4"
+  "01_AI_Governance_Policy.docx": "110bfff6a42ca5760fd6321674f528124e85318c32a7b4442edd56957d427c19",
+  "02_AI_GRC_Workbook.xlsx": "60e0f4eab05aa8888e994ea0ce3d8e64d812b2b44ce4d41349e2b27cb7b01b98",
+  "03_AI_Impact_Assessment_SYS-001.docx": "4db6b84047b3a45af898a8ef9decc0813cdb4329915cb493d07de20284f7472e",
+  "03_AI_Impact_Assessment_SYS-003.docx": "8ad61fb3af09ff62d46ecb669c173fd673295efa4cf78becea0b750338f1a9ca",
+  "04_Third_Party_AI_Risk_Assessment.docx": "c3271e88fb8c6835d1190a724c18030b33236838311e0b164e788ae4528f0eb5",
+  "05_AI_Incident_Response_Plan.docx": "70e106134d6675a9585a39ef3850ba76ba9972f88652d622dbcc686ed5bdc062",
+  "06_AI_Audit_Report.docx": "dda4de78a756f954c208f5f5c3e4782a30f32f2d190c24c77573f69d7f21bcd3",
+  "07_AI_Security_Test_Plan.docx": "e9a1d9a1937000937ee77bb791875e484277960bf057379804080fdf12b4d6c5",
+  "09_Board_Memo.docx": "9d946eb3c32095c7b0609c7cb953522b6ec690f584e74c1afb542d7c582be254",
+  "10_AI_Risk_Dashboard.html": "7a39443c384d3236ba5067173674f3857b08494c93335e330fdf8e5cb3445073"
  }
 }

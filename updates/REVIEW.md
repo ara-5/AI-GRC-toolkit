@@ -1,6 +1,6 @@
 # Rule changes to review
 
-Last check: 2026-12-22
+Last check: 2026-12-28
 
 ## EDPB documents (`edpb-docs`)
 
@@ -58,6 +58,31 @@ After reviewing, edit the rule if needed, then run:
 After reviewing, edit the rule if needed, then run:
 
     python grc.py accept us-nist-rmf --note "what you decided"
+
+## European Commission AI Act standardisation (`eu-aia-standards`)
+
+- Page: https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation
+- First seen: 2026-12-28
+- Rules affected: EU-AIA-17
+- Full comparison: updates/eu-aia-standards.diff
+
+**Added**
+
+> News article
+> 23 December 2026
+> AI Office presents expert findings on Frontier Robotics
+> The European AI Office presents the main findings of a position paper authored by members of the GRAIL project, drawing on discussions at a high-level expert workshop on Frontier AI in Robotics, exploring how Europe can strengthen its competitiveness and strategic autonomy in Physical AI and robotic
+
+**Removed**
+
+> News article
+> 14 December 2026
+> Commission and High Representative present Blueprint to counter foreign information manipulation and interference
+> The European Commission and the High Representative of the Union for Foreign Affairs and Security Policy have published a Blueprint for countering foreign information manipulation and interference (FIMI).
+
+After reviewing, edit the rule if needed, then run:
+
+    python grc.py accept eu-aia-standards --note "what you decided"
 
 ## Check by hand
 
