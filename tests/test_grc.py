@@ -784,6 +784,24 @@ def test_readme_figures_match_the_reports():
     assert f"support {supported} of the {len(K['soc2_tsc'])} criteria; the other {len(K['soc2_tsc']) - supported}" in text
 
 
+def test_case_study_figures_match_the_reports():
+    """The case study quotes Larkmoor's board memo and audit report. Keep them in step."""
+    study = (ROOT / "docs" / "CASE_STUDY.md").read_text(encoding="utf-8")
+    folder = ROOT / "output" / "larkmoor"
+    memo = "\n".join([p.text for p in Document(folder / "09_Board_Memo.docx").paragraphs] +
+                     [" | ".join(c.text for c in r.cells) for t in Document(folder / "09_Board_Memo.docx").tables for r in t.rows])
+    audit = "\n".join(p.text for p in Document(folder / "06_AI_Audit_Report.docx").paragraphs)
+    loss = re.search(r"Average yearly loss from these AI risks: about (USD [\d.]+[mk]) after current controls", memo).group(1)
+    fix = re.search(r"FND-\d+ Isolation of agent tools[^|]*\|[^|]*\| (USD [\d.]+[mk])", memo).group(1)
+    assert f"average yearly loss from these AI risks at about {loss} after controls" in study
+    assert f"isolating the agent's tools is the single fix worth most, about {fix} a year" in study
+    req = re.search(r"Of (\d+) confirmed legal requirements, counted per system, the mapped controls are in place for (\d+), "
+                    r"partly in place for (\d+) and missing for (\d+)", audit).groups()
+    assert "Of {} confirmed legal requirements, counted per system, controls are in place for {}, partly in place for {} and missing for {}.".format(*req) in study
+    found = re.search(r"It raised (\d+) open findings, of which (\d+) are High or Critical", audit).groups()
+    assert "There are {} open findings, {} of them high.".format(*found) in study
+
+
 def test_risk_acceptances_need_an_approver_and_run_out(tmp_path):
     from engine import tracker
     a = run()
