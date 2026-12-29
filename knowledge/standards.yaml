@@ -29,6 +29,8 @@ watchlist:
 - {topic: India securities regulator AI guidelines, position: "Final guidelines announced as coming, not yet issued in December 2026.", affects: [INDIA], basis: secondary}
 - {topic: India general AI law, position: "None found. National guidelines from November 2025 are voluntary.", affects: [INDIA], basis: secondary}
 
+- {topic: Korea AI Basic Act fines, position: "The science ministry said it would not investigate or fine for at least a year from 22 January 2026, except in serious cases. No end date or extension had been announced in December 2026, so fines may start from 22 January 2027.", affects: [KR], basis: secondary}
+- {topic: Korea AI Basic Act changes, position: "A further amendment bill on AI training data was approved by the Cabinet in October 2026 and is not yet law. One summary reports a Decree amendment in force from August 2026; the official English Decree page still shows the January 2026 text.", affects: [KR], basis: secondary}
 not_covered:
 - EU Member State laws, including employment and works-council rules
 - EU product safety, medical device, machinery, Data Act and Cyber Resilience Act rules
@@ -40,4 +42,5 @@ not_covered:
 - The binding Central Bank of the UAE standards that its AI guidance refers to
 - UK Online Safety Act, financial rule detail, employment agencies, and Northern Ireland equality law
 - India's binding central bank directions, insurance regulator rules, consumer and state laws, and disability, transgender and caste protections
-- Countries other than the EU, the US, the UK, India and the UAE
+- South Korea's sector laws (privacy, credit, medical devices), its ministry guidelines on high-impact AI and labelling, and the Fair Labeling and Advertising Act
+- Countries other than the EU, the US, the UK, India, South Korea and the UAE

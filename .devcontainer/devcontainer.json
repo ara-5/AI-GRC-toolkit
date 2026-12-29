@@ -1,0 +1,16 @@
+{
+  // Try the toolkit in the browser: on GitHub choose Code, then Codespaces, then Create codespace.
+  // LibreOffice is left out to keep start-up quick; Excel calculates the workbook when you open it.
+  "name": "AI GRC toolkit",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "postCreateCommand": "pip install --user -r requirements.txt",
+  "postAttachCommand": "echo 'Ready. Try: python grc.py status   or   python grc.py serve   (opens the web page on port 8000)'",
+  "forwardPorts": [8000],
+  "portsAttributes": {"8000": {"label": "Toolkit web page", "onAutoForward": "openBrowser"}},
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "redhat.vscode-yaml"],
+      "settings": {"files.eol": "\n"}
+    }
+  }
+}

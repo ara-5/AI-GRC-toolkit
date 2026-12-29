@@ -15,6 +15,7 @@ company:
     nis2_entity: null
     hipaa_entity: false
     public_service: false
+    kr_domestic_rep: null         # Korean users of the chatbot are growing; the daily-user count is not yet known
 
 roles:
   executive_sponsor: Chief Operating Officer
@@ -37,7 +38,7 @@ systems:
     vendors: [VEN-001]
     model: Hosted large language model with document retrieval
     role: both
-    regions: [EU, US]
+    regions: [EU, US, KR]
     domain: none
     decision_role: none
     features: [generative, human_facing, public_chatbot, retrieval, generates_content]
@@ -169,6 +170,20 @@ controls:
 # Add real results here after you run the AI Security Test Plan. Nothing listed = "Not run".
 # Format:  SYS-001: {T01: {result: pass, date: 2027-01-20, evidence: link or file, notes: text}}
 security_tests_note: The results for SYS-001 are real, but come from a small local chatbot built as a stand-in. They are not a test of a production system.
+# Operating tests: does the control work in practice? One line per test of a sample. The latest test from the last
+# 12 months decides. Exceptions lower a control stated as implemented to partial. Minimum samples are in the 14_ISO42001 file.
+control_tests:
+  CTL-01:
+  - {period: 2026, tested_on: 2026-11-10, frequency: annual, sample: 1, exceptions: 0, tester: Head of Internal Audit, evidence: IA-01 policy approval and review record}
+  CTL-05:
+  - {period: 2026-Q4, tested_on: 2026-11-12, frequency: quarterly, sample: 1, exceptions: 0, tester: Enterprise Risk Manager, evidence: IA-05 one risk assessment re-performed}
+  CTL-11:
+  - {period: 2026-Q3, tested_on: 2026-08-20, frequency: quarterly, sample: 2, exceptions: 0, tester: Head of Internal Audit, evidence: IA-11a DLP rule review}
+  - {period: 2026-Q4, tested_on: 2026-11-18, frequency: quarterly, sample: 2, exceptions: 0, tester: Head of Internal Audit, evidence: IA-11b DLP rule review}
+  CTL-25:
+  - {period: 2026-Q4, tested_on: 2026-12-08, frequency: quarterly, sample: 3, exceptions: 1, tester: Head of Internal Audit, evidence: IA-25 three vendor files sampled,
+     note: "One vendor assessment had no security review"}
+
 # ISO 42001 clauses 4 to 10: the management system itself (knowledge/iso42001_clauses.yaml). Write clause numbers in quotes.
 management_system:
   "4.1": {status: implemented, evidence: EV-40 AI context paper, evidence_date: 2026-09-14}
@@ -200,5 +215,7 @@ security_tests:
 
 # Track remediation here. Finding numbers stay the same between builds.
 findings:
+  FND-27: {status: Risk accepted, approved_by: Chief Operating Officer, approved_on: 2026-11-20, expires: 2027-05-20,
+           note: "One model vendor for now; an exit plan is scheduled for Q2 2027"}
   FND-07: {status: In progress, note: DPIA draft with the Data Protection Officer}
   FND-19: {status: In progress, note: Candidate notice wording under legal review}

@@ -16,7 +16,8 @@ Nothing needs action today.
 - Brindle Lending: 27 evidence requests open, the next due 28 Jan 2027. See output/brindle-lending/13_Evidence_Requests.md
 - Fernhollow Stores: 2 questions would settle which laws apply. See the dashboard.
 - Fernhollow Stores: 26 evidence requests open, the next due 28 Jan 2027. See output/fernhollow-stores/13_Evidence_Requests.md
-- Larkmoor Systems: 3 questions would settle which laws apply. See the dashboard.
+- Larkmoor Systems: operating tests to redo: CTL-05 (sample too small, tested by its owner)
+- Larkmoor Systems: 4 questions would settle which laws apply. See the dashboard.
 - Larkmoor Systems: 4 evidence requests open, the next due 28 Jan 2027. See output/larkmoor/13_Evidence_Requests.md
 - Sablewing Finance: 2 questions would settle which laws apply. See the dashboard.
 - Sablewing Finance: 24 evidence requests open, the next due 28 Jan 2027. See output/sablewing-finance/13_Evidence_Requests.md

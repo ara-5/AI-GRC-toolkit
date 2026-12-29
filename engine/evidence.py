@@ -22,6 +22,7 @@ from datetime import date, datetime, timezone
 import requests
 import yaml
 
+from .ai_scan import match
 from .facts import ROOT
 
 EVIDENCE = ROOT / "evidence"
@@ -97,10 +98,8 @@ def ai_packages(sbom, catalogue):
             continue
         ecosystem, _, name = purl[4:].partition("/")
         name = name.split("@")[0].replace("%40", "@").lower()
-        for pattern, provider in (catalogue.get(ecosystem) or {}).items():
-            pattern = pattern.lower()
-            if name == pattern or (pattern.endswith("*") and name.startswith(pattern[:-1])):
-                found.add((name, provider))
+        if provider := match(ecosystem, name, catalogue):
+            found.add((name, provider))
     return sorted(found)
 
 

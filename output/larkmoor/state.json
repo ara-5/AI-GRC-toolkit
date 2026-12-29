@@ -371,6 +371,34 @@
    "2026-01-01",
    "Partly met",
    "Current"
+  ],
+  "KR-AIBA-31-NOTICE / SYS-001": [
+   "Tell users in advance that the product runs on AI",
+   "Applies",
+   "2026-01-22",
+   "Partly met",
+   "Current"
+  ],
+  "KR-AIBA-31-LABEL / SYS-001": [
+   "Mark generative AI output and clearly label realistic synthetic media",
+   "Applies",
+   "2026-01-22",
+   "Partly met",
+   "Current"
+  ],
+  "KR-AIBA-33-REVIEW / SYS-001": [
+   "Check in advance whether the AI is high-impact",
+   "Applies",
+   "2026-01-22",
+   "Partly met",
+   "Current"
+  ],
+  "KR-AIBA-36-REP / SYS-001": [
+   "Name a domestic representative in Korea",
+   "Needs confirmation",
+   "2026-01-22",
+   "Confirm scope first",
+   "Current"
   ]
  },
  "findings": {
@@ -497,7 +525,7 @@
   "FND-27": [
    "Vendor change and exit plan",
    "Medium",
-   "Open",
+   "Risk accepted",
    "2027-03-18"
   ],
   "FND-31": [
@@ -511,6 +539,12 @@
    "Medium",
    "Open",
    "2027-03-18"
+  ],
+  "FND-25": [
+   "AI vendor due diligence",
+   "Medium",
+   "Open",
+   "2027-03-29"
   ],
   "FND-08": [
    "Raising concerns about AI",
@@ -590,6 +624,22 @@
    "AI-generated content is not identified",
    "Medium"
   ],
+  "RSK-001-08": [
+   "Model vendor changes, fails or exits",
+   "Medium"
+  ],
+  "RSK-002-08": [
+   "Model vendor changes, fails or exits",
+   "Medium"
+  ],
+  "RSK-003-08": [
+   "Model vendor changes, fails or exits",
+   "Medium"
+  ],
+  "RSK-004-08": [
+   "Model vendor changes, fails or exits",
+   "Medium"
+  ],
   "RSK-001-02": [
    "Confidential or personal data leaks through AI",
    "Medium"
@@ -622,20 +672,8 @@
    "Affected people are not told or cannot contest",
    "Medium"
   ],
-  "RSK-001-08": [
-   "Model vendor changes, fails or exits",
-   "Medium"
-  ],
-  "RSK-002-08": [
-   "Model vendor changes, fails or exits",
-   "Medium"
-  ],
-  "RSK-003-08": [
-   "Model vendor changes, fails or exits",
-   "Medium"
-  ],
-  "RSK-004-08": [
-   "Model vendor changes, fails or exits",
+  "RSK-004-09": [
+   "Compromised model, library or plug-in",
    "Medium"
   ],
   "RSK-001-10": [
@@ -658,11 +696,19 @@
    "Performance drifts after release",
    "Medium"
   ],
+  "RSK-001-09": [
+   "Compromised model, library or plug-in",
+   "Low"
+  ],
+  "RSK-002-09": [
+   "Compromised model, library or plug-in",
+   "Low"
+  ],
   "RSK-002-19": [
    "No one is accountable for the system",
    "Low"
   ],
-  "RSK-004-09": [
+  "RSK-003-09": [
    "Compromised model, library or plug-in",
    "Low"
   ],
@@ -676,18 +722,6 @@
   ],
   "RSK-004-11": [
    "Performance drifts after release",
-   "Low"
-  ],
-  "RSK-001-09": [
-   "Compromised model, library or plug-in",
-   "Low"
-  ],
-  "RSK-002-09": [
-   "Compromised model, library or plug-in",
-   "Low"
-  ],
-  "RSK-003-09": [
-   "Compromised model, library or plug-in",
    "Low"
   ],
   "RSK-001-19": [
@@ -715,22 +749,22 @@
    "Low"
   ]
  },
- "key": "50f32b333a6206d344138f2917b75d8096734c8e456400d95cdaf02bd4663c60",
+ "key": "4ee4aea1e43735cb7c683bf8ca065b3f1da20f81bbb1bf099fbb9d8c1ea9718c",
  "files": {
-  "01_AI_Governance_Policy.docx": "a77ced7589b256378d49cb25e9b9bf805477f13639b244293d1605abf0759331",
-  "02_AI_GRC_Workbook.xlsx": "9fa9b0f62b97524af7104ba7bbcab7510ac848e23497be4c3b07a0c5b564a1ab",
-  "03_AI_Impact_Assessment_SYS-002.docx": "ca0cf5c34f46bd40023682c7e457d4d489120cd7c9ede574b09a83bc5216dcd6",
-  "03_AI_Impact_Assessment_SYS-004.docx": "8a93841a5fee6ddabc6cc2c66f211a7e25cc936f44b9e11062335a61fb853132",
-  "04_Third_Party_AI_Risk_Assessment.docx": "5dad8dfe1f675531d5b17da6d83a5cd613d57842812c0e47aa3bdce5b916e05c",
-  "05_AI_Incident_Response_Plan.docx": "7dac9e03da1eb62b5e9751975afda4ab250955b4286d84e75b5ca951a7069754",
-  "06_AI_Audit_Report.docx": "d57b3376fe9ba348097b36fad16ffd5c5e2d40658ad23d825efb07d39610dd65",
-  "07_AI_Security_Test_Plan.docx": "494f6401116cd3719829bdeeeac8552a9ac4a088cf09e6aeecdcc3015ce261a1",
-  "08_Agentic_AI_Standard.docx": "2a801635b1339a194bd82d51f491063b9092e0aa4d3e0dacfb6cfe5b84375b33",
-  "09_Board_Memo.docx": "546f017639e2c88a59588c8918a3a52acc826f063ebbf6365b8061a4da73b736",
-  "10_AI_Risk_Dashboard.html": "d363656b0baa3d204b5c376f1600f7c8dacdecdc0684d72a9c8db041386c03f4",
-  "11_AI_Deadlines.ics": "f1fc09a73495ca0dacb9ce9bd3395bc840c773d50f071f9390d0c21290484b2e",
-  "12_OSCAL_Assessment_Results.json": "b04d9f41aa260f98c1621e9fbe1631088cc79f578785599495ccf8df2d0d963c",
+  "01_AI_Governance_Policy.docx": "0c6a8110864755bf46790edfc2f950ee4a4386785b90770bf6a83e23c6d25f12",
+  "02_AI_GRC_Workbook.xlsx": "4e35de1276bd71e2462a36cac7a39106de30b88f8ce0134b98d6d734fe514355",
+  "03_AI_Impact_Assessment_SYS-002.docx": "b4ae1ae3f83fbfc604c3ad580c3276e1afec7b53bc68f3fafaffb8f92e81112d",
+  "03_AI_Impact_Assessment_SYS-004.docx": "fd4dfc9f19cba48a7967d98c71366a272f6c4f446611195628bf897c95b7d32d",
+  "04_Third_Party_AI_Risk_Assessment.docx": "e0c669a3dc4745ac4ddbcae17a0e73e6241f6e5e25269710048ca8593ece211d",
+  "05_AI_Incident_Response_Plan.docx": "aaad2056bee925450e68859627ceee74e000478e33d4493bddc38d38d9bbd5bb",
+  "06_AI_Audit_Report.docx": "f933bb3678b6cc26cac8c4f6ae04f0d32765cb2ccc7a1e188a70d8ec53b98858",
+  "07_AI_Security_Test_Plan.docx": "a7166224112779789b6af0f565f56b153273ef716876fa6c7db1e2d8d00bce5c",
+  "08_Agentic_AI_Standard.docx": "cc7fbf1e9cf5afa2aca006c77b467b6b8d1f6dcfe7c2940f613cbcca659d7af2",
+  "09_Board_Memo.docx": "a51a1fcf1e65a8acb9a94b4753fe4221d17b172f2531a4d9ae390aebe329d0ab",
+  "10_AI_Risk_Dashboard.html": "e4ea4a345402b0249f77f29fce875da137c2e40d174bfe8097a22122ca8e9c0d",
+  "11_AI_Deadlines.ics": "33b244d79a38a5d4aa2fe46ffc706f5b9cc333fef5e3b3a2e24e22bc093ffe30",
+  "12_OSCAL_Assessment_Results.json": "82771b3c794f31a1d1b5b29e30705ff7e73b0a7cef614063c0b87081b0ddaf2b",
   "13_Evidence_Requests.md": "75daf3a32d70c0ebb700831002e3ca9329184040c1eca4371ba6f75d5ff6628c",
-  "14_ISO42001_Readiness_and_Audit_Plan.docx": "2be2c2fb5d3929afc181ced08a59184cc26b7c3371dfe1b3449887fe3f7acf29"
+  "14_ISO42001_Readiness_and_Audit_Plan.docx": "65c81fc03123a875b235f4f1c676ce358e31d0716aa0dae7a64bfb9b931b0656"
  }
 }

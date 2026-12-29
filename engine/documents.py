@@ -239,7 +239,8 @@ def impact_assessment(a, s, path):
     d.h1("3. Why this assessment is needed")
     names = {"EU-GDPR-35": "GDPR data protection impact assessment", "EU-AIA-27": "EU AI Act fundamental rights impact assessment", "CA-RISK": "California privacy risk assessment",
              "AE-PDPL-DPIA": "UAE data protection impact assessment", "DIFC-DPIA": "DIFC data protection impact assessment", "ADGM-DPIA": "ADGM data protection impact assessment",
-             "UK-GDPR-35": "UK data protection impact assessment", "IN-DPDP-SDF": "India data protection impact assessment (Significant Data Fiduciaries)"}
+             "UK-GDPR-35": "UK data protection impact assessment", "IN-DPDP-SDF": "India data protection impact assessment (Significant Data Fiduciaries)",
+             "KR-AIBA-35-IA": "Korea AI Basic Act fundamental rights impact assessment"}
     triggers = [[names[o["id"]], o["result"], f"{o['applies_from']:%d %b %Y}"] for o in duties if o["id"] in names]
     if triggers:
         d.table(["Assessment", "Result", "Applies from"], triggers, [56, 24, 20])
@@ -392,6 +393,19 @@ def audit_report(a, path):
         if lowered:
             d.p("Stated as implemented but contradicted by a failed check, so counted as partial: " + ", ".join(f"{c['id']} {c['title']}" for c in lowered) + ".")
         d.table(["Check", "Control", "Result", "Observed"], [[f"{x['id']} {x['title']}", x["control"], {"pass": "Pass", "fail": "Fail"}.get(x["result"], "Not readable"), x["observed"]] for x in checks], [32, 11, 11, 46], 8.5)
+    ops = [c for c in active if c.get("operation")]
+    if ops:
+        result = Counter(c["operation"]["result"] for c in ops)
+        d.p(f"Operating effectiveness: {plural(len(ops), 'control')} tested by sampling. {result['Operating effectively']} worked as designed, "
+            f"{result['Exceptions found']} had exceptions, {result['Sample too small']} had too small a sample and {result['Last test over 12 months old']} "
+            f"had no test in the last 12 months. The other {len(active) - len(ops)} controls in scope have not been tested in operation, so their results "
+            "rest on design and evidence only.")
+        d.table(["Control", "Latest test", "Sample", "Exceptions", "Result", "Tester independent"],
+                [[f"{c['id']} {c['title']}", f"{c['operation']['latest']['tested_on']:%d %b %Y}" if c["operation"]["latest"] else "None in 12 months",
+                  c["operation"]["latest"]["sample"] if c["operation"]["latest"] else "", c["operation"]["latest"]["exceptions"] if c["operation"]["latest"] else "",
+                  c["operation"]["result"], "Yes" if c["operation"]["independent"] else "No: tested by the owner"] for c in ops], [34, 14, 9, 11, 18, 14], 8.5)
+    else:
+        d.p(f"Operating effectiveness: none of the {len(active)} controls in scope has been tested by sampling, so results rest on design and evidence only.")
     run = [t for t in a["tests"] if t["result"] != "not_run"]
     d.p(f"Security testing: {len(run)} of {len(a['tests'])} planned tests have recorded results." + (f" {sum(t['result'] == 'fail' for t in run)} failed." if run else " No conclusion can be drawn on resistance to attack until they are run."))
     d.h1("5. Critical and High findings")
@@ -408,6 +422,15 @@ def audit_report(a, path):
         d.table(["ID", "Finding", "Severity", "Action", "Owner", "Due"], [[f["id"], f["title"], f["severity"], f["action"], f["owner"], f["due"]] for f in rest], [11, 24, 12, 36, 20, 14], 8.5)
     else:
         d.p("None.")
+    if a["acceptances"]:
+        d.h2("Accepted risks")
+        d.p("Findings management chose to accept, with an end date. An expired acceptance reopens the finding.")
+        d.table(["ID", "Finding", "Severity", "Approved by", "Until", "State"],
+                [[x["finding"], x["title"], x["severity"], x["by"], x["expires"], "Expired: open again" if x["expired"] else "Active"] for x in a["acceptances"]],
+                [11, 30, 12, 21, 14, 12], 8.5)
+        flagged = [x for x in a["acceptances"] if x["check"]]
+        if flagged:
+            d.p("To review: " + "; ".join(f"{x['finding']}: {x['check']}" for x in flagged) + ".")
     if a["questions"]:
         d.h1("7. Scope questions to resolve")
         d.p("These facts decide whether more laws apply:")

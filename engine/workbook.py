@@ -18,7 +18,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 from . import money
 from .evidence import MAX_AGE_DAYS
-from .assess import DUE_DAYS, EVIDENCE_LIFE_DAYS, MAX_REDUCTION, REQUEST_DAYS, SEVERITIES, STALE_DAYS, STATUS_LABEL
+from .assess import DUE_DAYS, EVIDENCE_LIFE_DAYS, MIN_SAMPLE, MAX_REDUCTION, REQUEST_DAYS, SEVERITIES, STALE_DAYS, STATUS_LABEL
 from .facts import FINDING_STATUS
 
 FONT = "Arial"
@@ -156,13 +156,14 @@ def build_workbook(a, path):
              f'=IF(E{r}="No",0,IF(F{r}="Implemented",IF(TRIM(G{r})<>"",IF(OR(S{r}="",S{r}+{EVIDENCE_LIFE_DAYS}>Settings!$B$5),1,0.5),0.5),IF(F{r}="Partial",0.5,0)))',
              c["objective"], c["test"],
              ", ".join(c["nist"]), ", ".join(c["iso42001"]), ", ".join(c["iso27001"]), ", ".join(c["soc2"]), ", ".join(c["owasp"]), ", ".join(sorted(laws.get(c["id"], []))),
-             (c["check_note"] + ". " if c["check_note"] else "") + c["auto_ref"], c["evidence_date"], f'=IF(S{r}="","No date",S{r}+{EVIDENCE_LIFE_DAYS})']
+             (c["check_note"] + ". " if c["check_note"] else "") + c["auto_ref"], c["evidence_date"], f'=IF(S{r}="","No date",S{r}+{EVIDENCE_LIFE_DAYS})',
+             c["operation"]["result"] if c.get("operation") else "Not tested"]
             for r, c in enumerate(a["controls"], FIRST)]
     ws, last_ctl = _sheet(wb, "Controls", tag + "One control, many frameworks. Implemented counts in full only when evidence is recorded.",
                           ["Control ID", "Control", "Domain", "Owner", "Applies", "Status", "Evidence", "Last tested", "Score", "Objective", "How to test",
                            "NIST AI RMF 1.0", "ISO 42001 Annex A", "ISO 27001 Annex A", "SOC 2 TSC", "OWASP LLM / Agentic", "Applicable laws", "Automated checks (not counted in the score)",
-                           "Evidence date", "Evidence counts until"],
-                          [10, 28, 14, 22, 8, 15, 32, 12, 8, 36, 36, 24, 20, 18, 18, 22, 32, 34, 12, 12], rows,
+                           "Evidence date", "Evidence counts until", "Operating test"],
+                          [10, 28, 14, 22, 8, 15, 32, 12, 8, 36, 36, 24, 20, 18, 18, 22, 32, 34, 12, 12, 18], rows,
                           inputs=["Status", "Evidence", "Last tested", "Evidence date"], colour=["Status"])
     for r in range(FIRST, last_ctl + 1):
         ws.cell(r, 9).number_format = "0%"
@@ -271,6 +272,28 @@ def build_workbook(a, path):
     for r in range(FIRST, last_m + 1):
         ws.cell(r, 7).number_format = "0%"
         ws.cell(r, 8).number_format = ws.cell(r, 9).number_format = "#,##0"
+
+    # Control testing: samples of each control's operation over time
+    tested = [(c, e) for c in a["controls"] if c.get("operation") for e in c["operation"]["tests"]]
+    ws, last_t = _sheet(wb, "Control Testing", tag + "Tests of whether controls work in practice, from samples. The latest test from the last 12 months "
+                        "decides each control's result; exceptions lower a control stated as implemented to partial.",
+                        ["Control ID", "Control", "Period", "Tested on", "Frequency", "Sample", "Minimum sample", "Exceptions", "Exception rate",
+                         "Tester", "Independent of the owner", "Evidence", "Note", "Control result"],
+                        [10, 28, 10, 12, 12, 8, 9, 10, 10, 22, 11, 34, 34, 20],
+                        [[c["id"], c["title"], str(e["period"]), e["tested_on"], e["frequency"].replace("_", " "), e["sample"], MIN_SAMPLE[e["frequency"]],
+                          e["exceptions"], f"=H{r}/F{r}", e["tester"], "No" if e["tester"].strip().lower() == c["owner"].strip().lower() else "Yes",
+                          e["evidence"], e.get("note", ""), c["operation"]["result"]] for r, (c, e) in enumerate(tested, FIRST)])
+    for r in range(FIRST, last_t + 1):
+        ws.cell(r, 9).number_format = "0%"
+
+    # Risk acceptances: decisions to live with a finding, each with an approver and an end date
+    ws, last_ra = _sheet(wb, "Risk Acceptances", tag + "Findings management chose to accept. Each needs an approver, a reason and an end date at most 12 months on; "
+                         "when it passes, the finding opens again.",
+                         ["Finding ID", "Finding", "Severity", "Approved by", "Approved on", "Expires", "Days left", "State", "Reason", "Check"],
+                         [10, 30, 10, 24, 12, 12, 9, 10, 50, 40],
+                         [[x["finding"], x["title"], x["severity"], x["by"], x["on"], x["expires"], f"=F{r}-Settings!$B$5",
+                           f'=IF(F{r}<Settings!$B$5,"Expired","Active")', x["reason"], x["check"] or "None"]
+                          for r, x in enumerate(a["acceptances"], FIRST)], colour=["Severity"])
 
     # Evidence requests: what each owner is asked to send
     ws, last_q = _sheet(wb, "Evidence Requests", tag + f"What each owner is asked to send. Evidence counts for {EVIDENCE_LIFE_DAYS} days from its date; "

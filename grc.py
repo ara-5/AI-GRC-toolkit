@@ -14,6 +14,7 @@
     python grc.py requests [company] [--owner "title"]   list the evidence each owner is asked to send
     python grc.py answer <company> <questions.csv|.xlsx>  draft answers to a customer AI questionnaire
     python grc.py clean-examples [--yes]  remove the fictional example companies, to start your own copy
+    python grc.py serve [--port 8000]    open a simple page in your browser that does the common jobs (no command line needed)
 """
 import argparse
 import hashlib
@@ -33,6 +34,7 @@ from engine import oscal, tracker
 from engine import trend as trends
 from engine import triage
 from engine import watch as watcher
+from engine import web
 from engine.assess import assess, open_findings
 from engine.dashboard import build_dashboard
 from engine.deadlines import build_calendar
@@ -302,11 +304,7 @@ def cmd_checked(args, knowledge, today):
 
 def cmd_requests(args, knowledge, today):
     for path in company_files(args.company):
-        folder = OUTPUT / path.stem
-        company = load_company(path, knowledge)
-        a = assess(company, knowledge, today, (), collector.latest(path.stem, today) if company.get("evidence_sources") else None,
-                   tracker.load(folder / "tracker.json"))
-        print(evidence_requests.render(a, args.owner))
+        print(evidence_requests.render(assessed(path, knowledge, today), args.owner))
     return 0
 
 
@@ -318,10 +316,7 @@ def cmd_answer(args, knowledge, today):
     target = Path(args.out) if args.out else source.with_name(f"{source.stem}_answered_{path.stem}.xlsx")
     if target.resolve() == source.resolve():
         sys.exit("The answers must go to a new file, so the original stays as it was.")
-    company = load_company(path, knowledge)
-    a = assess(company, knowledge, today, (), collector.latest(path.stem, today) if company.get("evidence_sources") else None,
-               tracker.load(OUTPUT / path.stem / "tracker.json"))
-    counts = questionnaire.write(a, source, target)
+    counts = questionnaire.write(assessed(path, knowledge, today), source, target)
     print(f"Wrote {target}: {sum(counts.values())} draft answers ({counts['High']} high, {counts['Medium']} medium and {counts['Low']} low confidence). "
           "Read every answer before sending it.")
     return 0
@@ -343,6 +338,23 @@ def cmd_clean_examples(args, knowledge, today):
     for p in doomed:
         shutil.rmtree(p) if p.is_dir() else p.unlink()
     print(f"Removed {len(doomed)} {'item' if len(doomed) == 1 else 'items'}. Next: python grc.py new \"Your Company\"")
+    return 0
+
+
+def assessed(path, knowledge, today):
+    """The current assessment of one company, without writing any files."""
+    company = load_company(path, knowledge)
+    return assess(company, knowledge, today, (), collector.latest(path.stem, today) if company.get("evidence_sources") else None,
+                  tracker.load(OUTPUT / path.stem / "tracker.json"))
+
+
+def cmd_serve(args, knowledge, today):
+    fixed = args.as_of != date.today()
+    day = (lambda: args.as_of) if fixed else date.today      # a page left open overnight moves to the new day
+    tk = web.Toolkit(knowledge, COMPANIES, OUTPUT, build=lambda p: build(p, load_knowledge(), day()),
+                     assess=lambda p: assessed(p, load_knowledge(), day()),
+                     status=lambda: health.render(health.collect(knowledge, day(), company_files(), OUTPUT), day()), today=day)
+    web.serve(tk, args.host, args.port)
     return 0
 
 
@@ -382,6 +394,9 @@ def main():
     ans.add_argument("company")
     ans.add_argument("file")
     ans.add_argument("--out", help="where to write the answers (default: next to the questionnaire)")
+    srv = sub.add_parser("serve", help="open a simple page in your browser for the common jobs")
+    srv.add_argument("--port", type=int, default=8000)
+    srv.add_argument("--host", default="127.0.0.1", help="leave as 127.0.0.1 unless you know you need another computer to reach it")
     asks = sub.add_parser("requests", help="list the evidence each owner is asked to send")
     asks.add_argument("company", nargs="?")
     asks.add_argument("--owner", help="only this owner (part of the job title is enough)")

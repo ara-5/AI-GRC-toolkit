@@ -45,6 +45,20 @@ def collect(knowledge, today, paths, output):
         ev = collector.latest(path.stem, today) if company.get("evidence_sources") else None
         a = assess(company, knowledge, today, queue, ev, tracker.load(output / path.stem / "tracker.json"))
         found = open_findings(a)
+        for x in a["acceptances"]:
+            if x["expired"]:
+                now.append(f"{name}: the risk acceptance for {x['finding']} {x['title']} ended on {x['expires']:%d %b %Y}, so the finding is open again. "
+                           f"Renew it with a new approval and end date, or fix it.")
+            elif x["expires"] <= today + timedelta(days=SOON):
+                soon.append(f"{name}: the risk acceptance for {x['finding']} {x['title']} ends on {x['expires']:%d %b %Y} (approved by {x['by']})")
+            if x["check"] and not x["expired"]:
+                routine.append(f"{name}: {x['finding']}: {x['check']}")
+        ops = [c for c in a["controls"] if c["applies"] and c.get("operation")]
+        weak = [c for c in ops if c["operation"]["result"] in ("Sample too small", "Last test over 12 months old") or not c["operation"]["independent"]]
+        if weak:
+            routine.append(f"{name}: operating tests to redo: " + "; ".join(
+                f"{c['id']} ({c['operation']['result'].lower() if c['operation']['result'] != 'Exceptions found' else 'exceptions found'}"
+                + ("" if c["operation"]["independent"] else ", tested by its owner") + ")" for c in weak))
         late = [f for f in found if f["overdue"]]
         if late:
             now.append(f"{name}: {plural(len(late), 'overdue finding')}: " + "; ".join(f"{f['id']} {f['title']} (due {f['due']:%d %b}, {f['owner']})" for f in late))

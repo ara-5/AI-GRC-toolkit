@@ -1136,3 +1136,108 @@
   last_verified: 2026-12-18
   watch: [in-labour]
   note: The government announced that the Code took effect on 21 November 2025. Disability, transgender and caste protections sit in other laws that are not covered here.
+
+- id: KR-AIBA-31-NOTICE
+  instrument: South Korea AI Basic Act
+  citation: "Art. 31(1); Decree Art. 23(1) and (4)"
+  jurisdiction: South Korea
+  title: "Tell users in advance that the product runs on AI"
+  summary: "Before providing a product or service that uses generative AI or high-impact AI, tell users that it runs on AI. The notice can go in the terms, contract or manual, on the screen, or be posted where the service is provided. It is not needed where the use of AI is obvious from the product's name, interface or output, or where the AI is used only for the company's own internal work."
+  when: korea and (generative or kr_high_impact)
+  applies_from: 2026-01-22
+  controls: [CTL-19]
+  source: https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=73499&lang=ENG
+  basis: official
+  last_verified: 2026-12-29
+  watch: [kr-ai-act, kr-ai-decree]
+  note: "Failing to give this notice can bring a fine of up to 30 million won. The ministry said it would not investigate or fine for at least a year from 22 January 2026, except in serious cases such as loss of life; no end date had been announced in December 2026. The official English translation has no legal effect; the Korean text governs."
+
+- id: KR-AIBA-31-LABEL
+  instrument: South Korea AI Basic Act
+  citation: "Art. 31(2) and (3); Decree Art. 23(2) to (4)"
+  jurisdiction: South Korea
+  title: "Mark generative AI output and clearly label realistic synthetic media"
+  summary: "Show that output was made by generative AI, either in a way people can perceive or in a machine-readable form that is also stated at least once in text, voice or similar. Synthetic sound, images or video that are hard to tell from real ones must be notified or labelled so users can readily recognise them, taking account of the users' age and circumstances. Artistic or creative works may be labelled in a way that does not spoil them."
+  when: korea and generative
+  applies_from: 2026-01-22
+  controls: [CTL-20, CTL-19]
+  source: https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=73499&lang=ENG
+  basis: official
+  last_verified: 2026-12-29
+  watch: [kr-ai-act, kr-ai-decree]
+  note: "There is no direct fine. The ministry can investigate and order a correction, and ignoring the order can bring a fine of up to 30 million won. The same internal-use and obvious-use exceptions apply."
+
+- id: KR-AIBA-32-SAFETY
+  instrument: South Korea AI Basic Act
+  citation: "Art. 32; Decree Art. 24"
+  jurisdiction: South Korea
+  title: "Risk management for the most powerful models"
+  summary: "For an AI system trained with at least 10^26 floating-point operations that also uses the most advanced technology and could have a wide and serious effect on life, safety or fundamental rights: identify, assess and reduce risks across its life cycle, run a system that monitors and responds to safety incidents, and send the results to the Minister of Science and ICT."
+  when: korea and gpai_provider and is_provider
+  applies_from: 2026-01-22
+  controls: [CTL-05, CTL-14, CTL-22, CTL-23]
+  source: https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=73696&lang=ENG
+  basis: official
+  last_verified: 2026-12-29
+  watch: [kr-ai-act, kr-ai-decree]
+  note: "Few models reach the threshold. The official English page shows the exponent garbled; legal summaries give 10^26."
+
+- id: KR-AIBA-33-REVIEW
+  instrument: South Korea AI Basic Act
+  citation: "Art. 2(4) and 33; Decree Art. 25"
+  jurisdiction: South Korea
+  title: "Check in advance whether the AI is high-impact"
+  summary: "Before providing AI, or a product or service that uses it, review whether it is high-impact AI. That means AI used in a listed area and likely to have a significant effect on life, physical safety or fundamental rights. The areas are energy supply, drinking water, health care, medical devices, nuclear safety, biometric analysis in criminal investigations, judgments with a significant effect on people's rights such as hiring and loan screening, transport systems, decisions by public bodies about citizens, and school assessments. The Minister of Science and ICT can be asked to confirm, and replies within 30 days."
+  when: korea
+  applies_from: 2026-01-22
+  controls: [CTL-02, CTL-06]
+  source: https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=73499&lang=ENG
+  basis: official
+  last_verified: 2026-12-29
+  watch: [kr-ai-act, kr-ai-decree]
+  note: "The reports make a first guess from each system's use and leave it open where the listed areas are narrower than the use. Record the company's own answer as kr_high_impact on the system."
+
+- id: KR-AIBA-34-HIGH
+  instrument: South Korea AI Basic Act
+  citation: "Art. 34; Decree Art. 27"
+  jurisdiction: South Korea
+  title: "Safety and trust measures for high-impact AI"
+  summary: "Run risk management measures; explain, as far as technically feasible, the AI's final results, the main criteria behind them and an overview of the training data; protect users; keep people managing and overseeing the AI; and keep the supporting documents for 5 years. Post the main points of these measures, with the name and contact details of the person overseeing the AI, at the office or on the website. Trade secrets can be left out."
+  when: korea and kr_high_impact
+  applies_from: 2026-01-22
+  controls: [CTL-05, CTL-13, CTL-17, CTL-19, CTL-21, CTL-24]
+  source: https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=73696&lang=ENG
+  basis: official
+  last_verified: 2026-12-29
+  watch: [kr-ai-act, kr-ai-decree]
+  note: "A company using a high-impact system from a developer that has already taken the risk, explanation and user protection measures is treated as having taken them too, unless it significantly changes the system's purpose or use. It can ask the developer for the information it needs."
+
+- id: KR-AIBA-35-IA
+  instrument: South Korea AI Basic Act
+  citation: "Art. 35; Decree Art. 28"
+  jurisdiction: South Korea
+  title: "Try to assess the effect on fundamental rights first"
+  summary: "Before providing a product or service that uses high-impact AI, make an effort to assess its effect on people's fundamental rights: who could be affected and which rights, the social and economic effects, how the AI is used, the measures and methods behind the results, how risks are prevented, reduced and put right, and a plan for any improvements needed. Take account of groups that are vulnerable to AI. The company can do it itself or use a third party. Public bodies give preference to products that have been assessed."
+  when: korea and kr_high_impact
+  applies_from: 2026-01-22
+  controls: [CTL-07]
+  source: https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=73499&lang=ENG
+  basis: official
+  last_verified: 2026-12-29
+  watch: [kr-ai-act, kr-ai-decree]
+  note: "This is a duty to make an effort, with no fine. The sentence on groups vulnerable to AI was added by the January 2026 amendment and applies from July 2026."
+
+- id: KR-AIBA-36-REP
+  instrument: South Korea AI Basic Act
+  citation: "Art. 36; Decree Art. 29"
+  jurisdiction: South Korea
+  title: "Name a domestic representative in Korea"
+  summary: "A company with no address or office in Korea must name a representative based in Korea, in writing, and report it to the Minister of Science and ICT, if it had revenue of at least 1 trillion won or AI service revenue of at least 10 billion won in the previous year, averaged 1 million daily users in Korea over the last three months of that year, or was fined for ignoring a correction order. The company answers for what its representative does."
+  when: korea and kr_domestic_rep
+  applies_from: 2026-01-22
+  controls: [CTL-03]
+  source: https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=73696&lang=ENG
+  basis: official
+  last_verified: 2026-12-29
+  watch: [kr-ai-act, kr-ai-decree]
+  note: "Failing to name one can bring a fine of up to 30 million won. The ministry said it would not investigate or fine for at least a year from 22 January 2026, except in serious cases such as loss of life; no end date had been announced in December 2026."
