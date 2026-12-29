@@ -131,7 +131,7 @@ You need Python 3.11 or later. LibreOffice is optional: without it, Excel calcul
     python grc.py check company-name
     python grc.py build company-name
 
-Starting your own copy? Put it in a private repository of your own, then run `python grc.py clean-examples --yes` to remove the five fictional companies. It lists what it will remove first, and never touches a company file marked `fictional: false`.
+Starting your own copy? On GitHub, choose **Use this template**, then **Create a new repository**, and set it to **Private**. Clone your copy, then run `python grc.py clean-examples --yes` to remove the five fictional companies. It lists what it will remove first, and never touches a company file marked `fictional: false`. A template copy does not bring over secrets or the rules on `main`, so add your own, as for a fork.
 
 To check code-related controls against a real repository, list it under `evidence_sources` in the company file, sign in with `gh auth login` or set `GRC_EVIDENCE_TOKEN`, and run `python grc.py evidence company-name`.
 
