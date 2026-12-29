@@ -2,7 +2,7 @@
 
 Describe a company and its AI systems in one file. The toolkit works out which EU, US, UK, Indian, South Korean and UAE rules apply, scores risks and controls, and writes a full set of governance documents in Word and Excel. It reads control evidence straight from a real GitHub repository, watches official sources for rule changes, tracks every finding until it closes, and gives you one weekly list of what needs a person.
 
-**[Watch the three-minute video](https://ara-5.github.io/AI-GRC-toolkit/video.html)** · **[Read the one-page case study](docs/CASE_STUDY.md)** · **[Open the live dashboards](https://ara-5.github.io/AI-GRC-toolkit/)** · **[See the skills map](docs/SKILLS_MAP.md)** · **[Try it in your browser](https://codespaces.new/ara-5/AI-GRC-toolkit)**
+**[Watch the three-minute video](https://ara-5.github.io/AI-GRC-toolkit/video.html)** · **[Read the one-page case study](docs/CASE_STUDY.md)** · **[Open the live dashboards](https://ara-5.github.io/AI-GRC-toolkit/)** · **[See the skills map](docs/SKILLS_MAP.md)** · **[Using it at work](docs/USING_AT_WORK.md)** · **[Try it in your browser](https://codespaces.new/ara-5/AI-GRC-toolkit)**
 
 [![Play the three-minute video](docs/images/video.jpg)](https://ara-5.github.io/AI-GRC-toolkit/video.html)
 
@@ -139,6 +139,8 @@ To check code-related controls against a real repository, list it under `evidenc
 
 The documents appear in `output/company-name/`. **Keep real company data in a private repository.**
 
+Using it at a job? [Using it at work](docs/USING_AT_WORK.md) is a checklist of what stays with you: approvals and a private copy before you start, interviews and evidence for each company, and the weekly, monthly, quarterly and yearly jobs the tool cannot do.
+
 Choose `UK`, `INDIA` or `KR` (South Korea) for systems used there. For the UAE, choose the region by legal system: `UAE` for the mainland and ordinary free zones, `UAE-DIFC` or `UAE-ADGM` when the company or the processing is in that zone. The three have different data protection laws.
 
 Use `null` for company facts you do not know. Reports then show "Needs confirmation" instead of guessing.
@@ -261,7 +263,7 @@ flowchart TD
 | `testlab/` | A local chatbot, the runner that attacks it for security tests T01 to T08, and the blind human check of the results |
 | `output/` | Generated documents, one folder per company |
 | `site/` | Landing page and video for the live examples. Only the five fictional companies are published |
-| `docs/` | The case study, the [skills map](docs/SKILLS_MAP.md), and the screenshots on this page, taken on 18 December 2026 |
+| `docs/` | The case study, the [skills map](docs/SKILLS_MAP.md), the [work checklist](docs/USING_AT_WORK.md), and the screenshots on this page, taken on 18 December 2026 |
 | `tests/` | Run with `python -m pytest tests -q` |
 
 Each record links to the next: system, rule, control, risk, finding. One control maps to NIST AI RMF 1.0, ISO 42001, ISO 27001, SOC 2 and OWASP.
