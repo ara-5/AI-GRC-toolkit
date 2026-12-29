@@ -25,6 +25,10 @@ def _day(text):
         return None
 
 
+def plural(n, word):
+    return f"{n} {word}" + ("" if n == 1 else "s")
+
+
 def collect(knowledge, today, paths, output):
     """Return {"now": [...], "soon": [...], "routine": [...], "health": [...]} of plain sentences."""
     now, soon, routine, health = [], [], [], []
@@ -32,7 +36,7 @@ def collect(knowledge, today, paths, output):
     queue = watcher.load_queue()
     if queue:
         drafts = sum(bool(i.get("triage")) for i in queue)
-        now.append(f"{len(queue)} rule change(s) to review: " + ", ".join(f"{i['name']} (since {i['detected']})" for i in queue)
+        now.append(f"{plural(len(queue), 'rule change')} to review: " + ", ".join(f"{i['name']} (since {i['detected']})" for i in queue)
                    + (f". {drafts} have a drafted first read." if drafts else ".") + " Run `python grc.py review`.")
 
     for path in paths:
@@ -43,7 +47,7 @@ def collect(knowledge, today, paths, output):
         found = open_findings(a)
         late = [f for f in found if f["overdue"]]
         if late:
-            now.append(f"{name}: {len(late)} overdue finding(s): " + "; ".join(f"{f['id']} {f['title']} (due {f['due']:%d %b}, {f['owner']})" for f in late))
+            now.append(f"{name}: {plural(len(late), 'overdue finding')}: " + "; ".join(f"{f['id']} {f['title']} (due {f['due']:%d %b}, {f['owner']})" for f in late))
         due = [f for f in found if not f["overdue"] and f["due"] <= today + timedelta(days=SOON)]
         if due:
             soon.append(f"{name}: due within {SOON} days: " + "; ".join(f"{f['id']} {f['title']} ({f['due']:%d %b}, {f['owner']})" for f in due))
@@ -51,10 +55,19 @@ def collect(knowledge, today, paths, output):
         if starts:
             soon.append(f"{name}: requirements starting within {SOON * 2} days: " + "; ".join(f"{t} {i} ({d:%d %b %Y})" for d, i, t in starts))
         if a["questions"]:
-            routine.append(f"{name}: {len(a['questions'])} question(s) would settle which laws apply. See the dashboard.")
+            n = len(a["questions"])
+            routine.append(f"{name}: {plural(n, 'question')} would settle which laws apply. See the dashboard.")
+        asks = a["requests"]
+        late = [r for r in asks if r["overdue"]]
+        if late:
+            now.append(f"{name}: {plural(len(late), 'evidence request')} overdue, from {', '.join(sorted({r['owner'] for r in late}))}. "
+                       f"Run: python grc.py requests {path.stem}")
+        if len(asks) > len(late):
+            routine.append(f"{name}: {plural(len(asks) - len(late), 'evidence request')} open, the next due "
+                           f"{min(r['due'] for r in asks if not r['overdue']):%d %b %Y}. See output/{path.stem}/13_Evidence_Requests.md")
         stale = sorted({o["id"] for o in a["obligations"] if o["review"] == "Re-check due"})
         if stale:
-            routine.append(f"{name}: {len(stale)} rule(s) not re-checked for over 90 days: {', '.join(stale)}")
+            routine.append(f"{name}: {plural(len(stale), 'rule')} not re-checked for over 90 days: {', '.join(stale)}")
 
         if company.get("evidence_sources"):
             if not ev:
@@ -68,7 +81,7 @@ def collect(knowledge, today, paths, output):
                     soon.append(f"{name}: automated evidence goes stale on {expires:%d %b %Y}.")
                 if unread:
                     now.append(f"{name}: the last evidence collection could not read {', '.join(unread)}. Check the token's permissions.")
-                health.append(f"{name}: evidence collected {ev['collected'][:10]} ({ev['age']} days ago), "
+                health.append(f"{name}: evidence collected {ev['collected'][:10]} ({plural(ev['age'], 'day')} ago), "
                               f"{sum(c['result'] == 'pass' for c in ev['checks'])} of {len(ev['checks'])} checks passed. File: {ev['file']}")
                 for s in ev["sources"]:
                     end = _day(s.get("token_expires") or "")

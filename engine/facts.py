@@ -5,6 +5,7 @@ missing fact shows up as "Needs confirmation" instead of quietly becoming "no".
 """
 import ast
 import re
+from datetime import date
 from pathlib import Path
 
 import yaml
@@ -100,7 +101,7 @@ def read_yaml(path):
 
 def load_knowledge(folder=KNOWLEDGE):
     names = ["obligations", "controls", "risks", "reporting_clocks", "standards", "iso42001_annex_a",
-             "vendor_questions", "security_tests", "sources", "impacts", "evidence_checks", "soc2_tsc", "ai_packages"]
+             "vendor_questions", "security_tests", "sources", "impacts", "evidence_checks", "soc2_tsc", "ai_packages", "iso42001_clauses", "fair", "questionnaire"]
     return {n: read_yaml(Path(folder) / f"{n}.yaml") for n in names}
 
 
@@ -195,6 +196,28 @@ def validate(data, knowledge):
     for cid, c in (data.get("controls") or {}).items():
         need(cid in control_ids, f"controls.{cid} does not exist")
         one_of((c or {}).get("status"), CONTROL_STATUS, f"controls.{cid} status")
+        for key in set(c or {}) - {"status", "evidence", "evidence_date", "tested", "owner"}:
+            problems.append(f"controls.{cid}: '{key}' is not a known field. If it is part of the evidence text, put the text in quotes")
+        for key in ("evidence_date", "tested"):
+            value = (c or {}).get(key)
+            need(value is None or isinstance(value, date), f"controls.{cid} {key} must be a date like 2027-01-15")
+    clause_ids = {c["ref"] for c in knowledge["iso42001_clauses"]}
+    for ref, c in (data.get("management_system") or {}).items():
+        need(str(ref) in clause_ids, f"management_system.{ref} is not an ISO 42001 clause in knowledge/iso42001_clauses.yaml. Write it in quotes, like \"9.2\"")
+        one_of((c or {}).get("status"), [s for s in CONTROL_STATUS], f"management_system.{ref} status")
+        need((c or {}).get("evidence_date") is None or isinstance(c["evidence_date"], date), f"management_system.{ref} evidence_date must be a date like 2027-01-15")
+        for key in set(c or {}) - {"status", "evidence", "evidence_date", "owner"}:
+            problems.append(f"management_system.{ref}: '{key}' is not a known field. If it is part of the evidence text, put the text in quotes")
+    q = data.get("quantification") or {}
+    for key in set(q) - {"currency", "size_factor", "events_per_year", "loss_per_event"}:
+        problems.append(f"quantification: '{key}' is not a known field")
+    need(q.get("size_factor") is None or isinstance(q["size_factor"], (int, float)) and q["size_factor"] > 0, "quantification.size_factor must be a number above 0")
+    for key in ("events_per_year", "loss_per_event"):
+        bands = q.get(key)
+        if bands is not None:
+            need(isinstance(bands, dict) and sorted(map(int, bands)) == [1, 2, 3, 4, 5] and all(
+                isinstance(v, list) and len(v) == 3 and all(isinstance(x, (int, float)) for x in v) and 0 <= v[0] <= v[1] <= v[2] for v in bands.values()),
+                f"quantification.{key} needs levels 1 to 5, each [lowest, most likely, highest] in rising order")
     test_ids = {t["id"] for t in knowledge["security_tests"]}
     for sid, results in (data.get("security_tests") or {}).items():
         need(sid in seen, f"security_tests.{sid} is not a listed system")

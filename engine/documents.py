@@ -1,5 +1,6 @@
 """Build the Word documents from the assessment results."""
 from collections import Counter
+from datetime import date
 
 from docx import Document
 from docx.enum.section import WD_ORIENT
@@ -8,12 +9,15 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
+from . import money
 from .assess import SEVERITIES, needs_impact_assessment, open_findings
 from .facts import evaluate
 
 NAVY, INK, SOFT = RGBColor(0x1F, 0x3A, 0x5F), RGBColor(0x1B, 0x23, 0x2D), RGBColor(0x5B, 0x67, 0x75)
 SHADE = {"Critical": "F4B6B6", "High": "F9CFAE", "Medium": "FCE9A9", "Low": "CDEBD0", "Not met": "F4B6B6", "Partly met": "FCE9A9", "Met": "CDEBD0",
-         "Pass": "CDEBD0", "Fail": "F4B6B6"}
+         "Pass": "CDEBD0", "Fail": "F4B6B6", "Ready": "CDEBD0", "Partly ready": "FCE9A9", "Not ready": "F4B6B6", "Not assessed": "DCE3EC"}
+SAMPLES = [["Once a year", "1"], ["Every quarter", "2"], ["Every month", "2 to 5"], ["Every week", "5 to 15"], ["Every day or more often", "20 to 40"],
+           ["Automated, configured once", "1, plus proof the setting has not changed"]]
 TO_FILL = "[To complete]"
 
 
@@ -488,6 +492,15 @@ def board_memo(a, path):
             seen.add(r["library_id"])
             rows.append([r["title"], r["system_name"], r["rating"], r["consequence"]])
     d.table(["Risk", "System", "Rating", "What could happen"], rows, [32, 24, 12, 36])
+    m = money.of(a)
+    cur = m["currency"]
+    d.h1("Risk in money (estimate)")
+    d.p(f"Average yearly loss from these AI risks: about {money.money(m['after'], cur)} after current controls, {money.money(m['before'], cur)} without them. "
+        f"In one year in ten it could pass {money.money(m['p90'], cur)}. These are planning figures from stated assumptions (workbook, Settings), "
+        "not loss data, and they treat each risk as independent.")
+    if m["worth"]:
+        d.table(["Finding to close first", "Owner", "Yearly loss avoided"], [[f"{w['finding']} {w['title']}", w["owner"], money.money(w["gain"], cur)] for w in m["worth"][:3]],
+                [56, 26, 18], together=True)
     d.h1("Next legal dates")
     dates = {}
     for o in a["obligations"]:
@@ -499,6 +512,80 @@ def board_memo(a, path):
         d.p("No confirmed new start dates are ahead.")
     d.h1("Priority actions")
     d.table(["Action", "Owner", "Due"], [[f["action"], f["owner"], f["due"]] for f in high[:5]] or [["Maintain current controls", roles["ai_governance_lead"], "Ongoing"]], [58, 26, 16])
+    d.save(path)
+
+
+# ---------------------------------------------------------------- 14. ISO 42001 readiness and internal audit plan
+def iso_readiness(a, path):
+    company, roles, today = a["company"]["company"], a["company"]["roles"], a["today"]
+    clauses, found = a["clauses"], open_findings(a)
+    count = Counter(k["readiness"] for k in clauses)
+    soa = [s for s in a["soa"] if s["applicable"]]
+    soa_done = sum(s["status"] == "Implemented" for s in soa)
+    serious = [f for f in found if f["severity"] in ("Critical", "High")]
+    ready = count["Ready"] == len(clauses)
+    d = Doc(a, "ISO/IEC 42001 Readiness and Internal Audit Plan", "Management system clauses 4 to 10, the Annex A position, and a 12-month internal audit programme")
+    d.h1("1. Conclusion")
+    d.p(("Ready to book a stage 1 certification audit, subject to the limits in section 2." if ready and not serious else
+         "Not yet ready for a certification audit."), bold=True)
+    d.p(f"Of {len(clauses)} management system clauses, {count['Ready']} {'is' if count['Ready'] == 1 else 'are'} ready, {count['Partly ready']} partly ready, "
+        f"{count['Not ready']} not ready and {count['Not assessed']} not yet assessed. Of {plural(len(soa), 'applicable Annex A control')}, {soa_done} "
+        f"{'is' if soa_done == 1 else 'are'} implemented. {plural(len(serious), 'High or Critical finding')} {'is' if len(serious) == 1 else 'are'} open. "
+        "A stage 1 audit reviews the documented management system; stage 2 tests that it works in practice.")
+    d.h1("2. Basis and limits")
+    d.bullets(([f"{company['name']} is fictional; statuses and evidence are illustrative."] if company["fictional"] else []) + [
+        "Clause status comes from management_system in the company file, as stated by management. Nothing was inspected.",
+        "Related controls show where this toolkit already holds supporting evidence. A working control does not by itself meet a clause.",
+        "Clause topics and checks are our own summaries, not the text of ISO/IEC 42001:2023. Use the standard for the exact requirements.",
+        "Only an accredited certification body can certify the management system."])
+    d.h1("3. Clause readiness")
+    d.table(["Clause", "Topic", "Readiness", "Owner", "Next step"],
+            [[k["ref"], k["topic"], k["readiness"], k["owner"],
+              "Keep evidence current" + (f" (dated {k['evidence_date']:%d %b %Y})" if k["evidence_date"] else "") if k["readiness"] == "Ready" else
+              f"Show: {k['evidence'] if k['evidence'][1:2].isupper() else k['evidence'][0].lower() + k['evidence'][1:]}" + (f". Related controls: {', '.join(k['linked'])}" if k["linked"] else "")]
+             for k in clauses], [8, 26, 13, 19, 34], 8.5)
+    d.h1("4. Internal audit programme (clause 9.2)")
+    auditor = roles.get("internal_audit") or "Not assigned"
+    clash = auditor in ("Not assigned", roles.get("ai_governance_lead"), roles.get("engineering_lead"))
+    d.p(f"Auditor: {auditor}. " + ("Appoint an auditor who does not run the AI governance work being audited; an outside reviewer is acceptable." if clash else
+                                  "The auditor must not audit work they did or manage. Record any exception and how it is handled."))
+    first = (today.month - 1) // 3 * 3 + 3                          # months since January of the next quarter's first month
+    quarters = [date(today.year + (first + 3 * i) // 12, (first + 3 * i) % 12 + 1, 1) for i in range(4)]
+    weak = {k["clause"] for k in clauses if k["readiness"] != "Ready"}
+    by_area = {}
+    for f in serious:
+        c = next(c for c in a["controls"] if c["id"] == f["control"])
+        by_area.setdefault(c["domain"], []).append(f["control"])
+    plan = [("Clauses 4 and 5: context, scope, leadership, policy and roles", [4, 5], ["CTL-01", "CTL-02", "CTL-03"]),
+            ("Clauses 6 and 8: risk assessment, risk treatment and impact assessment", [6, 8], ["CTL-05", "CTL-07"]),
+            ("Clause 7 and operation: resources, competence, documents, and the controls with High or Critical findings", [7],
+             ["CTL-04"] + sorted({c for v in by_area.values() for c in v})),
+            ("Clauses 9 and 10: monitoring, management review, corrective action, and follow-up of earlier audit findings", [9, 10], ["CTL-22", "CTL-23"])]
+    rows = []
+    for q, (scope, numbers, ctl) in zip(quarters, plan):
+        active = [c for c in ctl if any(x["id"] == c and x["applies"] for x in a["controls"])]
+        gaps = sorted(n for n in numbers if n in weak)
+        rows.append([f"{q:%b %Y}", scope, ", ".join(dict.fromkeys(active)) or "None in scope",
+                     (f"Clause {gaps[0]} is not ready: start with it" if len(gaps) == 1 else
+                      f"Clauses {gaps[0]} and {gaps[1]} are not ready: start with them" if gaps else "Clauses ready: test that they work")])
+    d.table(["Quarter", "Scope", "Controls sampled", "Focus"], rows, [12, 40, 24, 24], 8.5)
+    d.p("Each audit: agree scope with the area owner, request evidence (13_Evidence_Requests.md lists what is already outstanding), sample, "
+        "write findings into the Findings sheet, and report to the next management review. Re-plan when a High finding opens or the AI system inventory changes.")
+    d.h2("How many items to sample")
+    d.p("Common practice in IT audit, not an ISO requirement. Pick the size from how often the control runs.")
+    d.table(["Control runs", "Items to test"], SAMPLES, [50, 50], together=True)
+    d.h1("5. Management review inputs (clause 9.3)")
+    late = [f for f in found if f["overdue"]]
+    asks = a.get("requests", [])
+    d.p("Figures for the next review, from this build:")
+    d.bullets([f"Open findings: {len(found)}, of which {len(serious)} High or Critical and {len(late)} overdue.",
+               f"Evidence requests open: {len(asks)}, {sum(r['overdue'] for r in asks)} overdue.",
+               f"Risks rated High or Critical after controls: {sum(r['rating'] in ('Critical', 'High') for r in a['risks'])}.",
+               f"Rule changes waiting for review: {len(a['reviews'])}.",
+               f"Clause readiness: {count['Ready']} of {len(clauses)} ready.",
+               "Changes in laws and standards since the last review: see the Changes sheet and knowledge/CHANGELOG.md.",
+               "Decisions needed: resources, changes to the policy or scope, and acceptance of any risk left above the risk criteria."])
+    d.signoff(["Internal auditor", roles["ai_governance_lead"], roles["executive_sponsor"]])
     d.save(path)
 
 
@@ -523,4 +610,5 @@ def build_documents(a, folder):
     if any(s["flags"]["agentic"] for s in a["systems"]):
         write("08_Agentic_AI_Standard.docx", agent_standard)
     write("09_Board_Memo.docx", board_memo)
+    write("14_ISO42001_Readiness_and_Audit_Plan.docx", iso_readiness)
     return files

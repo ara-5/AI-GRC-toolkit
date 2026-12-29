@@ -1,5 +1,8 @@
 # Official pages checked by `python grc.py watch`.
 # mode: auto = fetched by script; manual = the site blocks scripts or has no stable page, so check by hand.
+# Manual sources were re-tested on 29 Dec 2026: the ISO, UAE, DIFC, ICO and Indian government sites refused scripts (403, 429,
+# empty pages or time-outs), and the court docket needs an API token. Two moved to auto: Connecticut (bill status page) and
+# the UK bill (Parliament's public Bills API).
 # selector: the part of the page to compare. exclude: parts to drop first because they change without the rule changing (news feeds).
 - {id: eu-aia-overview, name: European Commission AI Act page, url: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", mode: auto, exclude: [.cnt-block-extra-field-highlight-area]}
 - {id: eu-aia-standards, name: European Commission AI Act standardisation, url: "https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation", mode: auto, exclude: [.cnt-block-extra-field-highlight-area]}
@@ -26,7 +29,7 @@
 - {id: owasp-llm, name: OWASP LLM Top 10, url: "https://genai.owasp.org/llm-top-10/", mode: auto}
 - {id: iso-42001, name: ISO/IEC 42001 page, url: "https://www.iso.org/standard/42001", mode: manual}
 - {id: iso-27090, name: ISO/IEC 27090 page, url: "https://www.iso.org/home/insights-news/resources/ISO-27090-explained.html", mode: manual}
-- {id: ct-sb5, name: Connecticut SB 5 (PA 26-15), url: "https://www.cga.ct.gov/", mode: manual}
+- {id: ct-sb5, name: Connecticut SB 5 (PA 26-15) bill status, url: "https://www.cga.ct.gov/asp/cgabillstatus/cgabillstatus.asp?selBillType=Bill&which_year=2026&bill_num=5", mode: auto}
 - {id: co-litigation, name: "xAI v. Colorado docket (1:26-cv-01515)", url: "https://www.courtlistener.com/", mode: manual}
 - {id: ae-data-laws, name: UAE Government data protection laws page, url: "https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws", mode: auto, selector: .tab-content}
 - {id: ae-cbuae-ai, name: Central Bank of the UAE AI guidance note, url: "https://rulebook.centralbank.ae/en/rulebook/guidance-note-consumer-protection-and-responsible-adoption-and-use-artificial-intelligence", mode: auto, selector: .node__content}
@@ -51,7 +54,7 @@
 - {id: uk-atrs, name: UK algorithmic transparency scope policy, url: "https://www.gov.uk/government/publications/algorithmic-transparency-recording-standard-mandatory-scope-and-exemptions-policy/algorithmic-transparency-recording-standard-atrs-mandatory-scope-and-exemptions-policy", mode: auto}
 - {id: uk-fca, name: UK FCA approach to AI, url: "https://www.fca.org.uk/firms/innovation/ai-approach", mode: auto}
 - {id: uk-ico, name: UK Information Commission guidance on automated decisions, url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/automated-decision-making-and-profiling/", mode: manual}
-- {id: uk-cyber-bill, name: UK Cyber Security and Resilience Bill, url: "https://bills.parliament.uk/bills/4035", mode: manual}
+- {id: uk-cyber-bill, name: UK Cyber Security and Resilience Bill stages (Parliament Bills API), url: "https://bills-api.parliament.uk/api/v1/Bills/4035/Stages", mode: auto}
 - {id: in-dpdp, name: India data protection Act and Rules (MeitY), url: "https://www.meity.gov.in/documents/act-and-policies", mode: manual}
 - {id: in-itrules, name: India IT Rules on AI-generated content (MeitY), url: "https://www.meity.gov.in/documents/act-and-policies", mode: manual}
 - {id: in-certin, name: India CERT-In Directions, url: "https://www.cert-in.org.in/Directions70B.jsp", mode: manual}

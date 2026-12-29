@@ -1,6 +1,6 @@
 """AI GRC toolkit.
 
-    python grc.py new "Company Name"     create a company file to fill in
+    python grc.py new "Company Name"     set up a company by answering questions (--blank for the empty template)
     python grc.py check  [company]       check company files for mistakes
     python grc.py build  [company]       create or refresh the reports (all companies if none named)
     python grc.py evidence [company]     read control evidence from the company's systems (read-only), then build
@@ -11,6 +11,9 @@
     python grc.py triage                 draft an AI first read of each queued change (needs ANTHROPIC_API_KEY)
     python grc.py checked <source> --note "..."  record that you read a site that blocks scripts
     python grc.py status                 list everything that needs a person, across all companies
+    python grc.py requests [company] [--owner "title"]   list the evidence each owner is asked to send
+    python grc.py answer <company> <questions.csv|.xlsx>  draft answers to a customer AI questionnaire
+    python grc.py clean-examples [--yes]  remove the fictional example companies, to start your own copy
 """
 import argparse
 import hashlib
@@ -22,15 +25,19 @@ from datetime import date, datetime
 from pathlib import Path
 
 from engine import evidence as collector
+from engine import evidence_requests
+from engine import interview
+from engine import questionnaire
 from engine import status as health
 from engine import oscal, tracker
+from engine import trend as trends
 from engine import triage
 from engine import watch as watcher
 from engine.assess import assess, open_findings
 from engine.dashboard import build_dashboard
 from engine.deadlines import build_calendar
 from engine.documents import build_documents
-from engine.facts import ROOT, load_company, load_knowledge
+from engine.facts import ROOT, load_company, load_knowledge, read_yaml
 from engine.workbook import build_workbook
 
 COMPANIES, OUTPUT = ROOT / "companies", ROOT / "output"
@@ -79,7 +86,8 @@ def content_key(a):
     """Changes only when a report would say something new. The calendar moving on does not count."""
     engine = [p.read_text(encoding="utf-8") for p in [Path(__file__), *sorted((Path(__file__).parent / "engine").glob("*.py"))]]
     facts = {k: v for k, v in snapshot(a).items() if k != "built"}
-    timing = [[o["id"], o["system"], o["timing"]] for o in a["obligations"]] + [[f["id"], f["overdue"]] for f in a["findings"]]
+    timing = [[o["id"], o["system"], o["timing"]] for o in a["obligations"]] + [[f["id"], f["overdue"]] for f in a["findings"]] + \
+        [[r["id"], r["state"], r["overdue"]] for r in a["requests"]] + [[a["today"].year, (a["today"].month - 1) // 3]]   # audit plan quarters
     ev = a["evidence"]
     checks = [ev["fresh"], [[x["source"], x["id"], x["result"], x["observed"]] for x in ev["checks"]]] if ev else None
     text = json.dumps([engine, a["company"], a["knowledge"], a["reviews"], facts, timing, checks], sort_keys=True,
@@ -110,7 +118,7 @@ def clear_old(folder, old):
         keep.mkdir(parents=True)
         for f in edited:
             shutil.copy2(f, keep / f.name)
-        print(f"  Kept {len(edited)} file(s) you edited in {keep.relative_to(folder.parent.parent).as_posix()}/")
+        print(f"  Kept {len(edited)} {'file' if len(edited) == 1 else 'files'} you edited in {keep.relative_to(folder.parent.parent).as_posix()}/")
     for f in files:
         f.unlink()
 
@@ -133,8 +141,11 @@ def build(path, knowledge, today, only_if_changed=False):
     stored = build_workbook(a, folder / WORKBOOK)
     oscal.write_catalog(knowledge, today, OUTPUT.parent / "oscal" / oscal.CATALOG.name)
     files = sorted(files + [WORKBOOK, build_calendar(a, folder / "11_AI_Deadlines.ics"),
-                            oscal.write(oscal.results(a), folder / oscal.RESULTS)])
+                            oscal.write(oscal.results(a), folder / oscal.RESULTS), evidence_requests.write(a, folder / evidence_requests.NAME)])
+    saved = folder / "trend.json"
+    a["trend"] = trends.add(trends.load(saved) if saved.exists() else trends.from_git(ROOT, state), trends.point(a))
     build_dashboard(a, folder / "10_AI_Risk_Dashboard.html", files)
+    trends.save(saved, a["trend"])
 
     new = {**snapshot(a), "key": key}
     tracker.save(folder / "tracker.json", a["history"])
@@ -159,9 +170,21 @@ def cmd_new(args, knowledge, today):
     path = COMPANIES / f"{slug}.yaml"
     if path.exists():
         sys.exit(f"companies/{path.name} already exists. Edit that file instead.")
-    text = (COMPANIES / "_template.yaml").read_text(encoding="utf-8").replace('"COMPANY NAME"', json.dumps(args.name, ensure_ascii=False))
-    path.write_text(text, encoding="utf-8")
-    print(f"Created companies/{path.name}. Fill it in, then run: python grc.py build {slug}")
+    if args.blank:
+        text = (COMPANIES / "_template.yaml").read_text(encoding="utf-8").replace('"COMPANY NAME"', json.dumps(args.name, ensure_ascii=False))
+        path.write_text(text, encoding="utf-8", newline="\n")
+        print(f"Created companies/{path.name} from the blank template. Fill it in, then run: python grc.py build {slug}")
+        return 0
+    try:
+        data = interview.interview(args.name)
+    except (EOFError, KeyboardInterrupt):
+        sys.exit("\nStopped. Nothing was saved.")
+    problems = interview.save(data, knowledge, path)
+    if problems:
+        sys.exit("Not saved, because of these problems:\n  " + "\n  ".join(problems))
+    print(f"\nSaved companies/{path.name}. Next:\n  python grc.py build {slug}     makes the reports"
+          f"\n  then record control status and evidence in the file (see the notes at its end) and build again.")
+    return 0
 
 
 def cmd_check(args, knowledge, today):
@@ -277,6 +300,52 @@ def cmd_checked(args, knowledge, today):
     print(f"Recorded that {args.source} was read by hand on {today.isoformat()}.")
 
 
+def cmd_requests(args, knowledge, today):
+    for path in company_files(args.company):
+        folder = OUTPUT / path.stem
+        company = load_company(path, knowledge)
+        a = assess(company, knowledge, today, (), collector.latest(path.stem, today) if company.get("evidence_sources") else None,
+                   tracker.load(folder / "tracker.json"))
+        print(evidence_requests.render(a, args.owner))
+    return 0
+
+
+def cmd_answer(args, knowledge, today):
+    path = company_files(args.company)[0]
+    source = Path(args.file)
+    if not source.exists() or source.suffix.lower() not in (".csv", ".xlsx"):
+        sys.exit(f"{args.file}: give an existing .csv or .xlsx file with a column headed 'Question'.")
+    target = Path(args.out) if args.out else source.with_name(f"{source.stem}_answered_{path.stem}.xlsx")
+    if target.resolve() == source.resolve():
+        sys.exit("The answers must go to a new file, so the original stays as it was.")
+    company = load_company(path, knowledge)
+    a = assess(company, knowledge, today, (), collector.latest(path.stem, today) if company.get("evidence_sources") else None,
+               tracker.load(OUTPUT / path.stem / "tracker.json"))
+    counts = questionnaire.write(a, source, target)
+    print(f"Wrote {target}: {sum(counts.values())} draft answers ({counts['High']} high, {counts['Medium']} medium and {counts['Low']} low confidence). "
+          "Read every answer before sending it.")
+    return 0
+
+
+def cmd_clean_examples(args, knowledge, today):
+    """For a copy made from the template: remove the fictional example companies, their reports and their evidence."""
+    doomed = []
+    for path in company_files():
+        if read_yaml(path).get("company", {}).get("fictional") is True:
+            doomed += [p for p in (path, OUTPUT / path.stem, collector.EVIDENCE / path.stem) if p.exists()]
+    if not doomed:
+        print("No fictional example companies left. Nothing to remove.")
+        return 0
+    print("These belong to fictional example companies:\n  " + "\n  ".join(p.relative_to(ROOT).as_posix() for p in doomed))
+    if not args.yes:
+        print("Nothing was removed. Run again with --yes to remove them. Your own companies (fictional: false) are never touched.")
+        return 0
+    for p in doomed:
+        shutil.rmtree(p) if p.is_dir() else p.unlink()
+    print(f"Removed {len(doomed)} {'item' if len(doomed) == 1 else 'items'}. Next: python grc.py new \"Your Company\"")
+    return 0
+
+
 def cmd_status(args, knowledge, today):
     text = health.render(health.collect(knowledge, today, company_files(), OUTPUT), today)
     if args.write:
@@ -290,7 +359,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--as-of", type=date.fromisoformat, default=date.today(), help="pretend today is YYYY-MM-DD")
     sub = parser.add_subparsers(dest="command")
-    sub.add_parser("new").add_argument("name")
+    new = sub.add_parser("new", help="set up a company by answering questions")
+    new.add_argument("name")
+    new.add_argument("--blank", action="store_true", help="copy the empty template instead of asking questions")
     for name in ("check", "build", "evidence"):
         sub.add_parser(name).add_argument("company", nargs="?")
     sub.add_parser("watch")
@@ -305,11 +376,20 @@ def main():
     checked.add_argument("source")
     checked.add_argument("--note", required=True)
     sub.add_parser("status").add_argument("--write", action="store_true", help="also save it to updates/STATUS.md")
+    sub.add_parser("clean-examples", help="remove the fictional example companies (for a copy made from the template)").add_argument(
+        "--yes", action="store_true", help="really remove them")
+    ans = sub.add_parser("answer", help="draft answers to a customer AI questionnaire (.csv or .xlsx)")
+    ans.add_argument("company")
+    ans.add_argument("file")
+    ans.add_argument("--out", help="where to write the answers (default: next to the questionnaire)")
+    asks = sub.add_parser("requests", help="list the evidence each owner is asked to send")
+    asks.add_argument("company", nargs="?")
+    asks.add_argument("--owner", help="only this owner (part of the job title is enough)")
     args = parser.parse_args()
     if not args.command:                         # a bare `python grc.py` shows what it can do and where to start
         print(__doc__.strip() + "\n\nNot sure where to start? Run:  python grc.py status")
         return 0
-    return globals()[f"cmd_{args.command}"](args, load_knowledge(), args.as_of)
+    return globals()[f"cmd_{args.command.replace('-', '_')}"](args, load_knowledge(), args.as_of)
 
 
 if __name__ == "__main__":

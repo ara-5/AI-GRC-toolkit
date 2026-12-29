@@ -1,0 +1,24 @@
+# Risk in money: a FAIR-style estimate (Factor Analysis of Information Risk), simplified.
+# Every number here is our assumption, stated so a reader can challenge it. They are not industry data.
+# A company can replace them under quantification: in its own file.
+#
+# How it works: each risk's likelihood (1-5) maps to how often a loss event might happen per year, and its
+# impact (1-5) to what one event might cost. Each is a range: lowest, most likely, highest (a PERT distribution).
+# Controls cut the frequency the same way they cut the risk score: by up to MAX_REDUCTION times control strength.
+# A seeded simulation of many years gives the average yearly loss and the bad-year figures.
+
+currency: USD
+basis: "a company of about 1,000 staff. Losses are scaled by the square root of staff numbers over 1,000 (so 250 staff halves them), unless the company sets size_factor"
+years_simulated: 4000
+events_per_year:            # loss events per year for one risk on one system: lowest, most likely, highest
+  1: [0.002, 0.01, 0.03]    # about once in 100 years
+  2: [0.01, 0.03, 0.08]     # about once in 30 years
+  3: [0.03, 0.1, 0.25]      # about once in 10 years
+  4: [0.1, 0.25, 0.6]       # about once in 4 years
+  5: [0.25, 0.6, 1.5]       # about once in 18 months
+loss_per_event:             # cost of one event, all-in (response, fines, compensation, lost business): lowest, most likely, highest
+  1: [1000, 5000, 20000]
+  2: [5000, 25000, 100000]
+  3: [25000, 100000, 500000]
+  4: [100000, 400000, 2000000]
+  5: [500000, 2000000, 10000000]

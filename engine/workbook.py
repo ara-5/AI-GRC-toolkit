@@ -16,8 +16,9 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
+from . import money
 from .evidence import MAX_AGE_DAYS
-from .assess import DUE_DAYS, MAX_REDUCTION, SEVERITIES, STALE_DAYS, STATUS_LABEL
+from .assess import DUE_DAYS, EVIDENCE_LIFE_DAYS, MAX_REDUCTION, REQUEST_DAYS, SEVERITIES, STALE_DAYS, STATUS_LABEL
 from .facts import FINDING_STATUS
 
 FONT = "Arial"
@@ -29,7 +30,8 @@ FILLS = {"Critical": "F4B6B6", "High": "F9CFAE", "Medium": "FCE9A9", "Low": "CDE
          "Not implemented": "F4B6B6", "Planned": "F9CFAE", "Unknown": "DCE3EC", "Partial": "FCE9A9", "Implemented": "CDEBD0",
          "Partly implemented": "FCE9A9", "Source changed": "F4B6B6", "Re-check due": "FCE9A9", "Prohibited: stop use": "F4B6B6", "High-risk": "F9CFAE",
          "Pass": "CDEBD0", "Fail": "F4B6B6", "Not readable": "DCE3EC",
-         "Supported": "CDEBD0", "Partly supported": "FCE9A9", "Not supported": "F4B6B6"}
+         "Supported": "CDEBD0", "Partly supported": "FCE9A9", "Not supported": "F4B6B6",
+         "Ready": "CDEBD0", "Partly ready": "FCE9A9", "Not ready": "F4B6B6", "Not assessed": "DCE3EC"}
 HEAD = 4                       # header row on every register
 
 
@@ -151,16 +153,20 @@ def build_workbook(a, path):
         for c in o["needed"]:
             laws.setdefault(c, set()).add(o["id"])
     rows = [[c["id"], c["title"], c["domain"], c["owner"], "Yes" if c["applies"] else "No", c["status_label"], c["evidence_ref"], c["tested"],
-             f'=IF(E{r}="No",0,IF(F{r}="Implemented",IF(TRIM(G{r})<>"",1,0.5),IF(F{r}="Partial",0.5,0)))', c["objective"], c["test"],
+             f'=IF(E{r}="No",0,IF(F{r}="Implemented",IF(TRIM(G{r})<>"",IF(OR(S{r}="",S{r}+{EVIDENCE_LIFE_DAYS}>Settings!$B$5),1,0.5),0.5),IF(F{r}="Partial",0.5,0)))',
+             c["objective"], c["test"],
              ", ".join(c["nist"]), ", ".join(c["iso42001"]), ", ".join(c["iso27001"]), ", ".join(c["soc2"]), ", ".join(c["owasp"]), ", ".join(sorted(laws.get(c["id"], []))),
-             (c["check_note"] + ". " if c["check_note"] else "") + c["auto_ref"]]
+             (c["check_note"] + ". " if c["check_note"] else "") + c["auto_ref"], c["evidence_date"], f'=IF(S{r}="","No date",S{r}+{EVIDENCE_LIFE_DAYS})']
             for r, c in enumerate(a["controls"], FIRST)]
     ws, last_ctl = _sheet(wb, "Controls", tag + "One control, many frameworks. Implemented counts in full only when evidence is recorded.",
                           ["Control ID", "Control", "Domain", "Owner", "Applies", "Status", "Evidence", "Last tested", "Score", "Objective", "How to test",
-                           "NIST AI RMF 1.0", "ISO 42001 Annex A", "ISO 27001 Annex A", "SOC 2 TSC", "OWASP LLM / Agentic", "Applicable laws", "Automated checks (not counted in the score)"],
-                          [10, 28, 14, 22, 8, 15, 32, 12, 8, 36, 36, 24, 20, 18, 18, 22, 32, 34], rows, inputs=["Status", "Evidence", "Last tested"], colour=["Status"])
+                           "NIST AI RMF 1.0", "ISO 42001 Annex A", "ISO 27001 Annex A", "SOC 2 TSC", "OWASP LLM / Agentic", "Applicable laws", "Automated checks (not counted in the score)",
+                           "Evidence date", "Evidence counts until"],
+                          [10, 28, 14, 22, 8, 15, 32, 12, 8, 36, 36, 24, 20, 18, 18, 22, 32, 34, 12, 12], rows,
+                          inputs=["Status", "Evidence", "Last tested", "Evidence date"], colour=["Status"])
     for r in range(FIRST, last_ctl + 1):
         ws.cell(r, 9).number_format = "0%"
+        ws.cell(r, 20).number_format = "dd mmm yyyy"
     _dropdown(ws, list(STATUS_LABEL.values()), f"F{FIRST}:F{last_ctl}")
 
     # Automated evidence
@@ -184,6 +190,21 @@ def build_workbook(a, path):
                           ["Annex A ref", "Topic", "Applicable", "Justification", "Our controls", "Coverage", "Status"], [12, 40, 11, 60, 34, 10, 20], rows, colour=["Status"])
     for r in range(FIRST, last_soa + 1):
         ws.cell(r, 6).number_format = "0%"
+
+    # ISO 42001 clauses 4 to 10
+    rows = [[k["ref"], k["topic"], k["ask"], k["evidence"], k["owner"], k["status_label"], k["evidence_ref"], k["evidence_date"],
+             f'=IF(F{r}="Implemented",IF(AND(TRIM(G{r})<>"",OR(H{r}="",H{r}+{EVIDENCE_LIFE_DAYS}>Settings!$B$5)),"Ready","Partly ready"),'
+             f'IF(F{r}="Partial","Partly ready",IF(OR(F{r}="Planned",F{r}="Not implemented"),"Not ready","Not assessed")))',
+             ", ".join(k["linked"]) or "None", ("=" + mean(f"J{r}")) if k["linked"] else "No related control"]
+            for r, k in enumerate(a["clauses"], FIRST)]
+    ws, last_cl = _sheet(wb, "ISO 42001 Clauses", tag + "The management system (clauses 4 to 10) that certification audits check first. Topics and checks are our own summaries, "
+                         "not the standard's text. Only the stated status decides readiness; related controls are support, not proof.",
+                         ["Clause", "Topic", "What an auditor looks for", "Evidence to show", "Owner", "Status", "Evidence", "Evidence date", "Readiness",
+                          "Related controls", "Control support"],
+                         [8, 30, 58, 40, 22, 15, 32, 12, 13, 18, 12], rows, inputs=["Owner", "Status", "Evidence", "Evidence date"], colour=["Status", "Readiness"])
+    for r in range(FIRST, last_cl + 1):
+        ws.cell(r, 11).number_format = "0%"
+    _dropdown(ws, [v for k, v in STATUS_LABEL.items() if k != "n/a"], f"F{FIRST}:F{last_cl}")
 
     # SOC 2 Trust Services Criteria
     rows = [[t["ref"], t["category"], t["topic"], ", ".join(t["controls"]) or "None",
@@ -218,22 +239,52 @@ def build_workbook(a, path):
     for r in range(FIRST, last_v + 1):
         ws.cell(r, 6).number_format = "0%"
 
+    m = money.of(a)
+    cur = m["currency"]
+    gain = {w["finding"]: round(w["gain"], -2) for w in m["worth"]}
+
     # Findings
     ws, last_f = _sheet(wb, "Findings", tag + "Action tracker. Finding numbers follow the control number, so they stay the same between builds.",
                         ["Finding ID", "Finding", "Type", "Severity", "Detail", "Action", "Owner", "Due", "Status", "Control", "Systems", "Laws", "Risks", "Note",
-                         "First found", "Days open", "Overdue"],
-                        [10, 30, 16, 10, 38, 42, 22, 12, 13, 10, 20, 34, 34, 28, 12, 9, 10],
+                         "First found", "Days open", "Overdue", f"Yearly loss avoided if fixed ({cur}, estimate)"],
+                        [10, 30, 16, 10, 38, 42, 22, 12, 13, 10, 20, 34, 34, 28, 12, 9, 10, 16],
                         [[f["id"], f["title"], f["kind"], f["severity"], f["detail"], f["action"], f["owner"], f["due"], f["status"], f["control"],
                           ", ".join(f["systems"]), ", ".join(f["obligations"]), ", ".join(f["risks"]), f["note"], f["opened"],
-                          f"=Settings!$B$5-O{r}", f'=IF(AND(OR(I{r}="Open",I{r}="In progress"),H{r}<Settings!$B$5),"Yes","No")']
+                          f"=Settings!$B$5-O{r}", f'=IF(AND(OR(I{r}="Open",I{r}="In progress"),H{r}<Settings!$B$5),"Yes","No")', gain.get(f["id"], 0)]
                          for r, f in enumerate(a["findings"], FIRST)],
                         inputs=["Owner", "Due", "Status", "Note"], colour=["Severity", "Status"])
+    for r in range(FIRST, last_f + 1):
+        ws.cell(r, 18).number_format = "#,##0"
     if a["findings"]:
         _dropdown(ws, FINDING_STATUS, f"I{FIRST}:I{last_f}")
         ws.conditional_formatting.add(f"Q{FIRST}:Q{last_f}", CellIsRule(operator="equal", formula=['"Yes"'], fill=PatternFill("solid", fgColor=FILLS["Critical"])))
 
+    # Risk in money
+    ws, last_m = _sheet(wb, "Risk in Money", tag + f"Estimate in {cur}, not loss data. Average yearly loss after controls {money.money(m['after'], cur)} "
+                        f"(before controls {money.money(m['before'], cur)}). In 1 year in 10 losses could pass {money.money(m['p90'], cur)}; "
+                        f"in 1 in 20, {money.money(m['p95'], cur)}. Assumptions are in Settings and knowledge/fair.yaml.",
+                        ["Risk ID", "Risk", "System", "Rating after controls", "Events per year (low, likely, high)", f"Cost per event ({cur}: low, likely, high)",
+                         "Controls cut frequency by", "Average yearly loss before controls", "Average yearly loss after controls"],
+                        [13, 34, 10, 11, 18, 26, 11, 16, 16],
+                        [[x["id"], x["title"], x["system"], x["rating"], ", ".join(f"{v:g}" for v in x["freq"]), ", ".join(f"{v:,.0f}" for v in x["loss"]),
+                          1 - x["cut"], round(x["before"], -2), round(x["after"], -2)] for x in m["risks"]], colour=["Rating after controls"])
+    for r in range(FIRST, last_m + 1):
+        ws.cell(r, 7).number_format = "0%"
+        ws.cell(r, 8).number_format = ws.cell(r, 9).number_format = "#,##0"
+
+    # Evidence requests: what each owner is asked to send
+    ws, last_q = _sheet(wb, "Evidence Requests", tag + f"What each owner is asked to send. Evidence counts for {EVIDENCE_LIFE_DAYS} days from its date; "
+                        f"a new request is due {REQUEST_DAYS} days after it is raised. The list is also in 13_Evidence_Requests.md.",
+                        ["Request", "Control", "Control title", "Owner", "What to send", "Raised", "Due", "Days left", "Overdue"],
+                        [9, 9, 30, 24, 70, 12, 12, 9, 9],
+                        [[q["id"], q["control"], q["title"], q["owner"], q["ask"], q["raised"], q["due"], f"=G{r}-Settings!$B$5",
+                          f'=IF(G{r}<Settings!$B$5,"Yes","No")'] for r, q in enumerate(a["requests"], FIRST)])
+    if a["requests"]:
+        ws.conditional_formatting.add(f"I{FIRST}:I{last_q}", CellIsRule(operator="equal", formula=['"Yes"'], fill=PatternFill("solid", fgColor=FILLS["Critical"])))
+
     # Finding history: every finding the tracker has seen, including closed ones
-    hist = sorted((a.get("history") or {}).items(), key=lambda kv: (kv[1]["closed"] is not None, kv[1]["opened"], kv[0]))
+    hist = sorted(((k, h) for k, h in (a.get("history") or {}).items() if not k.startswith("REQ-")),
+                  key=lambda kv: (kv[1]["closed"] is not None, kv[1]["opened"], kv[0]))
     _sheet(wb, "Finding History", tag + "Kept between builds in tracker.json: when each finding was first raised and when and why it closed.",
            ["Finding ID", "Finding", "Severity", "First found", "Closed", "Days open", "How it closed", "Times reopened"],
            [10, 34, 10, 12, 12, 9, 60, 9],
@@ -242,13 +293,14 @@ def build_workbook(a, path):
            colour=["Severity"])
 
     _settings(wb, a)
-    _front(front, a, tag, last_risk, last_ctl, last_gap, last_f, last_v)
+    _front(front, a, tag, last_risk, last_ctl, last_gap, last_f, last_v, last_q)
     wb.calculation.fullCalcOnLoad = True
     wb.save(path)
     return store_values(path)
 
 
 def _settings(wb, a):
+    m = money.of(a)
     ws = wb.create_sheet("Settings")
     ws.sheet_view.showGridLines = False
     for col, width in zip("ABCD", (34, 46, 60, 46)):
@@ -261,7 +313,13 @@ def _settings(wb, a):
             ("Partial", "50%"), ("Planned, not implemented or unknown", "0%"), (None, None),
             ("Finding severity", None), ("High", "Control missing, and a law applies now or within 90 days"), ("Medium", "Control partly in place for such a law, or missing for a later law"),
             ("Low", "Partly in place for a later law, or no direct law"), ("Raised when risk is serious", "High residual risk sets at least Medium (High if the control is missing). Critical residual risk sets at least High."),
-            ("Due dates", "From the date a finding is first raised: " + ", ".join(f"{s} {DUE_DAYS[s]} days" for s in SEVERITIES) + ", or the next legal start date if sooner. Dates do not move between builds"), (None, None),
+            ("Due dates", "From the date a finding is first raised: " + ", ".join(f"{s} {DUE_DAYS[s]} days" for s in SEVERITIES) + ", or the next legal start date if sooner. Dates do not move between builds"),
+            ("Evidence age", f"Evidence counts for {EVIDENCE_LIFE_DAYS} days from its date (Evidence date, or Last tested if none). After that an implemented control scores 0.5"), (None, None),
+            ("Risk in money", None), ("Method", "FAIR-style: likelihood sets events per year, impact sets cost per event, each a low / likely / high range (PERT). "
+                                                 f"Controls cut frequency like the risk score. {m['years']:,} simulated years, seeded, risks independent"),
+            ("Currency and size", f"{m['currency']}; losses x {m['size_factor']:.2f} for company size ({m['basis']})"),
+            *[(f"Likelihood {k}: events per year", ", ".join(f"{v:g}" for v in m["freq"][k])) for k in range(1, 6)],
+            *[(f"Impact {k}: cost per event", ", ".join(f"{v:,.0f}" for v in m["loss"][k])) for k in range(1, 6)], (None, None),
             ("Vendor rating", None), ("Low / Medium / High", "Score 85% or more / 65% or more / below 65%"), ("Critical gaps", "A no or unknown on V01, V03 or V11 means High at best. Two or more on a Tier 1 vendor means Critical."),
             ("Tier 1", "Supports important decisions, agents or sensitive data"), (None, None),
             ("Source basis", None), ("official", "Read on a government or EU institution page"), ("secondary", "Law-firm or similar summary. Confirm against the legal text"),
@@ -283,7 +341,7 @@ def _settings(wb, a):
         ws[ref].fill, ws[ref].font = PatternFill("solid", fgColor=INPUT), Font(name=FONT, size=9, color="0000FF")
 
 
-def _front(ws, a, tag, last_risk, last_ctl, last_gap, last_f, last_v):
+def _front(ws, a, tag, last_risk, last_ctl, last_gap, last_f, last_v, last_q):
     company = a["company"]["company"]
     ws.sheet_view.showGridLines = False
     for col, width in zip("ABCDEFGHIJ", (30, 12, 12, 12, 12, 12, 4, 34, 12, 12)):
@@ -312,7 +370,8 @@ def _front(ws, a, tag, last_risk, last_ctl, last_gap, last_f, last_v):
              ("High or critical risks", f'=COUNTIF({risk},"Critical")+COUNTIF({risk},"High")', "0"),
              ("Average control score", f'=AVERAGEIFS(Controls!$I${FIRST}:$I${last_ctl},Controls!$E${FIRST}:$E${last_ctl},"Yes")', "0%"),
              ("Requirements met", f"=COUNTIF('Gap Assessment'!$H${FIRST}:$H${last_gap},\"Met\")/COUNTA('Gap Assessment'!$H${FIRST}:$H${last_gap})", "0%"),
-             ("Overdue findings", f'=COUNTIF(Findings!$Q${FIRST}:$Q${max(last_f, FIRST)},"Yes")', "0")]
+             ("Overdue findings", f'=COUNTIF(Findings!$Q${FIRST}:$Q${max(last_f, FIRST)},"Yes")', "0"),
+             ("Evidence requests overdue", f"=COUNTIF('Evidence Requests'!$I${FIRST}:$I${max(last_q, FIRST)},\"Yes\")", "0")]
     for i, (label, formula, fmt) in enumerate(cards):
         put(f"A{4 + i}", label, fill=PALE)
         c = put(f"B{4 + i}", formula, True, 12, NAVY, fmt, PALE)

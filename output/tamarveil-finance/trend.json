@@ -1,0 +1,35 @@
+[
+ {
+  "date": "2026-12-18",
+  "open": 24,
+  "serious": 6,
+  "met": 0.0,
+  "risks": 4
+ },
+ {
+  "date": "2026-12-22",
+  "open": 24,
+  "serious": 6,
+  "met": 0.0,
+  "risks": 4
+ },
+ {
+  "date": "2026-12-28",
+  "open": 24,
+  "serious": 6,
+  "met": 0.0,
+  "risks": 4
+ },
+ {
+  "date": "2026-12-29",
+  "open": 24,
+  "serious": 6,
+  "overdue": 0,
+  "met": 0.0,
+  "risks": 4,
+  "score": 0.3833,
+  "loss": 1701800.0,
+  "requests": 25,
+  "currency": "USD"
+ }
+]

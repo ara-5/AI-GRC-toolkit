@@ -1,0 +1,13 @@
+Ref,Question,Notes
+1.1,Does your company have a documented artificial intelligence policy?,
+1.2,Who in your company is accountable for AI?,
+2.1,Is our data used to train your models?,
+2.2,How do you stop employees pasting confidential data into ChatGPT?,
+3.1,Are your LLM features tested against prompt injection attacks?,
+3.2,Do you test for algorithmic bias?,
+3.3,Are humans able to override automated decisions?,
+4.1,Do you perform due diligence on third-party AI providers?,
+4.2,Do you notify customers of security incidents involving AI?,
+5.1,Do you hold ISO 42001 certification?,
+5.2,What controls limit what autonomous agents can do?,
+6.1,What is your office's parking policy for visitors?,Not an AI question: expect no match

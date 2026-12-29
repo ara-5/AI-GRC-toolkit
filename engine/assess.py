@@ -12,6 +12,14 @@ STATUS_LABEL = {"implemented": "Implemented", "partial": "Partial", "planned": "
                 "not_implemented": "Not implemented", "unknown": "Unknown", "n/a": "Not applicable"}
 SEVERITIES = ["Critical", "High", "Medium", "Low"]
 DUE_DAYS = {"Critical": 30, "High": 60, "Medium": 90, "Low": 180}
+EVIDENCE_LIFE_DAYS = 365     # evidence older than this no longer counts; auditors usually expect it from the last 12 months
+EVIDENCE_WARN_DAYS = 60      # ask for fresh evidence this long before it runs out
+REQUEST_DAYS = 30            # an owner has this long to answer an evidence request
+REQUEST_ASK = {"missing": "Send evidence: {need}",
+               "undated": "Say when the evidence on file ({ref}) was produced, so its age can be checked",
+               "expired": "Send current evidence. The evidence on file ({ref}, dated {dated:%d %b %Y}) is over 12 months old and no longer counts",
+               "expiring": "Send updated evidence by {expires:%d %b %Y}. The evidence on file ({ref}) is dated {dated:%d %b %Y}",
+               "unknown": "Say whether this control is in place. If it is, send evidence: {need}"}
 
 
 def rating(score):
@@ -52,17 +60,42 @@ def assess(company, knowledge, today=None, open_reviews=(), evidence=None, histo
         declared = (company.get("controls") or {}).get(c["id"]) or {}
         status = declared.get("status", "unknown") if applies else "n/a"
         evidence = declared.get("evidence") or ""
+        dated = declared.get("evidence_date") or (declared.get("tested") if evidence else None)
+        expires = dated + timedelta(days=EVIDENCE_LIFE_DAYS) if dated and evidence else None
+        expired = bool(expires and expires <= today)
         checks = [x for x in usable["checks"] if x["control"] == c["id"]] if usable and applies else []
         stated, auto_ref, note = STATUS_LABEL[status], "", ""
         if checks:
             status, auto_ref, note = auto.apply(status, checks, usable["collected"])
+        state = None                                            # what evidence is still needed, if any
+        if applies and status == "unknown":
+            state = "unknown"
+        elif applies and status in ("implemented", "partial"):
+            state = ("missing" if not evidence else "undated" if not dated else "expired" if expired else
+                     "expiring" if (expires - today).days <= EVIDENCE_WARN_DAYS else None)
         row = {**c, "applies": applies, "scope": [k for k, v in scope.items() if v is not False], "status": status,
                "status_label": STATUS_LABEL[status], "evidence_ref": evidence, "tested": declared.get("tested"),
+               "evidence_date": dated, "evidence_expires": expires, "evidence_expired": expired, "evidence_state": state,
                "owner": declared.get("owner") or company["roles"][c["owner_role"]],
                "checks": checks, "stated": stated, "check_note": note, "auto_ref": auto_ref,
-               "score": control_score(status, evidence) if applies else None}
+               "score": control_score(status, "" if expired else evidence) if applies else None}
         controls.append(row)
         by_id[c["id"]] = row
+
+    # Evidence requests: what each owner is asked to send. The clock starts when a request is first raised.
+    requests = []
+    for c in controls:
+        if not c["evidence_state"]:
+            continue
+        rid = f"REQ-{c['id'][-2:]}"
+        raised = tracker.opened(history, rid, today)
+        due = c["evidence_expires"] if c["evidence_state"] in ("expired", "expiring") else raised + timedelta(days=REQUEST_DAYS)
+        need = c["evidence"][0].lower() + c["evidence"][1:]
+        requests.append({"id": rid, "control": c["id"], "title": c["title"], "owner": c["owner"], "state": c["evidence_state"],
+                         "ask": REQUEST_ASK[c["evidence_state"]].format(need=need, ref=c["evidence_ref"], dated=c["evidence_date"],
+                                                                         expires=c["evidence_expires"]),
+                         "raised": raised, "due": due, "overdue": due < today, "days_left": (due - today).days})
+    requests.sort(key=lambda r: (r["owner"], r["due"], r["id"]))
 
     def mean_score(ids):
         scores = [by_id[i]["score"] for i in ids]
@@ -189,7 +222,9 @@ def assess(company, knowledge, today=None, open_reviews=(), evidence=None, histo
             "detail": {"Failed test": "Security testing failed: " + ", ".join(sorted({t["id"] for t in failed})) + ".",
                        "Failed check": f"Management reports this control as {c['stated'].lower()}, but automated checks failed: "
                                        + "; ".join(f"{x['id']} {x['observed']}" for x in broken) + ".",
-                       "Evidence gap": "Management reports this control as implemented, but no evidence was provided.",
+                       "Evidence gap": (f"Management reports this control as implemented, but the evidence on file is dated "
+                                        f"{c['evidence_date']:%d %b %Y}, over 12 months ago." if c["evidence_expired"] else
+                                        "Management reports this control as implemented, but no evidence was provided."),
                        "Unassessed control": "No status was provided for this control.",
                        "Control gap": f"Management reports this control as {c['status_label'].lower()}."}[kind],
             "action": (f"Provide evidence: {c['evidence'][0].lower() + c['evidence'][1:]}" if kind == "Evidence gap" else
@@ -214,6 +249,25 @@ def assess(company, knowledge, today=None, open_reviews=(), evidence=None, histo
                             else "Excluded: no system in scope uses this (" + ", ".join(sorted({c["applies_when"] for c in linked if c.get("applies_when")})) + ")"),
                     "score": score, "status": coverage_label(score).replace("Met", "Implemented").replace("Partly met", "Partly implemented").replace("Not met", "Not implemented") if active else "Not applicable"})
 
+    # ISO 42001 clauses 4 to 10: the management system itself. Only management's statement decides readiness;
+    # related controls are shown as support, because a working control does not prove the clause.
+    clauses = []
+    stated_ms = {str(k): v or {} for k, v in (company.get("management_system") or {}).items()}
+    for k in knowledge["iso42001_clauses"]:
+        declared = stated_ms.get(k["ref"], {})
+        status = declared.get("status", "unknown")
+        evidence = declared.get("evidence") or ""
+        dated = declared.get("evidence_date")
+        expired = bool(dated and evidence and dated + timedelta(days=EVIDENCE_LIFE_DAYS) <= today)
+        linked = [by_id[i] for i in k["controls"] if by_id[i]["applies"]]
+        support = sum(c["score"] for c in linked) / len(linked) if linked else None
+        readiness = ("Ready" if status == "implemented" and evidence and not expired else
+                     "Partly ready" if status in ("implemented", "partial") else
+                     "Not ready" if status in ("planned", "not_implemented") else "Not assessed")
+        clauses.append({**k, "status": status, "status_label": STATUS_LABEL[status], "evidence_ref": evidence, "evidence_date": dated,
+                        "evidence_expired": expired, "owner": declared.get("owner") or company["roles"][k["owner_role"]],
+                        "linked": [c["id"] for c in linked], "support": support, "readiness": readiness})
+
     # SOC 2 Trust Services Criteria: which criteria the AI controls support. Ours, not an AICPA mapping.
     soc2 = []
     for ref, item in knowledge["soc2_tsc"].items():
@@ -228,7 +282,7 @@ def assess(company, knowledge, today=None, open_reviews=(), evidence=None, histo
     clocks = [{**k, "systems": hit} for k in knowledge["reporting_clocks"]
               if (hit := [s["id"] for s in systems if evaluate(k["when"], s["flags"])[0] is not False])]
     return {"today": today, "company": company, "systems": systems, "controls": controls, "obligations": obligations,
-            "risks": risks, "vendors": vendors, "tests": tests, "findings": findings, "soa": soa, "soc2": soc2, "clocks": clocks,
+            "risks": risks, "vendors": vendors, "tests": tests, "findings": findings, "requests": requests, "clauses": clauses, "soa": soa, "soc2": soc2, "clocks": clocks,
             "questions": sorted({q for o in obligations for q in o["questions"]}),
             "knowledge": knowledge, "reviews": list(open_reviews), "evidence": collected, "history": history,
             "verified": min(o["last_verified"] for o in knowledge["obligations"])}

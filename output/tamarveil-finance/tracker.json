@@ -214,5 +214,230 @@
   "reopened": 0,
   "severity": "Medium",
   "title": "Safe responses in chat systems"
+ },
+ "REQ-01": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Chief Compliance Officer",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "AI policy and governance programme"
+ },
+ "REQ-03": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Managing Director",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "Roles and executive accountability"
+ },
+ "REQ-04": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Head of Human Resources",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "AI literacy and role training"
+ },
+ "REQ-05": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Chief Risk Officer",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "AI risk assessment and treatment"
+ },
+ "REQ-06": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Company Secretary and Legal Head",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "Use-case intake and prohibited-use screening"
+ },
+ "REQ-08": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Company Secretary and Legal Head",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "Raising concerns about AI"
+ },
+ "REQ-09": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Data Protection Officer",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "Privacy by design for AI"
+ },
+ "REQ-10": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Chief Technology Officer",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "Data quality and provenance"
+ },
+ "REQ-11": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Chief Information Security Officer",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "Data leakage prevention for AI"
+ },
+ "REQ-12": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Chief Technology Officer",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "AI logging and traceability"
+ },
+ "REQ-13": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Head of Lending",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "Meaningful human oversight"
+ },
+ "REQ-17": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Chief Technology Officer",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "System documentation"
+ },
+ "REQ-18": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Chief Technology Officer",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "Accuracy and output validation"
+ },
+ "REQ-19": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Company Secretary and Legal Head",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "Transparency notices"
+ },
+ "REQ-20": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Chief Technology Officer",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "Marking of AI-generated content"
+ },
+ "REQ-21": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Company Secretary and Legal Head",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "Record retention for AI decisions"
+ },
+ "REQ-22": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Chief Technology Officer",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "Production monitoring"
+ },
+ "REQ-23": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Chief Information Security Officer",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "AI incident response"
+ },
+ "REQ-24": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Head of Lending",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "Explanation, appeal and human review"
+ },
+ "REQ-25": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Head of Vendor Management",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "AI vendor due diligence"
+ },
+ "REQ-26": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Company Secretary and Legal Head",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "AI contract safeguards"
+ },
+ "REQ-27": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Chief Technology Officer",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "Vendor change and exit plan"
+ },
+ "REQ-28": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Head of Internal Audit",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "Independent AI audit"
+ },
+ "REQ-29": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Chief Technology Officer",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "Change and retirement control"
+ },
+ "REQ-30": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Head of Lending",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "Safe responses in chat systems"
  }
 }

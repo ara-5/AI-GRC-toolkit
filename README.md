@@ -45,19 +45,22 @@ A rule match is one legal requirement that applies, or may apply, to one AI syst
 | File | Content |
 |---|---|
 | 01 AI Governance Policy | Permitted use, approvals, responsibilities |
-| 02 AI GRC Workbook | Inventory, applicability, risk register, control matrix, automated evidence, ISO 42001 Statement of Applicability, SOC 2 mapping, gap assessment, vendor risk, findings with overdue flags, finding history |
+| 02 AI GRC Workbook | Inventory, applicability, risk register, control matrix with evidence dates, automated evidence, ISO 42001 clauses 4 to 10 and Statement of Applicability, SOC 2 mapping, gap assessment, vendor risk, risk in money, findings with overdue flags, evidence requests, finding history |
 | 03 AI Impact Assessment | One for each higher-impact system |
 | 04 Third-Party AI Risk Assessment | Vendor ratings, gaps and contract clauses |
 | 05 AI Incident Response Plan | Escalation, playbooks and the reporting deadlines that may apply |
 | 06 AI Audit Report | Scope, control effectiveness, findings and actions |
 | 07 AI Security Test Plan | OWASP-based tests and their results |
 | 08 Agentic AI Standard | Only when a system acts through tools |
-| 09 Board Memo | One page |
-| 10 AI Risk Dashboard | Opens in any browser |
+| 09 Board Memo | One page, with the estimated yearly loss and which fixes cut it most |
+| 10 AI Risk Dashboard | Opens in any browser. Includes a trend of the headline figures across builds |
 | 11 AI Deadlines | Calendar file: requirement start dates, finding due dates and when evidence goes stale. Subscribe to it in Outlook, Google or Apple Calendar |
 | 12 OSCAL Assessment Results | The assessment in [OSCAL 1.1.3](https://pages.nist.gov/OSCAL/), NIST's machine-readable format, for GRC tools and auditors to import |
+| 13 Evidence Requests | What each owner is asked to send, with due dates, ready to paste into an email |
+| 14 ISO 42001 Readiness and Audit Plan | Clause-by-clause readiness for certification, a 12-month internal audit programme with sample sizes, and the figures for the next management review |
 | CHANGES.md | What changed since the last build, including findings opened, closed or reopened and why |
-| tracker.json | When each finding was first raised and when and why it closed. Due dates are counted from it, so they never move |
+| tracker.json | When each finding and evidence request was first raised and when and why it closed. Due dates are counted from it, so they never move |
+| trend.json | The headline figures on each day the reports changed, read back from git for earlier builds |
 
 To subscribe to a live calendar, add it by URL, for example `https://ara-5.github.io/AI-GRC-toolkit/larkmoor/11_AI_Deadlines.ics`. The control library itself is in [`oscal/ai-grc-catalog.json`](oscal/ai-grc-catalog.json). Both OSCAL files are checked against NIST's official schemas in the tests.
 
@@ -123,10 +126,12 @@ You need Python 3.11 or later. LibreOffice is optional: without it, Excel calcul
     pip install -r requirements.txt
     python grc.py new "Company Name"
 
-Fill in `companies/company-name.yaml`, then run:
+`new` asks plain questions: what the company does, then for each AI system who built it, where the people it affects are, what it decides and what data it uses. Only the company facts that matter for those regions are asked. Answer "not sure" when you do not know; the reports turn it into a question instead of guessing. The answers are checked before the file is saved. (`--blank` copies the empty template instead.) Then record control status and evidence in `companies/company-name.yaml` and run:
 
     python grc.py check company-name
     python grc.py build company-name
+
+Starting your own copy? Put it in a private repository of your own, then run `python grc.py clean-examples --yes` to remove the five fictional companies. It lists what it will remove first, and never touches a company file marked `fictional: false`.
 
 To check code-related controls against a real repository, list it under `evidence_sources` in the company file, sign in with `gh auth login` or set `GRC_EVIDENCE_TOKEN`, and run `python grc.py evidence company-name`.
 
@@ -135,6 +140,10 @@ The documents appear in `output/company-name/`. **Keep real company data in a pr
 Choose `UK` or `INDIA` for systems used there. For the UAE, choose the region by legal system: `UAE` for the mainland and ordinary free zones, `UAE-DIFC` or `UAE-ADGM` when the company or the processing is in that zone. The three have different data protection laws.
 
 Use `null` for company facts you do not know. Reports then show "Needs confirmation" instead of guessing.
+
+Give each piece of evidence a date (`evidence_date`). Evidence counts for 12 months; after that an implemented control drops to half credit. Undated, missing or soon-to-expire evidence becomes a request to the control's owner, in `13_Evidence_Requests.md` and the Evidence Requests sheet. A request closes by itself when the company file records current evidence.
+
+ISO 42001 certification audits check the management system (clauses 4 to 10) before the Annex A controls. Record each clause's status under `management_system`; only that statement decides readiness. Related controls are shown as support, because a working control does not prove a clause.
 
 Fill in the items marked `[To complete]` in Word. If you rebuild later, edited files are first copied to the company's `edited` folder, then replaced by fresh versions. Edits made in Excel are kept the same way, but are not read back: put lasting changes in the company file.
 
@@ -146,7 +155,7 @@ Start every session with one command. It lists everything that needs a person, a
 
 It sorts the list into **Do now** (overdue findings, rule changes to review, stale or unreadable evidence, an expiring token), **Coming up** (findings due and laws starting soon), **Routine** (sites to read by hand, questions that would settle scope, the human review) and **Health**. Run `python grc.py` on its own to see every command.
 
-Every Monday the [weekly workflow](.github/workflows/update.yml) does the routine work: it checks 41 official pages, collects and signs fresh evidence, rebuilds the reports whose content changed and opens a pull request **whose description is that same list**. Your part takes about ten minutes:
+Every Monday the [weekly workflow](.github/workflows/update.yml) does the routine work: it checks 43 official pages, collects and signs fresh evidence, rebuilds the reports whose content changed and opens a pull request **whose description is that same list**. Your part takes about ten minutes:
 
 1. Open the pull request and read the list, then each changed company's CHANGES.md.
 2. Review each rule change in `updates/REVIEW.md`. If the page changed a rule, edit [`knowledge/obligations.yaml`](knowledge/obligations.yaml). Then record your decision:
@@ -155,7 +164,12 @@ Every Monday the [weekly workflow](.github/workflows/update.yml) does the routin
 
 3. GitHub holds the tests on pull requests opened by a workflow: choose **Approve workflows to run**, then merge once they pass.
 
-Once a month, read the sites that block scripts (`status` names them) and record each one: `python grc.py checked uk-ico --note "No change to the ADM guidance"`.
+Once a month, read the 14 sites that block scripts (`status` names them) and record each one: `python grc.py checked uk-ico --note "No change to the ADM guidance"`. They were re-tested on 29 December 2026; the two that could be read by script (the Connecticut bill status page and the UK Parliament Bills API) are now checked automatically.
+
+Two more jobs the tool shortens:
+
+- **Chasing evidence.** `python grc.py requests larkmoor --owner "Head of Talent"` prints one owner's list, ready to send.
+- **Customer questionnaires.** `python grc.py answer larkmoor questions.xlsx` reads the column headed "Question" in a .csv or .xlsx file and writes a copy with a draft answer for each, a confidence level, whether it needs review, and the controls behind it. Answers come from the company's control status, so a missing control gives an honest "Not yet". Internal evidence names stay in the "Based on" column, for you, not the customer. Try it with [`examples/customer_ai_questionnaire.csv`](examples/customer_ai_questionnaire.csv).
 
 How rule changes are handled:
 
@@ -180,7 +194,7 @@ The rule base holds 77 requirements, each with a source, a date and a note on ho
 | UK | UK GDPR with the 2026 rules on automated decisions, Equality Act, data protection complaints, algorithmic transparency for government, FCA approach to AI |
 | India | Digital Personal Data Protection Act (main duties from 13 May 2027), current sensitive data rules, CERT-In reporting, AI content labels, central bank and securities rules on AI, Code on Wages |
 | UAE | Data protection, health data, labour and child safety laws, AI in federal government, Central Bank AI guidance, and the DIFC and ADGM data protection rules |
-| Standards | NIST AI RMF 1.0, ISO/IEC 42001, ISO/IEC 27001, OWASP lists for LLM and agentic applications, SOC 2 Trust Services Criteria (mapping only) |
+| Standards | NIST AI RMF 1.0, ISO/IEC 42001 (clauses 4 to 10 and Annex A), ISO/IEC 27001, OWASP lists for LLM and agentic applications, SOC 2 Trust Services Criteria (mapping only) |
 
 ## How it works
 
@@ -195,12 +209,14 @@ flowchart TD
     R --> K
     E --> S["Status list and weekly pull request"]
     E --> X["Calendar and OSCAL export"]
+    E --> Q["Evidence requests and questionnaire drafts"]
 ```
 
 | Folder | Purpose |
 |---|---|
 | `knowledge/` | Rules, controls, risks, standards, sources, SOC 2 criteria and automated checks, as dated and sourced data |
 | `companies/` | One file per company |
+| `examples/` | A sample customer questionnaire for `grc.py answer` |
 | `engine/` | Assessment logic and document builders |
 | `evidence/` | Automated evidence, one file per collection, with every API call and its fingerprint |
 | `oscal/` | The control library as an OSCAL catalog |
@@ -215,7 +231,8 @@ Each record links to the next: system, rule, control, risk, finding. One control
 
 Choices worth knowing:
 
-- "Implemented" counts in full only with an evidence reference. Without one it gets half credit and a finding.
+- "Implemented" counts in full only with an evidence reference under 12 months old. Without one it gets half credit and a finding.
+- Risk in money is a simplified FAIR-style estimate: likelihood sets how often a loss might happen, impact sets what one might cost, each as a low / likely / high range in [`knowledge/fair.yaml`](knowledge/fair.yaml), scaled by company size. A seeded simulation gives the average and bad-year figures, and each finding gets the yearly loss its fix would avoid. Every number is a stated assumption; a company can replace them under `quantification`.
 - Controls can remove at most 70 percent of a risk. This is an assumption; see the Settings sheet.
 - Security tests show "Not run" until you record a dated result with evidence.
 - Controls are assessed for the whole company, not system by system.
@@ -230,6 +247,9 @@ Choices worth knowing:
 - The SOC 2 mapping is ours, not the AICPA's. The AI controls support 52 of the 61 criteria; the other 9 need general IT and privacy controls. It is a readiness view, not a SOC 2 report.
 - Automated evidence covers GitHub repository settings and dependencies only. It says nothing about models, prompts or data outside the repository, or AI used through browsers and SaaS tools.
 - The AI first read is a draft. It can be wrong in either direction, which is why a person still accepts every change. Without an API key it is skipped.
+- The money figures are planning estimates from assumptions, not loss data, and treat risks as independent. Use them to rank work and to start a conversation with finance, not as a forecast.
+- Questionnaire answers are matched by shared words. A question phrased in an unusual way can match the wrong entry or none, which is why every answer is marked for review and the matched bank question is shown.
+- The ISO 42001 clause summaries are our own. Readiness rests on management's statement; only an accredited certification body can certify.
 - The OSCAL export is a readiness assessment in a standard format. It is not an audit opinion or an attestation, and its control ids are this toolkit's own.
 
 ## Licence

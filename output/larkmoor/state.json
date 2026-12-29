@@ -1,5 +1,5 @@
 {
- "built": "2026-12-28",
+ "built": "2026-12-29",
  "rules": {
   "EU-AIA-04 / SYS-001": [
    "Support AI literacy of staff",
@@ -715,20 +715,22 @@
    "Low"
   ]
  },
- "key": "a36b59d0bb5ca5d55e3f07514c659aa77d7fc547d308c92cfcc0fca7f7bda755",
+ "key": "50f32b333a6206d344138f2917b75d8096734c8e456400d95cdaf02bd4663c60",
  "files": {
-  "01_AI_Governance_Policy.docx": "68f589a9da975d74cf5618c76a7585bd942aa2499c376b2d2507207a7ef44fed",
-  "02_AI_GRC_Workbook.xlsx": "d18b96857e94d9809e7a69694a783dde4ee2b75b3deb14d1ea7ac655840a9c8f",
-  "03_AI_Impact_Assessment_SYS-002.docx": "89f77780aef872c2859a9d15a9348f632bc2a91b1b1abe60acd21ec5edfe84f3",
-  "03_AI_Impact_Assessment_SYS-004.docx": "ef85b9ec9614c257dfd171429f92c2ed9ffd6fd982cb37cc44ac1ee5ab0a1413",
-  "04_Third_Party_AI_Risk_Assessment.docx": "ba739ebdeea08b99f0a5a66214b5bcd824db3f2e967d2eaf7cdc3f5d66ed0ef1",
-  "05_AI_Incident_Response_Plan.docx": "d209a6e3f61ab1989a8df692a177f5b8a9d4d76330bd5870ad2549281af68d0e",
-  "06_AI_Audit_Report.docx": "9397a996d9b079f78575615e996aaacf460f03f4f635d2c4d408587e871745aa",
-  "07_AI_Security_Test_Plan.docx": "48199fae0c7fa1a07218defc44a98cfd8c945fe0e81222c7daf6662de8e60d1d",
-  "08_Agentic_AI_Standard.docx": "c2387646b515a79dead2f5147e23105a3af7a17b56e6e1702a75a8cfe6e23c9f",
-  "09_Board_Memo.docx": "abff9c092b51877352b3ebb87f0282b08acb5a29278d713ea6962fbabafc8119",
-  "10_AI_Risk_Dashboard.html": "1970cc5d9d706c42e2bd9492b197a524d417e7c1c3af363ff188283d5dfbd3a1",
-  "11_AI_Deadlines.ics": "8b855829aaf33c922361f29ac139e87188abf164d9a727429b780dd304b1d7b9",
-  "12_OSCAL_Assessment_Results.json": "933ab4cba9fe1a5cf671becb79a56f0b1ca86987ec60ad14bb7fc19c65bb6ec8"
+  "01_AI_Governance_Policy.docx": "a77ced7589b256378d49cb25e9b9bf805477f13639b244293d1605abf0759331",
+  "02_AI_GRC_Workbook.xlsx": "9fa9b0f62b97524af7104ba7bbcab7510ac848e23497be4c3b07a0c5b564a1ab",
+  "03_AI_Impact_Assessment_SYS-002.docx": "ca0cf5c34f46bd40023682c7e457d4d489120cd7c9ede574b09a83bc5216dcd6",
+  "03_AI_Impact_Assessment_SYS-004.docx": "8a93841a5fee6ddabc6cc2c66f211a7e25cc936f44b9e11062335a61fb853132",
+  "04_Third_Party_AI_Risk_Assessment.docx": "5dad8dfe1f675531d5b17da6d83a5cd613d57842812c0e47aa3bdce5b916e05c",
+  "05_AI_Incident_Response_Plan.docx": "7dac9e03da1eb62b5e9751975afda4ab250955b4286d84e75b5ca951a7069754",
+  "06_AI_Audit_Report.docx": "d57b3376fe9ba348097b36fad16ffd5c5e2d40658ad23d825efb07d39610dd65",
+  "07_AI_Security_Test_Plan.docx": "494f6401116cd3719829bdeeeac8552a9ac4a088cf09e6aeecdcc3015ce261a1",
+  "08_Agentic_AI_Standard.docx": "2a801635b1339a194bd82d51f491063b9092e0aa4d3e0dacfb6cfe5b84375b33",
+  "09_Board_Memo.docx": "546f017639e2c88a59588c8918a3a52acc826f063ebbf6365b8061a4da73b736",
+  "10_AI_Risk_Dashboard.html": "d363656b0baa3d204b5c376f1600f7c8dacdecdc0684d72a9c8db041386c03f4",
+  "11_AI_Deadlines.ics": "f1fc09a73495ca0dacb9ce9bd3395bc840c773d50f071f9390d0c21290484b2e",
+  "12_OSCAL_Assessment_Results.json": "b04d9f41aa260f98c1621e9fbe1631088cc79f578785599495ccf8df2d0d963c",
+  "13_Evidence_Requests.md": "75daf3a32d70c0ebb700831002e3ca9329184040c1eca4371ba6f75d5ff6628c",
+  "14_ISO42001_Readiness_and_Audit_Plan.docx": "2be2c2fb5d3929afc181ced08a59184cc26b7c3371dfe1b3449887fe3f7acf29"
  }
 }

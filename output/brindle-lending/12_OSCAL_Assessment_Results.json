@@ -1,10 +1,10 @@
 {
  "assessment-results": {
-  "uuid": "bb95aad0-2381-5036-9400-75ab6bb6ae08",
+  "uuid": "29c2c398-6aa4-568b-bb0b-9f178b0664ce",
   "metadata": {
    "title": "Brindle Lending: AI governance readiness assessment",
-   "last-modified": "2026-12-28T00:00:00Z",
-   "version": "2026-12-28",
+   "last-modified": "2026-12-29T00:00:00Z",
+   "version": "2026-12-29",
    "oscal-version": "1.1.3",
    "props": [
     {
@@ -21,10 +21,10 @@
   },
   "results": [
    {
-    "uuid": "c24a6f31-e422-5c2e-b13a-db3379afb216",
+    "uuid": "f71a9249-6c63-533d-8ef9-3302a8a2ac42",
     "title": "Automated AI governance assessment",
-    "description": "Rules applied to the company file on 28 December 2026.",
-    "start": "2026-12-28T00:00:00Z",
+    "description": "Rules applied to the company file on 29 December 2026.",
+    "start": "2026-12-29T00:00:00Z",
     "reviewed-controls": {
      "control-selections": [
       {
@@ -122,7 +122,7 @@
     },
     "observations": [
      {
-      "uuid": "230f76e6-397e-54fb-97aa-281b6315693c",
+      "uuid": "9b3e176a-7433-5f39-a1de-1209b2fa9e48",
       "title": "CTL-01 stated status",
       "description": "Management reports ai policy and governance programme as partial.",
       "props": [
@@ -143,7 +143,7 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z",
+      "collected": "2026-12-29T00:00:00Z",
       "relevant-evidence": [
        {
         "description": "EV-01 draft policy"
@@ -151,7 +151,7 @@
       ]
      },
      {
-      "uuid": "dd8342e6-b2ac-5e5d-a8de-eca6b3269c12",
+      "uuid": "22032eea-c4bb-5810-a248-538df0302533",
       "title": "CTL-02 stated status",
       "description": "Management reports ai system inventory as implemented.",
       "props": [
@@ -172,7 +172,7 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z",
+      "collected": "2026-12-29T00:00:00Z",
       "relevant-evidence": [
        {
         "description": "EV-02 model inventory"
@@ -180,7 +180,7 @@
       ]
      },
      {
-      "uuid": "62982694-bff4-5777-ba37-c58a65148ec0",
+      "uuid": "f69ac0c0-9f0a-5a9b-9ea4-fba909f1386b",
       "title": "CTL-03 stated status",
       "description": "Management reports roles and executive accountability as unknown.",
       "props": [
@@ -201,10 +201,10 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      },
      {
-      "uuid": "c56787d6-9588-51b8-9fdf-e494e0fc46df",
+      "uuid": "b5b4e56c-4e2d-5c33-9bca-c4a49c8afead",
       "title": "CTL-04 stated status",
       "description": "Management reports ai literacy and role training as unknown.",
       "props": [
@@ -225,10 +225,10 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      },
      {
-      "uuid": "04bf86f8-6b20-5e8d-ac3c-34024f8f46c2",
+      "uuid": "67797c63-760b-5d3d-8bd0-49211d5e6a0a",
       "title": "CTL-05 stated status",
       "description": "Management reports ai risk assessment and treatment as partial.",
       "props": [
@@ -249,7 +249,7 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z",
+      "collected": "2026-12-29T00:00:00Z",
       "relevant-evidence": [
        {
         "description": "EV-05 annual model review"
@@ -257,7 +257,7 @@
       ]
      },
      {
-      "uuid": "c9c49848-7eba-5c62-b95f-ceacbf43d0dc",
+      "uuid": "1b49ff20-b4d4-5b3a-9a4a-597421919c9c",
       "title": "CTL-06 stated status",
       "description": "Management reports use-case intake and prohibited-use screening as unknown.",
       "props": [
@@ -278,10 +278,10 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      },
      {
-      "uuid": "ae24b2d2-54e4-52ce-abd4-d0782b088272",
+      "uuid": "bb325044-3d59-58a4-a60e-a0831d003c66",
       "title": "CTL-07 stated status",
       "description": "Management reports ai impact assessment as unknown.",
       "props": [
@@ -302,10 +302,10 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      },
      {
-      "uuid": "75fbfd53-9337-5c8f-9786-7eb93a4edf52",
+      "uuid": "622ef660-878c-589d-bbe0-e09ecd714942",
       "title": "CTL-08 stated status",
       "description": "Management reports raising concerns about ai as unknown.",
       "props": [
@@ -326,10 +326,10 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      },
      {
-      "uuid": "2fe324b6-6cb0-52d6-bd49-8985d0cdf9fe",
+      "uuid": "0fd651e7-0ed1-5887-bce7-e8bb5b69a6d6",
       "title": "CTL-09 stated status",
       "description": "Management reports privacy by design for ai as unknown.",
       "props": [
@@ -350,10 +350,10 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      },
      {
-      "uuid": "412b1733-7101-5959-ab73-fde93e4a8e46",
+      "uuid": "3d23189d-81ef-5e4c-b0a1-8d81fdde3b51",
       "title": "CTL-10 stated status",
       "description": "Management reports data quality and provenance as unknown.",
       "props": [
@@ -374,10 +374,10 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      },
      {
-      "uuid": "dc59f384-3701-5e08-9575-73f54de4b416",
+      "uuid": "a2687d32-33af-5aa6-bebf-7c21d5f79252",
       "title": "CTL-11 stated status",
       "description": "Management reports data leakage prevention for ai as implemented.",
       "props": [
@@ -398,7 +398,7 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z",
+      "collected": "2026-12-29T00:00:00Z",
       "relevant-evidence": [
        {
         "description": "EV-11 access review"
@@ -406,7 +406,7 @@
       ]
      },
      {
-      "uuid": "3e3dde22-a1d9-5bc5-87b4-ee8ad0652d4a",
+      "uuid": "5c740b03-5037-5b12-8e8d-ddfc06bb7206",
       "title": "CTL-12 stated status",
       "description": "Management reports ai logging and traceability as unknown.",
       "props": [
@@ -427,10 +427,10 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      },
      {
-      "uuid": "63492fd0-6f3a-5a7e-848c-40e6a740b478",
+      "uuid": "768b2ff3-c598-5cd9-8610-08c748aa9419",
       "title": "CTL-13 stated status",
       "description": "Management reports meaningful human oversight as not implemented.",
       "props": [
@@ -451,10 +451,10 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      },
      {
-      "uuid": "614c117d-25bc-502a-8e86-a61d78771ed7",
+      "uuid": "464e4c1c-08ac-5fae-8cc0-774b3f67fd1c",
       "title": "CTL-14 stated status",
       "description": "Management reports ai security testing and red teaming as unknown.",
       "props": [
@@ -475,10 +475,10 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      },
      {
-      "uuid": "ed2c86a0-1ed3-5244-8be5-57f6da66606f",
+      "uuid": "80d6ef13-6130-547d-8e46-f4526fa68921",
       "title": "CTL-15 stated status",
       "description": "Management reports bias and fairness testing as implemented.",
       "props": [
@@ -499,7 +499,7 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z",
+      "collected": "2026-12-29T00:00:00Z",
       "relevant-evidence": [
        {
         "description": "EV-15 fair lending test 2026"
@@ -507,7 +507,7 @@
       ]
      },
      {
-      "uuid": "36a678a0-8fa8-56ca-a2e1-25917d464ce8",
+      "uuid": "bd083b1b-31fc-5463-932d-03b22d3be31d",
       "title": "CTL-16 stated status",
       "description": "Management reports validation and release approval as unknown.",
       "props": [
@@ -528,10 +528,10 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      },
      {
-      "uuid": "30b4d38e-f260-5ef0-99fe-33723e7a5cf6",
+      "uuid": "f8a9a4a6-5c48-5311-bb18-1d33230b1337",
       "title": "CTL-17 stated status",
       "description": "Management reports system documentation as unknown.",
       "props": [
@@ -552,10 +552,10 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      },
      {
-      "uuid": "b49bc944-f932-5634-964b-4b700b34ec5b",
+      "uuid": "b98b34d2-e50d-524a-b2e3-23645a77bce0",
       "title": "CTL-18 stated status",
       "description": "Management reports accuracy and output validation as unknown.",
       "props": [
@@ -576,10 +576,10 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      },
      {
-      "uuid": "9f52c5bd-c9c1-5966-9b0d-754127f01bae",
+      "uuid": "40e4306c-ad1d-5590-8490-db36dcf13246",
       "title": "CTL-19 stated status",
       "description": "Management reports transparency notices as partial.",
       "props": [
@@ -600,7 +600,7 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z",
+      "collected": "2026-12-29T00:00:00Z",
       "relevant-evidence": [
        {
         "description": "EV-19 chat banner"
@@ -608,7 +608,7 @@
       ]
      },
      {
-      "uuid": "553aad88-7623-5843-b14b-f1bc8a4cbaae",
+      "uuid": "24459202-a84a-5261-9cf5-a3d60d40a4fe",
       "title": "CTL-21 stated status",
       "description": "Management reports record retention for ai decisions as unknown.",
       "props": [
@@ -629,10 +629,10 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      },
      {
-      "uuid": "00e5c98c-db24-5c1f-a397-7fba0beaecb2",
+      "uuid": "9c2f2a5e-d82d-5f9d-961d-072ca210af28",
       "title": "CTL-22 stated status",
       "description": "Management reports production monitoring as unknown.",
       "props": [
@@ -653,10 +653,10 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      },
      {
-      "uuid": "f4059e2a-b855-5fda-988c-a035be746e42",
+      "uuid": "ed4de470-78b4-5156-ada4-dbd115cb03f9",
       "title": "CTL-23 stated status",
       "description": "Management reports ai incident response as unknown.",
       "props": [
@@ -677,10 +677,10 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      },
      {
-      "uuid": "e80f0754-df30-5b5a-9581-51b817be4a31",
+      "uuid": "5c42c824-d9b7-550e-b085-db4bbda10c9e",
       "title": "CTL-24 stated status",
       "description": "Management reports explanation, appeal and human review as implemented.",
       "props": [
@@ -701,7 +701,7 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z",
+      "collected": "2026-12-29T00:00:00Z",
       "relevant-evidence": [
        {
         "description": "EV-24 adverse action letters"
@@ -709,7 +709,7 @@
       ]
      },
      {
-      "uuid": "9e25507f-6788-56f6-a932-b87b4009f536",
+      "uuid": "8d4ee97d-6d0a-5ef3-81ed-80e43011d655",
       "title": "CTL-25 stated status",
       "description": "Management reports ai vendor due diligence as unknown.",
       "props": [
@@ -730,10 +730,10 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      },
      {
-      "uuid": "898b9e69-6144-5234-9124-c3ebba7f412a",
+      "uuid": "86109a3b-6e83-5992-a9ae-5bc22dca5a58",
       "title": "CTL-26 stated status",
       "description": "Management reports ai contract safeguards as unknown.",
       "props": [
@@ -754,10 +754,10 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      },
      {
-      "uuid": "7389d046-288b-5626-bf92-95d2cba14af5",
+      "uuid": "7b59d09a-c191-5b83-8776-78e7c7cddea7",
       "title": "CTL-27 stated status",
       "description": "Management reports vendor change and exit plan as unknown.",
       "props": [
@@ -778,10 +778,10 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      },
      {
-      "uuid": "4faf2cea-13c0-53d0-a102-56186b849fc1",
+      "uuid": "ec565f90-fd57-536a-8538-d953e011d0d6",
       "title": "CTL-28 stated status",
       "description": "Management reports independent ai audit as unknown.",
       "props": [
@@ -802,10 +802,10 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      },
      {
-      "uuid": "268ee59e-1e84-50fe-bbaa-17f7a5267f8e",
+      "uuid": "49df5e52-5612-5900-a870-a1feffe2e90c",
       "title": "CTL-29 stated status",
       "description": "Management reports change and retirement control as unknown.",
       "props": [
@@ -826,10 +826,10 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      },
      {
-      "uuid": "b11975fd-7d59-5811-bbe6-f6dcf30032c3",
+      "uuid": "b92a65e6-373f-58eb-9104-ce01abd9dbb1",
       "title": "CTL-30 stated status",
       "description": "Management reports safe responses in chat systems as unknown.",
       "props": [
@@ -850,12 +850,12 @@
       "types": [
        "control-objective"
       ],
-      "collected": "2026-12-28T00:00:00Z"
+      "collected": "2026-12-29T00:00:00Z"
      }
     ],
     "findings": [
      {
-      "uuid": "656577a8-e645-5673-8925-67da1ec39715",
+      "uuid": "a64b77d9-0671-5e85-afe5-7cd9f5eab7db",
       "title": "CTL-01 AI policy and governance programme",
       "description": "Management reports this control as partial. Action: Approve and publish the AI Governance Policy; schedule an annual review",
       "target": {
@@ -868,7 +868,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "230f76e6-397e-54fb-97aa-281b6315693c"
+        "observation-uuid": "9b3e176a-7433-5f39-a1de-1209b2fa9e48"
        }
       ],
       "props": [
@@ -905,7 +905,7 @@
       ]
      },
      {
-      "uuid": "cddc6dcf-c3d3-5a98-9fc6-945ec2a9770f",
+      "uuid": "36f0ad95-fcfa-5d76-ab2c-0ce6708eb540",
       "title": "CTL-02 AI system inventory",
       "description": "Control reported as implemented with evidence; no automated check contradicts it.",
       "target": {
@@ -918,12 +918,12 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "dd8342e6-b2ac-5e5d-a8de-eca6b3269c12"
+        "observation-uuid": "22032eea-c4bb-5810-a248-538df0302533"
        }
       ]
      },
      {
-      "uuid": "1224a67d-ab2a-5cce-bfd7-e477d335b8d2",
+      "uuid": "983ba1fc-d6bb-5927-aebf-bd2c463b4084",
       "title": "CTL-03 Roles and executive accountability",
       "description": "No status was provided for this control. Action: Approve the RACI and hold quarterly AI governance committee meetings",
       "target": {
@@ -936,7 +936,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "62982694-bff4-5777-ba37-c58a65148ec0"
+        "observation-uuid": "f69ac0c0-9f0a-5a9b-9ea4-fba909f1386b"
        }
       ],
       "props": [
@@ -973,7 +973,7 @@
       ]
      },
      {
-      "uuid": "f012498d-68b8-5a98-9f07-672ab9c9db20",
+      "uuid": "698a089a-20b8-5aef-b12d-fff62f9ca83d",
       "title": "CTL-04 AI literacy and role training",
       "description": "No status was provided for this control. Action: Deliver baseline AI training to all users and role training to reviewers and developers",
       "target": {
@@ -986,7 +986,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "c56787d6-9588-51b8-9fdf-e494e0fc46df"
+        "observation-uuid": "b5b4e56c-4e2d-5c33-9bca-c4a49c8afead"
        }
       ],
       "props": [
@@ -1023,7 +1023,7 @@
       ]
      },
      {
-      "uuid": "eb8dbc7e-c461-549b-9a67-5f5aab4a3660",
+      "uuid": "fd2844df-3b97-5c83-aba3-712bce78dcf9",
       "title": "CTL-05 AI risk assessment and treatment",
       "description": "Management reports this control as partial. Action: Assess every live system and record treatment and acceptance decisions",
       "target": {
@@ -1036,7 +1036,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "04bf86f8-6b20-5e8d-ac3c-34024f8f46c2"
+        "observation-uuid": "67797c63-760b-5d3d-8bd0-49211d5e6a0a"
        }
       ],
       "props": [
@@ -1073,7 +1073,7 @@
       ]
      },
      {
-      "uuid": "f7fc0ef4-d788-5d49-a417-e8e613f54111",
+      "uuid": "e4758e6a-c1fe-53d2-8428-85112240b68d",
       "title": "CTL-06 Use-case intake and prohibited-use screening",
       "description": "No status was provided for this control. Action: Make intake approval mandatory in procurement and release workflows",
       "target": {
@@ -1086,7 +1086,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "c9c49848-7eba-5c62-b95f-ceacbf43d0dc"
+        "observation-uuid": "1b49ff20-b4d4-5b3a-9a4a-597421919c9c"
        }
       ],
       "props": [
@@ -1123,7 +1123,7 @@
       ]
      },
      {
-      "uuid": "bb4f0a5c-a2fb-5cf4-bbcc-3999bd9a09d2",
+      "uuid": "b6b57cfd-6977-5035-82ed-06fb75e716c1",
       "title": "CTL-07 AI impact assessment",
       "description": "No status was provided for this control. Action: Complete and sign the impact assessment before launch or continued use",
       "target": {
@@ -1136,7 +1136,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "ae24b2d2-54e4-52ce-abd4-d0782b088272"
+        "observation-uuid": "bb325044-3d59-58a4-a60e-a0831d003c66"
        }
       ],
       "props": [
@@ -1173,7 +1173,7 @@
       ]
      },
      {
-      "uuid": "139db82d-2707-539f-ab70-c954335b5487",
+      "uuid": "6ebc6786-baa0-5c0e-b858-3524926241a6",
       "title": "CTL-08 Raising concerns about AI",
       "description": "No status was provided for this control. Action: Open a reporting channel and publish how concerns are handled",
       "target": {
@@ -1186,7 +1186,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "75fbfd53-9337-5c8f-9786-7eb93a4edf52"
+        "observation-uuid": "622ef660-878c-589d-bbe0-e09ecd714942"
        }
       ],
       "props": [
@@ -1223,7 +1223,7 @@
       ]
      },
      {
-      "uuid": "bbc87a6c-8fdf-56b2-b16b-870adbe8f295",
+      "uuid": "298d9ad4-ae4a-5c26-8a9d-9208e4179d5a",
       "title": "CTL-09 Privacy by design for AI",
       "description": "No status was provided for this control. Action: Record each AI processing purpose and apply minimisation and retention limits",
       "target": {
@@ -1236,7 +1236,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "2fe324b6-6cb0-52d6-bd49-8985d0cdf9fe"
+        "observation-uuid": "0fd651e7-0ed1-5887-bce7-e8bb5b69a6d6"
        }
       ],
       "props": [
@@ -1273,7 +1273,7 @@
       ]
      },
      {
-      "uuid": "57dc6e7e-a0cf-57d3-95ac-c7e61c30bb5d",
+      "uuid": "aabf1779-4206-5919-9c1f-8351d2b6328a",
       "title": "CTL-10 Data quality and provenance",
       "description": "No status was provided for this control. Action: Create dataset records covering source, rights, quality and known gaps",
       "target": {
@@ -1286,7 +1286,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "412b1733-7101-5959-ab73-fde93e4a8e46"
+        "observation-uuid": "3d23189d-81ef-5e4c-b0a1-8d81fdde3b51"
        }
       ],
       "props": [
@@ -1323,7 +1323,7 @@
       ]
      },
      {
-      "uuid": "00b2b1b7-4a60-566c-b26e-10b2c3041930",
+      "uuid": "5e6f743a-48fa-5a6c-b6fa-4276ce909280",
       "title": "CTL-11 Data leakage prevention for AI",
       "description": "Control reported as implemented with evidence; no automated check contradicts it.",
       "target": {
@@ -1336,12 +1336,12 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "dc59f384-3701-5e08-9575-73f54de4b416"
+        "observation-uuid": "a2687d32-33af-5aa6-bebf-7c21d5f79252"
        }
       ]
      },
      {
-      "uuid": "81f0e36f-c037-52c0-8304-dd73a50f0d11",
+      "uuid": "d96c87b9-3af6-5175-bba0-bee29026a7b7",
       "title": "CTL-12 AI logging and traceability",
       "description": "No status was provided for this control. Action: Log prompts, outputs, versions, tool calls and human overrides with restricted access",
       "target": {
@@ -1354,7 +1354,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "3e3dde22-a1d9-5bc5-87b4-ee8ad0652d4a"
+        "observation-uuid": "5c740b03-5037-5b12-8e8d-ddfc06bb7206"
        }
       ],
       "props": [
@@ -1391,7 +1391,7 @@
       ]
      },
      {
-      "uuid": "87c9d14d-9989-531e-8b46-967c4f0bc25e",
+      "uuid": "466b24e5-8b80-5b3e-98ed-a0528277bf90",
       "title": "CTL-13 Meaningful human oversight",
       "description": "Management reports this control as not implemented. Action: Define reviewer authority and measure how often reviewers change the AI outcome",
       "target": {
@@ -1404,7 +1404,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "63492fd0-6f3a-5a7e-848c-40e6a740b478"
+        "observation-uuid": "768b2ff3-c598-5cd9-8610-08c748aa9419"
        }
       ],
       "props": [
@@ -1441,7 +1441,7 @@
       ]
      },
      {
-      "uuid": "8dd0285f-80cc-5c91-9ed8-126da6be3040",
+      "uuid": "b751afe5-5424-57fe-a773-068911001ed1",
       "title": "CTL-14 AI security testing and red teaming",
       "description": "No status was provided for this control. Action: Run the AI Security Test Plan and fix or accept every failure",
       "target": {
@@ -1454,7 +1454,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "614c117d-25bc-502a-8e86-a61d78771ed7"
+        "observation-uuid": "464e4c1c-08ac-5fae-8cc0-774b3f67fd1c"
        }
       ],
       "props": [
@@ -1491,7 +1491,7 @@
       ]
      },
      {
-      "uuid": "d6fab347-ae39-5c27-bf95-19e32997ab6a",
+      "uuid": "1d808cae-c287-5f9f-8351-c44190e50c8a",
       "title": "CTL-15 Bias and fairness testing",
       "description": "Control reported as implemented with evidence; no automated check contradicts it.",
       "target": {
@@ -1504,12 +1504,12 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "ed2c86a0-1ed3-5244-8be5-57f6da66606f"
+        "observation-uuid": "80d6ef13-6130-547d-8e46-f4526fa68921"
        }
       ]
      },
      {
-      "uuid": "185b699c-a756-5b69-8a8c-fb7ca4be1793",
+      "uuid": "72e63839-23a4-5669-9c17-3ec5038176ca",
       "title": "CTL-16 Validation and release approval",
       "description": "No status was provided for this control. Action: Set acceptance criteria and block releases that lack evaluation results",
       "target": {
@@ -1522,7 +1522,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "36a678a0-8fa8-56ca-a2e1-25917d464ce8"
+        "observation-uuid": "bd083b1b-31fc-5463-932d-03b22d3be31d"
        }
       ],
       "props": [
@@ -1559,7 +1559,7 @@
       ]
      },
      {
-      "uuid": "d7064874-cf4b-58ea-b0ca-5adfa3c0202b",
+      "uuid": "3fdbfae6-2122-58fa-a9b8-1a3bb7fcfbfb",
       "title": "CTL-17 System documentation",
       "description": "No status was provided for this control. Action: Write a system card and instructions for use for every production system",
       "target": {
@@ -1572,7 +1572,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "30b4d38e-f260-5ef0-99fe-33723e7a5cf6"
+        "observation-uuid": "f8a9a4a6-5c48-5311-bb18-1d33230b1337"
        }
       ],
       "props": [
@@ -1609,7 +1609,7 @@
       ]
      },
      {
-      "uuid": "bf398bb3-80a8-5622-a826-669ac547adc2",
+      "uuid": "0f210cf8-1bd9-5cac-a01d-0a0b7e3da66a",
       "title": "CTL-18 Accuracy and output validation",
       "description": "No status was provided for this control. Action: Set accuracy thresholds and validate outputs before display or execution",
       "target": {
@@ -1622,7 +1622,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "b49bc944-f932-5634-964b-4b700b34ec5b"
+        "observation-uuid": "b98b34d2-e50d-524a-b2e3-23645a77bce0"
        }
       ],
       "props": [
@@ -1659,7 +1659,7 @@
       ]
      },
      {
-      "uuid": "e6ac29af-6727-566d-b578-1d74f384ddb0",
+      "uuid": "28f9335a-1490-5af5-abf3-656e89843124",
       "title": "CTL-19 Transparency notices",
       "description": "Management reports this control as partial. Action: Publish notices at the point of interaction and before consequential use",
       "target": {
@@ -1672,7 +1672,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "9f52c5bd-c9c1-5966-9b0d-754127f01bae"
+        "observation-uuid": "40e4306c-ad1d-5590-8490-db36dcf13246"
        }
       ],
       "props": [
@@ -1709,7 +1709,7 @@
       ]
      },
      {
-      "uuid": "26a6f4aa-74cf-5d4e-a4f9-82256b33b257",
+      "uuid": "64a8c828-b303-59ad-a96e-8508f518b19c",
       "title": "CTL-21 Record retention for AI decisions",
       "description": "No status was provided for this control. Action: Set retention by jurisdiction and apply it to logs, criteria and notices",
       "target": {
@@ -1722,7 +1722,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "553aad88-7623-5843-b14b-f1bc8a4cbaae"
+        "observation-uuid": "24459202-a84a-5261-9cf5-a3d60d40a4fe"
        }
       ],
       "props": [
@@ -1759,7 +1759,7 @@
       ]
      },
      {
-      "uuid": "9240ff82-6b18-56c0-a913-a45eb2b8e1fc",
+      "uuid": "19a70671-2595-537c-b0bb-23d4f4f1edb2",
       "title": "CTL-22 Production monitoring",
       "description": "No status was provided for this control. Action: Define metrics and thresholds and route alerts to the system owner",
       "target": {
@@ -1772,7 +1772,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "00e5c98c-db24-5c1f-a397-7fba0beaecb2"
+        "observation-uuid": "9c2f2a5e-d82d-5f9d-961d-072ca210af28"
        }
       ],
       "props": [
@@ -1809,7 +1809,7 @@
       ]
      },
      {
-      "uuid": "44f14e8e-b8f8-5339-9182-ae456e184f5a",
+      "uuid": "8755fd4c-dac1-5cd2-a0d6-cd85532760af",
       "title": "CTL-23 AI incident response",
       "description": "No status was provided for this control. Action: Approve the AI Incident Response Plan and exercise it twice a year",
       "target": {
@@ -1822,7 +1822,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "f4059e2a-b855-5fda-988c-a035be746e42"
+        "observation-uuid": "ed4de470-78b4-5156-ada4-dbd115cb03f9"
        }
       ],
       "props": [
@@ -1859,7 +1859,7 @@
       ]
      },
      {
-      "uuid": "95bc7bdc-2ed8-5929-af04-5c3603470ae3",
+      "uuid": "20465c5c-1910-5dc6-b5e3-b2d985c43ff5",
       "title": "CTL-24 Explanation, appeal and human review",
       "description": "Control reported as implemented with evidence; no automated check contradicts it.",
       "target": {
@@ -1872,12 +1872,12 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "e80f0754-df30-5b5a-9581-51b817be4a31"
+        "observation-uuid": "5c42c824-d9b7-550e-b085-db4bbda10c9e"
        }
       ]
      },
      {
-      "uuid": "fdae2d34-ca60-5850-9352-5d360b735f47",
+      "uuid": "6e60a210-7e4b-506e-a6f0-c1a2bb60c755",
       "title": "CTL-25 AI vendor due diligence",
       "description": "No status was provided for this control. Action: Assess every AI vendor and close open questions before renewal",
       "target": {
@@ -1890,7 +1890,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "9e25507f-6788-56f6-a932-b87b4009f536"
+        "observation-uuid": "8d4ee97d-6d0a-5ef3-81ed-80e43011d655"
        }
       ],
       "props": [
@@ -1927,7 +1927,7 @@
       ]
      },
      {
-      "uuid": "cf1d62d6-aa9f-549f-9543-6245ff4d26dd",
+      "uuid": "ba50afbc-c026-5bee-830e-8dde2b58d3fe",
       "title": "CTL-26 AI contract safeguards",
       "description": "No status was provided for this control. Action: Add AI clauses and data processing terms at signature or renewal",
       "target": {
@@ -1940,7 +1940,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "898b9e69-6144-5234-9124-c3ebba7f412a"
+        "observation-uuid": "86109a3b-6e83-5992-a9ae-5bc22dca5a58"
        }
       ],
       "props": [
@@ -1977,7 +1977,7 @@
       ]
      },
      {
-      "uuid": "dddbbc10-081b-51b0-8f4c-a451e86165fe",
+      "uuid": "81ae27ed-6452-5731-89bb-88fbeeacd057",
       "title": "CTL-27 Vendor change and exit plan",
       "description": "No status was provided for this control. Action: Pin model versions, retest on change and prove a fallback",
       "target": {
@@ -1990,7 +1990,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "7389d046-288b-5626-bf92-95d2cba14af5"
+        "observation-uuid": "7b59d09a-c191-5b83-8776-78e7c7cddea7"
        }
       ],
       "props": [
@@ -2027,7 +2027,7 @@
       ]
      },
      {
-      "uuid": "c0f664da-41f1-5a25-8d05-7c7347956b37",
+      "uuid": "5b78f07e-2869-5c5d-bd4e-6bff7fac98d8",
       "title": "CTL-28 Independent AI audit",
       "description": "No status was provided for this control. Action: Schedule an independent review at least yearly and track actions to closure",
       "target": {
@@ -2040,7 +2040,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "4faf2cea-13c0-53d0-a102-56186b849fc1"
+        "observation-uuid": "ec565f90-fd57-536a-8538-d953e011d0d6"
        }
       ],
       "props": [
@@ -2077,7 +2077,7 @@
       ]
      },
      {
-      "uuid": "3f20cfdd-9b22-5a20-b235-9ba35794f236",
+      "uuid": "cce01632-6d58-5495-8cfa-585d405109b1",
       "title": "CTL-29 Change and retirement control",
       "description": "No status was provided for this control. Action: Treat model, prompt and tool changes as controlled changes with regression tests",
       "target": {
@@ -2090,7 +2090,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "268ee59e-1e84-50fe-bbaa-17f7a5267f8e"
+        "observation-uuid": "49df5e52-5612-5900-a870-a1feffe2e90c"
        }
       ],
       "props": [
@@ -2127,7 +2127,7 @@
       ]
      },
      {
-      "uuid": "38ca3178-5f68-56b8-8d6d-e72630ff475b",
+      "uuid": "bee5f32f-a1b9-5995-874b-645b461200e2",
       "title": "CTL-30 Safe responses in chat systems",
       "description": "No status was provided for this control. Action: Add crisis, age and out-of-scope handling with fast human handover",
       "target": {
@@ -2140,7 +2140,7 @@
       },
       "related-observations": [
        {
-        "observation-uuid": "b11975fd-7d59-5811-bbe6-f6dcf30032c3"
+        "observation-uuid": "b92a65e6-373f-58eb-9104-ce01abd9dbb1"
        }
       ],
       "props": [
