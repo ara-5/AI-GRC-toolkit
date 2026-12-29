@@ -192,6 +192,37 @@
       ]
      },
      {
+      "uuid": "8fff8d85-57d8-5bb7-8979-56d19934b399",
+      "title": "G13 AI services used in the code are in the AI inventory",
+      "description": "Expected: Every AI SDK in the repository's dependency graph is recorded under declared_ai for this evidence source. Observed: AI packages found, all recorded: anthropic. Does not prove: That no AI is used elsewhere: through browsers, SaaS tools, plain HTTP calls without an SDK, or other repositories. Packages are matched against knowledge/ai_packages.yaml, which can miss new ones.",
+      "props": [
+       {
+        "name": "check-id",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "G13"
+       },
+       {
+        "name": "result",
+        "ns": "https://github.com/ara-5/AI-GRC-toolkit/ns/oscal",
+        "value": "pass"
+       }
+      ],
+      "methods": [
+       "TEST"
+      ],
+      "types": [
+       "finding"
+      ],
+      "collected": "2026-12-28T18:22:07Z",
+      "expires": "2027-01-27T18:22:07Z",
+      "relevant-evidence": [
+       {
+        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1822.json",
+        "description": "Read-only API record evidence/larkmoor/2026-12-28T1822.json"
+       }
+      ]
+     },
+     {
       "uuid": "3a8bc98d-1215-5aa2-8e5f-564f4df19962",
       "title": "CTL-03 stated status",
       "description": "Management reports roles and executive accountability as implemented.",
@@ -361,7 +392,7 @@
       "collected": "2026-12-28T00:00:00Z"
      },
      {
-      "uuid": "3edb38cc-0525-5202-b15a-4de2e3baa896",
+      "uuid": "1fd0b2fb-ea34-57bb-89e9-f8d482238931",
       "title": "G12 Outsiders can report a security problem privately",
       "description": "Expected: Private vulnerability reporting is on, or the repository has a SECURITY.md file. Observed: Private vulnerability reporting: on; Security policy: SECURITY.md. Does not prove: That staff can raise AI concerns safely, or that reports are answered.",
       "props": [
@@ -382,12 +413,12 @@
       "types": [
        "finding"
       ],
-      "collected": "2026-12-28T16:46:42Z",
-      "expires": "2027-01-27T16:46:42Z",
+      "collected": "2026-12-28T18:22:07Z",
+      "expires": "2027-01-27T18:22:07Z",
       "relevant-evidence": [
        {
-        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1646.json",
-        "description": "Read-only API record evidence/larkmoor/2026-12-28T1646.json"
+        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1822.json",
+        "description": "Read-only API record evidence/larkmoor/2026-12-28T1822.json"
        }
       ]
      },
@@ -479,7 +510,7 @@
       ]
      },
      {
-      "uuid": "c87075c5-9fdb-5c84-94b8-ececdda856df",
+      "uuid": "da8984f4-ba6b-58a0-8d6c-fe065c567348",
       "title": "G05 Secret scanning is on",
       "description": "Expected: Secret scanning is enabled. Observed: Secret scanning: enabled. Does not prove: Anything about personal or confidential data in prompts, outputs or logs. It covers credentials in code only.",
       "props": [
@@ -500,17 +531,17 @@
       "types": [
        "finding"
       ],
-      "collected": "2026-12-28T16:46:42Z",
-      "expires": "2027-01-27T16:46:42Z",
+      "collected": "2026-12-28T18:22:07Z",
+      "expires": "2027-01-27T18:22:07Z",
       "relevant-evidence": [
        {
-        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1646.json",
-        "description": "Read-only API record evidence/larkmoor/2026-12-28T1646.json"
+        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1822.json",
+        "description": "Read-only API record evidence/larkmoor/2026-12-28T1822.json"
        }
       ]
      },
      {
-      "uuid": "d648823f-2566-55fe-996d-67d303c5904f",
+      "uuid": "60c59c72-cb2d-5396-9a2a-f0779243af48",
       "title": "G06 Pushes that contain secrets are blocked",
       "description": "Expected: Push protection is enabled. Observed: Push protection: enabled. Does not prove: Protection for secrets that the scanner does not recognise.",
       "props": [
@@ -531,17 +562,17 @@
       "types": [
        "finding"
       ],
-      "collected": "2026-12-28T16:46:42Z",
-      "expires": "2027-01-27T16:46:42Z",
+      "collected": "2026-12-28T18:22:07Z",
+      "expires": "2027-01-27T18:22:07Z",
       "relevant-evidence": [
        {
-        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1646.json",
-        "description": "Read-only API record evidence/larkmoor/2026-12-28T1646.json"
+        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1822.json",
+        "description": "Read-only API record evidence/larkmoor/2026-12-28T1822.json"
        }
       ]
      },
      {
-      "uuid": "e0a1be96-f97f-5cff-867f-531e82dbc164",
+      "uuid": "9321c54e-7161-5650-8482-aa9ec4c83a32",
       "title": "G07 No exposed secrets are left open",
       "description": "Expected: No open secret scanning alerts. Observed: No open secret scanning alerts. Does not prove: That secrets exposed before scanning began have been rotated.",
       "props": [
@@ -562,12 +593,12 @@
       "types": [
        "finding"
       ],
-      "collected": "2026-12-28T16:46:42Z",
-      "expires": "2027-01-27T16:46:42Z",
+      "collected": "2026-12-28T18:22:07Z",
+      "expires": "2027-01-27T18:22:07Z",
       "relevant-evidence": [
        {
-        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1646.json",
-        "description": "Read-only API record evidence/larkmoor/2026-12-28T1646.json"
+        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1822.json",
+        "description": "Read-only API record evidence/larkmoor/2026-12-28T1822.json"
        }
       ]
      },
@@ -659,7 +690,7 @@
       ]
      },
      {
-      "uuid": "4b3a9348-a697-526d-b7a9-8655a9ad9adb",
+      "uuid": "7a8154da-1165-5267-ae24-10b6d0824b11",
       "title": "G08 Vulnerable dependencies are reported",
       "description": "Expected: Dependabot alerts are enabled. Observed: Dependabot alerts: enabled. Does not prove: That alerts are read and fixed on time, or that model files and AI services are covered.",
       "props": [
@@ -680,17 +711,17 @@
       "types": [
        "finding"
       ],
-      "collected": "2026-12-28T16:46:42Z",
-      "expires": "2027-01-27T16:46:42Z",
+      "collected": "2026-12-28T18:22:07Z",
+      "expires": "2027-01-27T18:22:07Z",
       "relevant-evidence": [
        {
-        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1646.json",
-        "description": "Read-only API record evidence/larkmoor/2026-12-28T1646.json"
+        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1822.json",
+        "description": "Read-only API record evidence/larkmoor/2026-12-28T1822.json"
        }
       ]
      },
      {
-      "uuid": "dfa81e16-a34f-5f29-b786-711b848ffde7",
+      "uuid": "73552ac6-d331-5cbf-978c-b2a875d7c028",
       "title": "G09 No serious dependency vulnerabilities are left open",
       "description": "Expected: No open critical or high Dependabot alerts. Observed: No open critical or high dependency alerts. Does not prove: Resistance to AI attacks such as prompt injection. That needs the AI Security Test Plan.",
       "props": [
@@ -711,17 +742,17 @@
       "types": [
        "finding"
       ],
-      "collected": "2026-12-28T16:46:42Z",
-      "expires": "2027-01-27T16:46:42Z",
+      "collected": "2026-12-28T18:22:07Z",
+      "expires": "2027-01-27T18:22:07Z",
       "relevant-evidence": [
        {
-        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1646.json",
-        "description": "Read-only API record evidence/larkmoor/2026-12-28T1646.json"
+        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1822.json",
+        "description": "Read-only API record evidence/larkmoor/2026-12-28T1822.json"
        }
       ]
      },
      {
-      "uuid": "26feaea1-1473-5337-b7d6-2f0f5cf61aa8",
+      "uuid": "2a1e22a8-f3a3-52b6-97c0-7295bf46400d",
       "title": "G10 Code is scanned for security flaws",
       "description": "Expected: Code scanning has at least one analysis. Observed: Latest analysis by CodeQL on 2026-12-28. Does not prove: That findings are fixed, or anything about the model itself.",
       "props": [
@@ -742,12 +773,12 @@
       "types": [
        "finding"
       ],
-      "collected": "2026-12-28T16:46:42Z",
-      "expires": "2027-01-27T16:46:42Z",
+      "collected": "2026-12-28T18:22:07Z",
+      "expires": "2027-01-27T18:22:07Z",
       "relevant-evidence": [
        {
-        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1646.json",
-        "description": "Read-only API record evidence/larkmoor/2026-12-28T1646.json"
+        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1822.json",
+        "description": "Read-only API record evidence/larkmoor/2026-12-28T1822.json"
        }
       ]
      },
@@ -805,7 +836,7 @@
       ]
      },
      {
-      "uuid": "9dacfd6a-9d50-5e9c-91f4-184410992e4f",
+      "uuid": "c3575650-ca21-5b74-81c3-99283549dc9d",
       "title": "G03 Checks must pass before a change is merged",
       "description": "Expected: Branch protection or a ruleset lists required status checks. Observed: Required checks: tests. Does not prove: That the checks test anything meaningful, or that acceptance criteria for model quality exist.",
       "props": [
@@ -826,17 +857,17 @@
       "types": [
        "finding"
       ],
-      "collected": "2026-12-28T16:46:42Z",
-      "expires": "2027-01-27T16:46:42Z",
+      "collected": "2026-12-28T18:22:07Z",
+      "expires": "2027-01-27T18:22:07Z",
       "relevant-evidence": [
        {
-        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1646.json",
-        "description": "Read-only API record evidence/larkmoor/2026-12-28T1646.json"
+        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1822.json",
+        "description": "Read-only API record evidence/larkmoor/2026-12-28T1822.json"
        }
       ]
      },
      {
-      "uuid": "bb1a9b3c-7a90-5358-aa1b-f49561b82e39",
+      "uuid": "51a2d8f8-2e33-5749-8e54-71aa9df4e0fc",
       "title": "G04 Tests run automatically on every change",
       "description": "Expected: A workflow triggered by push or pull request runs the test suite. Observed: Tests run on change in: Tests (pull_request, push, workflow_dispatch). Does not prove: That the tests cover the AI system's behaviour. Passing tests are not a release approval.",
       "props": [
@@ -857,12 +888,12 @@
       "types": [
        "finding"
       ],
-      "collected": "2026-12-28T16:46:42Z",
-      "expires": "2027-01-27T16:46:42Z",
+      "collected": "2026-12-28T18:22:07Z",
+      "expires": "2027-01-27T18:22:07Z",
       "relevant-evidence": [
        {
-        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1646.json",
-        "description": "Read-only API record evidence/larkmoor/2026-12-28T1646.json"
+        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1822.json",
+        "description": "Read-only API record evidence/larkmoor/2026-12-28T1822.json"
        }
       ]
      },
@@ -1214,7 +1245,7 @@
       ]
      },
      {
-      "uuid": "f34ffc66-6e64-573f-acee-c4db45f84725",
+      "uuid": "00efbfda-d75b-5248-9ba0-0c464a519912",
       "title": "G01 Changes to the main branch go through a pull request",
       "description": "Expected: Branch protection or a ruleset requires a pull request before merging. Observed: A pull request is required on main, with 0 approval(s). Does not prove: That someone other than the author approved it. A one-person team cannot separate these duties. Model, prompt and data changes outside the repository are not covered.",
       "props": [
@@ -1235,17 +1266,17 @@
       "types": [
        "finding"
       ],
-      "collected": "2026-12-28T16:46:42Z",
-      "expires": "2027-01-27T16:46:42Z",
+      "collected": "2026-12-28T18:22:07Z",
+      "expires": "2027-01-27T18:22:07Z",
       "relevant-evidence": [
        {
-        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1646.json",
-        "description": "Read-only API record evidence/larkmoor/2026-12-28T1646.json"
+        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1822.json",
+        "description": "Read-only API record evidence/larkmoor/2026-12-28T1822.json"
        }
       ]
      },
      {
-      "uuid": "14724230-e3db-5d8d-a2d4-23aca77912f9",
+      "uuid": "f7d578cb-ec3c-55cb-8779-812b55eabc0d",
       "title": "G02 History on the main branch cannot be rewritten or deleted",
       "description": "Expected: Force pushes and branch deletion are blocked. Observed: Force pushes and deletion of main are blocked. Does not prove: That changes were approved, only that the record of them cannot be rewritten.",
       "props": [
@@ -1266,17 +1297,17 @@
       "types": [
        "finding"
       ],
-      "collected": "2026-12-28T16:46:42Z",
-      "expires": "2027-01-27T16:46:42Z",
+      "collected": "2026-12-28T18:22:07Z",
+      "expires": "2027-01-27T18:22:07Z",
       "relevant-evidence": [
        {
-        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1646.json",
-        "description": "Read-only API record evidence/larkmoor/2026-12-28T1646.json"
+        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1822.json",
+        "description": "Read-only API record evidence/larkmoor/2026-12-28T1822.json"
        }
       ]
      },
      {
-      "uuid": "099b1a0d-a6ad-594a-9d88-a5383d8edfd0",
+      "uuid": "87478741-6869-570b-b193-7afea1c806be",
       "title": "G11 Automated workflows cannot change code by default",
       "description": "Expected: The default workflow token is read-only. Observed: Default workflow token: read. Does not prove: That individual workflows ask only for the permissions they need.",
       "props": [
@@ -1297,12 +1328,12 @@
       "types": [
        "finding"
       ],
-      "collected": "2026-12-28T16:46:42Z",
-      "expires": "2027-01-27T16:46:42Z",
+      "collected": "2026-12-28T18:22:07Z",
+      "expires": "2027-01-27T18:22:07Z",
       "relevant-evidence": [
        {
-        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1646.json",
-        "description": "Read-only API record evidence/larkmoor/2026-12-28T1646.json"
+        "href": "https://github.com/ara-5/AI-GRC-toolkit/blob/main/evidence/larkmoor/2026-12-28T1822.json",
+        "description": "Read-only API record evidence/larkmoor/2026-12-28T1822.json"
        }
       ]
      },
@@ -1452,6 +1483,9 @@
       "related-observations": [
        {
         "observation-uuid": "d58ce501-0576-59f1-a2c8-e7e6da66c258"
+       },
+       {
+        "observation-uuid": "8fff8d85-57d8-5bb7-8979-56d19934b399"
        }
       ]
      },
@@ -1658,7 +1692,7 @@
         "observation-uuid": "ae120aa7-b348-590d-9153-c6532a0c7a85"
        },
        {
-        "observation-uuid": "3edb38cc-0525-5202-b15a-4de2e3baa896"
+        "observation-uuid": "1fd0b2fb-ea34-57bb-89e9-f8d482238931"
        }
       ],
       "props": [
@@ -1811,13 +1845,13 @@
         "observation-uuid": "8f9d6081-a097-5e57-b240-cee51e362f2a"
        },
        {
-        "observation-uuid": "c87075c5-9fdb-5c84-94b8-ececdda856df"
+        "observation-uuid": "da8984f4-ba6b-58a0-8d6c-fe065c567348"
        },
        {
-        "observation-uuid": "d648823f-2566-55fe-996d-67d303c5904f"
+        "observation-uuid": "60c59c72-cb2d-5396-9a2a-f0779243af48"
        },
        {
-        "observation-uuid": "e0a1be96-f97f-5cff-867f-531e82dbc164"
+        "observation-uuid": "9321c54e-7161-5650-8482-aa9ec4c83a32"
        }
       ]
      },
@@ -1938,13 +1972,13 @@
         "observation-uuid": "66c7fa65-e2fb-5db4-964d-c8cb10a7ad49"
        },
        {
-        "observation-uuid": "4b3a9348-a697-526d-b7a9-8655a9ad9adb"
+        "observation-uuid": "7a8154da-1165-5267-ae24-10b6d0824b11"
        },
        {
-        "observation-uuid": "dfa81e16-a34f-5f29-b786-711b848ffde7"
+        "observation-uuid": "73552ac6-d331-5cbf-978c-b2a875d7c028"
        },
        {
-        "observation-uuid": "26feaea1-1473-5337-b7d6-2f0f5cf61aa8"
+        "observation-uuid": "2a1e22a8-f3a3-52b6-97c0-7295bf46400d"
        }
       ],
       "props": [
@@ -2047,10 +2081,10 @@
         "observation-uuid": "c8ff844d-9dbe-53ac-9288-3fd505ae36ee"
        },
        {
-        "observation-uuid": "9dacfd6a-9d50-5e9c-91f4-184410992e4f"
+        "observation-uuid": "c3575650-ca21-5b74-81c3-99283549dc9d"
        },
        {
-        "observation-uuid": "bb1a9b3c-7a90-5358-aa1b-f49561b82e39"
+        "observation-uuid": "51a2d8f8-2e33-5749-8e54-71aa9df4e0fc"
        }
       ]
      },
@@ -2639,13 +2673,13 @@
         "observation-uuid": "f972125c-66a4-568a-9183-1be5c6d861dd"
        },
        {
-        "observation-uuid": "f34ffc66-6e64-573f-acee-c4db45f84725"
+        "observation-uuid": "00efbfda-d75b-5248-9ba0-0c464a519912"
        },
        {
-        "observation-uuid": "14724230-e3db-5d8d-a2d4-23aca77912f9"
+        "observation-uuid": "f7d578cb-ec3c-55cb-8779-812b55eabc0d"
        },
        {
-        "observation-uuid": "099b1a0d-a6ad-594a-9d88-a5383d8edfd0"
+        "observation-uuid": "87478741-6869-570b-b193-7afea1c806be"
        }
       ]
      },

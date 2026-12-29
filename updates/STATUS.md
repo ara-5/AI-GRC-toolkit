@@ -22,4 +22,6 @@ Nothing needs action today.
 
 ## Health
 
-- Larkmoor Systems: evidence collected 2026-12-28 (0 days ago), 12 of 12 checks passed. File: evidence/larkmoor/2026-12-28T1646.json
+- Larkmoor Systems: evidence collected 2026-12-28 (0 days ago), 13 of 13 checks passed. File: evidence/larkmoor/2026-12-28T1822.json
+- Evidence token for ara-5/AI-GRC-toolkit (main) expires 27 Dec 2027.
+- Official sources last checked 2026-12-28: 41 checked, 0 could not be read.

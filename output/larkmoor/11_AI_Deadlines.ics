@@ -456,7 +456,7 @@ DTSTART;VALUE=DATE:20270127
 DTEND;VALUE=DATE:20270128
 SUMMARY:Automated evidence goes stale
 DESCRIPTION:Collect again before this date: python grc.py evidence larkmoor
- . Last collection: evidence/larkmoor/2026-12-28T1646.json
+ . Last collection: evidence/larkmoor/2026-12-28T1822.json
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
