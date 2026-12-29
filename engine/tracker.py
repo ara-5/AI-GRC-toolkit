@@ -48,7 +48,7 @@ def update(history, a):
             events.append(f"Finding {f['id']} ({f['title']}) closed: {h['how']}")
     raised = {f["id"] for f in a["findings"]}
     for fid, h in out.items():
-        if fid in raised or h.get("closed"):
+        if fid in raised or h.get("closed") or fid.startswith("REQ-"):
             continue
         c = controls.get("CTL-" + fid[-2:], {})
         passed = [x["id"] for x in c.get("checks", []) if x["result"] == "pass"]
@@ -57,4 +57,29 @@ def update(history, a):
             how += f". Automated checks {', '.join(passed)} passed in {ev['file']}"
         h["closed"], h["how"] = today, how
         events.append(f"Finding {fid} ({h['title']}) closed: {how}")
-    return out, events
+    return out, events + requests(out, a, today)
+
+
+def requests(out, a, today):
+    """Track evidence requests in the same file (ids REQ-xx). A request closes when the evidence it asked for is on file."""
+    opened, closed = [], []
+    asked = {r["id"]: r for r in a.get("requests", [])}
+    for rid, r in asked.items():
+        h = out.get(rid)
+        if h is None or h.get("closed"):
+            out[rid] = {"title": r["title"], "opened": today, "closed": None, "how": "", "severity": "Request",
+                        "reopened": (h or {}).get("reopened", 0) + bool(h), "owner": r["owner"]}
+            opened.append(f"{rid} ({r['owner']}, due {r['due']:%d %b %Y})")
+        out[rid].update(title=r["title"], owner=r["owner"])
+    for rid, h in out.items():
+        if rid.startswith("REQ-") and rid not in asked and not h.get("closed"):
+            h["closed"], h["how"] = today, "Evidence on file and current"
+            closed.append(rid)
+    events = []
+    if opened:
+        word = "request" if len(opened) == 1 else "requests"
+        events.append(f"{len(opened)} evidence {word} raised: " + "; ".join(opened) if len(opened) <= 5 else
+                      f"{len(opened)} evidence requests raised, listed in 13_Evidence_Requests.md")
+    if closed:
+        events.append(f"Evidence received, {'request' if len(closed) == 1 else 'requests'} closed: {', '.join(closed)}")
+    return events

@@ -50,6 +50,8 @@ Passing checks do not close everything. Larkmoor also says staff can raise AI co
 
 Each finding is tracked from the day it was first raised: due dates do not move when the reports are rebuilt, and the tracker records why a finding closed. The tracker shows change control and release approval opened and closed on 22 December 2026, the day the settings were fixed. From now on a closure also names the checks that passed and the evidence file. A thirteenth check, added later, compares the AI software packages in the repository's code with the AI inventory.
 
+Evidence also has a shelf life: it counts for 12 months from its date. Larkmoor's release checklist is dated 30 January 2026, so its owner has a request to send a new one by 30 January 2027; three other controls have undated or missing evidence. On the management system side, 6 of the 24 ISO 42001 clauses are ready, so Larkmoor is not yet ready for certification; the readiness file sets out a quarterly internal audit plan for 2027 that starts with the clauses that are not. In money terms, the stated assumptions put Larkmoor's average yearly loss from these AI risks at about USD 1.7m after controls, and isolating the agent's tools is the single fix worth most, about USD 170k a year. Those figures are for ranking work, not a forecast.
+
 ## What the board is asked to decide
 
 1. Approve owners and funding for the seven high findings.

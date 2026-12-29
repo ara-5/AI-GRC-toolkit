@@ -1,0 +1,180 @@
+# Question bank for customer AI and security questionnaires: python grc.py answer <company> <file>
+# Our own wording of questions that customers commonly ask. Each is linked to the controls whose status decides
+# the answer: all in place with current evidence -> "full"; some in place -> "partial"; none -> "none".
+# Answers are drafts. A person must check every one before it is sent; the output marks those that need most care.
+# words: terms that point to this question (the matcher also uses the question text itself).
+- id: Q01
+  question: Do you have an approved AI policy?
+  words: [policy, governance, programme, framework, approved]
+  controls: [CTL-01]
+  full: "Yes. {company} has an approved AI policy that sets rules for building, buying and using AI ({evidence})."
+  partial: "Partly. {company} has an AI policy in progress ({evidence}); it is not yet fully approved or rolled out."
+  none: "Not yet. {company} does not have an approved AI policy at present."
+- id: Q02
+  question: Do you keep an inventory of the AI systems and models you use?
+  words: [inventory, register, catalogue, list, models, systems]
+  controls: [CTL-02]
+  full: "Yes. Every AI system and model is recorded with its owner, purpose and data before use ({evidence})."
+  partial: "Partly. An inventory exists but does not yet cover every system ({evidence})."
+  none: "Not yet. There is no complete AI inventory at present."
+- id: Q03
+  question: Who is accountable for AI risk in your organisation?
+  words: [accountable, responsible, owner, roles, executive, committee, oversight, board]
+  controls: [CTL-03]
+  full: "AI risk is owned by the {executive_sponsor}, with day-to-day governance by the {ai_governance_lead} ({evidence})."
+  partial: "The {executive_sponsor} sponsors AI governance; roles and committee duties are still being formalised ({evidence})."
+  none: "Accountability for AI risk has not yet been formally assigned."
+- id: Q04
+  question: Do staff receive training on the safe use of AI?
+  words: [training, literacy, awareness, staff, employees, competence]
+  controls: [CTL-04]
+  full: "Yes. Staff complete AI literacy training suited to their role ({evidence})."
+  partial: "Partly. AI training is under way but not yet complete for all staff ({evidence})."
+  none: "Not yet. A role-based AI training programme is not in place."
+- id: Q05
+  question: Do you assess the risks of an AI system before it is used?
+  words: [risk, assessment, assess, evaluate, before, deployment]
+  controls: [CTL-05, CTL-06]
+  full: "Yes. Each AI use case is screened at intake and risk-assessed before use ({evidence})."
+  partial: "Partly. Risk assessment is in place for some systems or steps ({evidence}); intake screening is not yet complete."
+  none: "Not yet. AI risk assessment before use is not yet a set process."
+- id: Q06
+  question: Do you carry out impact assessments for AI systems that affect people?
+  words: [impact, dpia, fundamental, rights, people, individuals, affected]
+  controls: [CTL-07]
+  full: "Yes. AI systems that affect people have documented impact assessments ({evidence})."
+  partial: "Partly. Impact assessments exist for some systems ({evidence})."
+  none: "Not yet. AI impact assessments are not yet carried out."
+- id: Q07
+  question: Is customer data used to train AI models?
+  words: [train, training, customer, data, fine-tune, finetune, models, learn]
+  controls: [CTL-09, CTL-10, CTL-26]
+  full: "Customer data is only used for training where the contract and privacy notice allow it, with provenance recorded and vendor terms that bar other use ({evidence})."
+  partial: "Data use for training is controlled for some systems and vendors ({evidence}); not every contract and dataset record is complete."
+  none: "Controls over the use of customer data for training are not yet complete. Ask us for the position on a specific system."
+- id: Q08
+  question: How do you protect personal data used by AI systems?
+  words: [privacy, personal, data, protection, gdpr, minimise, minimisation]
+  controls: [CTL-09, CTL-11]
+  full: "Privacy by design and data-leakage controls apply to every AI system ({evidence})."
+  partial: "Privacy and leakage controls are in place for some systems ({evidence})."
+  none: "Specific privacy controls for AI systems are not yet in place."
+- id: Q09
+  question: How do you prevent sensitive data leaking into AI tools or prompts?
+  words: [leak, leakage, dlp, prompts, sensitive, confidential, chatgpt, tools]
+  controls: [CTL-11]
+  full: "Data loss prevention rules stop sensitive data being sent to AI tools ({evidence})."
+  partial: "Data loss prevention covers some AI tools or data types ({evidence})."
+  none: "Specific controls to stop sensitive data entering AI tools are not yet in place."
+- id: Q10
+  question: Do you log AI inputs, outputs and decisions?
+  words: [log, logging, logs, audit, trail, traceability, records]
+  controls: [CTL-12, CTL-21]
+  full: "Yes. AI activity is logged and records are kept for the required period ({evidence})."
+  partial: "Partly. Logging is in place for some systems ({evidence})."
+  none: "Not yet. AI logging and record retention are not yet in place."
+- id: Q11
+  question: Is there human oversight of AI decisions?
+  words: [human, oversight, review, loop, override, appeal, decisions]
+  controls: [CTL-13]
+  full: "Yes. Trained people review AI results that matter and can override them ({evidence})."
+  partial: "Partly. Human review exists for some decisions ({evidence})."
+  none: "Not yet. Meaningful human oversight is not yet in place for all AI decisions."
+- id: Q12
+  question: Do you test your AI systems for security weaknesses such as prompt injection?
+  words: [security, test, testing, penetration, pentest, red, team, teaming, prompt, injection, jailbreak, adversarial, llm]
+  controls: [CTL-14]
+  full: "Yes. AI systems are security tested, including prompt injection and data leakage, before release and after changes ({evidence})."
+  partial: "Partly. Security testing has been done on some systems ({evidence})."
+  none: "Not yet. AI-specific security testing is not yet in place."
+- id: Q13
+  question: Do you test AI systems for bias and unfair outcomes?
+  words: [bias, fairness, fair, discrimination, disparate, adverse, equality]
+  controls: [CTL-15]
+  full: "Yes. Systems that affect people are tested for bias before use and on a schedule ({evidence})."
+  partial: "Partly. Bias testing has started for some systems ({evidence})."
+  none: "Not yet. Bias and fairness testing is not yet in place."
+- id: Q14
+  question: How are AI models validated and approved before release?
+  words: [validation, validate, approval, release, accuracy, quality, performance, testing]
+  controls: [CTL-16, CTL-18]
+  full: "Models are validated for accuracy and approved before release ({evidence})."
+  partial: "Validation and release approval are in place for some systems ({evidence})."
+  none: "A formal validation and release approval step is not yet in place."
+- id: Q15
+  question: Do you tell people when they are interacting with AI or receiving AI-generated content?
+  words: [transparency, disclose, disclosure, notice, inform, chatbot, bot, generated, label, marking, watermark]
+  controls: [CTL-19, CTL-20]
+  full: "Yes. People are told when they deal with AI, and AI-generated content is marked ({evidence})."
+  partial: "Partly. Notices are in place for some systems ({evidence}); content marking is not complete."
+  none: "Not yet. AI transparency notices are not yet in place."
+- id: Q16
+  question: Can people get an explanation of, or challenge, a decision made with AI?
+  words: [explanation, explain, explainability, contest, challenge, appeal, adverse, action]
+  controls: [CTL-24]
+  full: "Yes. People can ask for an explanation and challenge AI-supported decisions ({evidence})."
+  partial: "Partly. Explanations or appeals exist for some decisions ({evidence})."
+  none: "Not yet. A route to explain and challenge AI decisions is not yet in place."
+- id: Q17
+  question: How do you monitor AI systems in production?
+  words: [monitor, monitoring, drift, production, performance, ongoing, metrics]
+  controls: [CTL-22]
+  full: "AI systems are monitored in production for quality, drift and misuse ({evidence})."
+  partial: "Production monitoring covers some systems or measures ({evidence})."
+  none: "Production monitoring of AI systems is not yet in place."
+- id: Q18
+  question: Do you have an incident response plan that covers AI?
+  words: [incident, response, breach, notification, notify, report, plan]
+  controls: [CTL-23]
+  full: "Yes. The incident plan covers AI incidents, including legal reporting deadlines ({evidence})."
+  partial: "Partly. An incident plan exists but does not yet fully cover AI ({evidence})."
+  none: "Not yet. The incident plan does not yet cover AI incidents."
+- id: Q19
+  question: How do you assess the AI vendors and models you buy?
+  words: [vendor, vendors, supplier, suppliers, third, party, procurement, due, diligence, subprocessor]
+  controls: [CTL-25, CTL-26]
+  full: "AI vendors are assessed before use and contracts include AI safeguards ({evidence})."
+  partial: "Vendor assessments and AI contract terms are in place for some suppliers ({evidence})."
+  none: "AI-specific vendor due diligence is not yet in place."
+- id: Q20
+  question: Can you switch or exit an AI vendor without losing service or data?
+  words: [exit, switch, lock-in, change, continuity, portability, replace]
+  controls: [CTL-27]
+  full: "Yes. There is a vendor change and exit plan for key AI suppliers ({evidence})."
+  partial: "Partly. Exit planning exists for some AI suppliers ({evidence})."
+  none: "Not yet. AI vendor exit plans are not yet in place."
+- id: Q21
+  question: Have your AI controls been independently audited?
+  words: [independent, audit, audited, external, assurance, certification, certified, iso, 42001, soc]
+  controls: [CTL-28]
+  full: "Yes. AI controls have been independently reviewed ({evidence})."
+  partial: "An independent review is under way or covers part of the AI programme ({evidence})."
+  none: "Not yet. AI controls have not been independently audited. No ISO/IEC 42001 certificate is held."
+- id: Q22
+  question: How are changes to AI systems controlled?
+  words: [change, changes, management, versioning, retirement, decommission, update]
+  controls: [CTL-29]
+  full: "Changes to AI systems follow change control, and retired systems are shut down in a controlled way ({evidence})."
+  partial: "Change control covers some AI systems ({evidence})."
+  none: "AI-specific change control is not yet in place."
+- id: Q23
+  question: What limits do you place on AI agents that can take actions?
+  words: [agent, agents, agentic, autonomous, actions, permissions, privilege, approval, kill, switch, tools]
+  controls: [CTL-31, CTL-32, CTL-33]
+  full: "AI agents run with their own least-privilege identities, need approval for high-impact actions, can be stopped at once, and their tools are isolated ({evidence})."
+  partial: "Some agent safeguards are in place ({evidence}); others are being added."
+  none: "Specific safeguards for AI agents are not yet in place."
+- id: Q24
+  question: Can staff raise concerns about AI use?
+  words: [concern, concerns, whistleblowing, speak, raise, report, feedback]
+  controls: [CTL-08]
+  full: "Yes. Staff and others can raise AI concerns through a set channel ({evidence})."
+  partial: "Partly. A channel exists but is not yet widely known ({evidence})."
+  none: "Not yet. There is no specific channel for AI concerns."
+- id: Q25
+  question: How do you check AI-generated outputs for accuracy?
+  words: [accuracy, hallucination, hallucinations, output, outputs, correct, factual, errors, validation]
+  controls: [CTL-18, CTL-30]
+  full: "AI outputs are checked for accuracy, and chat systems follow safe response rules ({evidence})."
+  partial: "Accuracy checks are in place for some outputs ({evidence})."
+  none: "Systematic accuracy checks on AI outputs are not yet in place."

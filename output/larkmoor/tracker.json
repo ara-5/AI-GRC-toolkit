@@ -241,5 +241,41 @@
   "reopened": 0,
   "severity": "High",
   "title": "Isolation of agent tools, memory and messages"
+ },
+ "REQ-03": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "Chief Operating Officer",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "Roles and executive accountability"
+ },
+ "REQ-08": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "General Counsel",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "Raising concerns about AI"
+ },
+ "REQ-16": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "VP Engineering",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "Validation and release approval"
+ },
+ "REQ-30": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "owner": "VP Product",
+  "reopened": 0,
+  "severity": "Request",
+  "title": "Safe responses in chat systems"
  }
 }

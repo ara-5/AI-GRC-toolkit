@@ -3,7 +3,7 @@ import copy
 import json
 import re
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -445,9 +445,9 @@ def test_status_lists_what_needs_a_person(tmp_path, monkeypatch):
     items = grc.health.collect(K, date(2027, 3, 1), paths, tmp_path)
     text = grc.health.render(items, date(2027, 3, 1))
     assert "overdue finding" in text and "evidence is" in text and "not done" in text
-    assert "16 of 16 sites" in text
+    assert "14 of 14 sites" in text
     watcher.record_hand_check("iso-42001", "No new edition", K, date(2027, 2, 20))
-    assert "15 of 16 sites" in grc.health.render(grc.health.collect(K, date(2027, 3, 1), paths, tmp_path), date(2027, 3, 1))
+    assert "13 of 14 sites" in grc.health.render(grc.health.collect(K, date(2027, 3, 1), paths, tmp_path), date(2027, 3, 1))
     assert "read by hand: No new edition" in (tmp_path / "CHANGELOG.md").read_text(encoding="utf-8")
     with pytest.raises(ValueError):
         watcher.record_hand_check("co-ag", "fetched by script", K)
@@ -568,3 +568,174 @@ def test_oscal_export_is_valid_and_complete():
     broken = copy.deepcopy(res)
     broken["assessment-results"]["results"][0]["findings"][0]["target"]["status"]["state"] = "maybe"
     assert oscal_errors(broken)                                                  # the check can fail
+
+
+def test_guided_setup_writes_a_company_that_builds(tmp_path):
+    from engine import interview
+    answers = iter([
+        "no", "Online lending", "Leeds, UK", "1,200", "Lends money to small firms.",
+        "Credit scorer", "Scores loan applications", "Head of Credit", "1", "ScoreCo", "Credit model", "",  # model skipped
+        "11, 1, banana", "11,1",            # a bad region answer is asked again
+        "3", "",                           # credit; decision role keeps the suggestion
+        "no", "no", "no", "no", "no", "no", "no", "yes", "not sure", "no",
+        "yes", "no", "maybe", "yes",        # 'maybe' is asked again
+        "Bureau data", "", "", "",          # affected people and where it runs skipped; status defaults
+        "no",                               # no more systems
+        "no",                               # public service
+        "no", "not sure",                   # EU facts
+        "yes", "no",                        # UK facts
+    ] + [""] * len(interview.ROLE_QUESTIONS))
+    said = []
+    data = interview.interview("Brookfold Finance", ask=lambda _: next(answers), say=said.append)
+    assert next(answers, "done") == "done", "every answer was used"
+    assert any("from the list" in s for s in said) and any("yes / no / not sure" in s for s in said)
+    s = data["systems"][0]
+    assert s["regions"] == ["UK", "EU"] and s["domain"] == "credit" and s["decision_role"] == "influences"
+    assert s["features"] == ["profiling"] and s["unknown"] == ["trains_on_personal_data"] and s["data"] == ["personal", "confidential"]
+    assert "model" not in s and "affected_people" not in s and s["status"] == "production"
+    assert data["company"]["employees"] == 1200 and data["company"]["facts"] == {
+        "public_service": False, "dora_entity": False, "nis2_entity": None, "uk_finance_firm": True, "uk_public_body": False}
+    assert data["vendors"] == [{"id": "VEN-001", "name": "ScoreCo", "service": "Credit model"}] and s["vendors"] == ["VEN-001"]
+    assert data["roles"]["privacy_officer"] == "Data Protection Officer"
+
+    path = tmp_path / "brookfold-finance.yaml"
+    assert interview.save(data, K, path) == []
+    a = assess(load_company(path, K), K, TODAY)
+    assert any(o["instrument"].startswith("EU AI Act") for o in a["obligations"]) and a["questions"]
+    broken = copy.deepcopy(data)
+    broken["systems"][0]["regions"] = ["MARS"]
+    assert interview.save(broken, K, tmp_path / "broken.yaml") and not (tmp_path / "broken.yaml").exists()
+
+
+def test_evidence_runs_out_and_owners_get_requests(tmp_path):
+    from engine import evidence_requests, tracker
+
+    def change(d):
+        d["controls"]["CTL-01"]["evidence_date"] = date(2025, 11, 1)        # over 12 months old
+        d["controls"]["CTL-03"].pop("evidence_date", None)                  # undated
+        d["controls"]["CTL-11"]["evidence"] = "EV-11 DLP rule export"
+        d["controls"]["CTL-11"]["mystery"] = None
+    with pytest.raises(ValueError, match="not a known field"):
+        run(change=change, tmp_path=tmp_path)
+
+    def change(d):
+        d["controls"]["CTL-01"]["evidence_date"] = date(2025, 11, 1)
+        d["controls"]["CTL-03"].pop("evidence_date", None)
+    a = run(change=change, tmp_path=tmp_path)
+    ctl = {c["id"]: c for c in a["controls"]}
+    asks = {r["control"]: r for r in a["requests"]}
+    assert ctl["CTL-01"]["evidence_expired"] and ctl["CTL-01"]["score"] == 0.5
+    assert asks["CTL-01"]["state"] == "expired" and asks["CTL-01"]["overdue"] and asks["CTL-01"]["due"] == date(2026, 11, 1)
+    assert "over 12 months" in next(f for f in a["findings"] if f["control"] == "CTL-01")["detail"]
+    assert asks["CTL-03"]["state"] == "undated" and asks["CTL-03"]["due"] == TODAY + timedelta(days=30)
+    assert asks["CTL-16"]["state"] == "expiring" and asks["CTL-16"]["due"] == date(2027, 1, 30) and not asks["CTL-16"]["overdue"]
+    assert asks["CTL-08"]["state"] == "missing" and "CTL-11" not in asks and "CTL-15" not in asks   # current, and not in place
+    assert all(r["owner"] for r in a["requests"])
+
+    history, events = tracker.update({}, a)
+    assert any("evidence request" in e for e in events) and history["REQ-03"]["owner"] == ctl["CTL-03"]["owner"]
+    later = run(today=TODAY + timedelta(days=40), change=change, tmp_path=tmp_path, history=history)
+    asks = {r["control"]: r for r in later["requests"]}
+    assert asks["CTL-03"]["raised"] == TODAY and asks["CTL-03"]["overdue"]          # the clock did not restart
+    fixed = run(today=TODAY + timedelta(days=40), tmp_path=tmp_path, history=history)
+    _, events = tracker.update(history, fixed)
+    assert "REQ-01" in " ".join(e for e in events if e.startswith("Evidence received"))
+    text = evidence_requests.render(later)
+    assert "## " + ctl["CTL-03"]["owner"] in text and "overdue since" in text
+    assert "CTL-03" not in evidence_requests.render(later, owner="no such owner")
+
+
+def test_iso42001_clauses_need_their_own_statement(tmp_path):
+    a = run()
+    k = {c["ref"]: c for c in a["clauses"]}
+    assert len(k) == 24 and set(k) >= {"4.1", "6.1", "8.4", "9.2", "9.3", "10.2"}
+    assert k["5.2"]["readiness"] == "Ready" and k["4.4"]["readiness"] == "Partly ready"
+    assert k["9.2"]["readiness"] == "Not ready" and k["8.1"]["readiness"] == "Not assessed"
+    assert k["8.1"]["support"] is not None and k["9.3"]["support"] is None        # controls support a clause; they never decide it
+    assert k["9.2"]["owner"] == a["company"]["roles"]["internal_audit"]
+
+    def old(d):
+        d["management_system"]["5.2"]["evidence_date"] = date(2025, 6, 1)
+    assert {c["ref"]: c for c in run(change=old, tmp_path=tmp_path)["clauses"]}["5.2"]["readiness"] == "Partly ready"
+    for bad, message in [(lambda d: d["management_system"].update({"11.1": {"status": "implemented"}}), "not an ISO 42001 clause"),
+                         (lambda d: d["management_system"]["4.1"].update({"stray": None}), "not a known field")]:
+        with pytest.raises(ValueError, match=message):
+            run(change=bad, tmp_path=tmp_path)
+
+    files = build_documents(a, tmp_path)
+    assert "14_ISO42001_Readiness_and_Audit_Plan.docx" in files
+    text = words(tmp_path / "14_ISO42001_Readiness_and_Audit_Plan.docx")
+    assert "Not yet ready" in text and "Jan 2027" in text and "Oct 2027" in text and "Items to test" in text
+
+
+def test_risk_in_money_is_repeatable_and_follows_controls(tmp_path):
+    from engine import money
+    a = run()
+    m = money.of(a)
+    assert m is money.of(a) and m == money.quantify(run())                  # seeded: same inputs, same figures
+    assert 0 < m["after"] < m["before"] and m["median"] <= m["p90"] <= m["p95"] <= m["p99"]
+    assert abs(m["after"] - sum(x["after"] for x in m["risks"])) < 1
+    assert m["worth"] and all(w["gain"] > 0 for w in m["worth"]) and m["worth"][0]["gain"] >= m["worth"][-1]["gain"]
+    assert {w["finding"] for w in m["worth"]} <= {f["id"] for f in a["findings"]}
+    assert money.money(1234567, "USD") == "USD 1.2m" and money.money(45210, "EUR") == "EUR 45k" and money.money(0, "GBP") == "GBP 0"
+
+    def better(d):                                                           # implementing the top finding's control removes what was promised
+        d["controls"][next(f["control"] for f in a["findings"] if f["id"] == m["worth"][0]["finding"])] = {
+            "status": "implemented", "evidence": "EV-99 proof", "evidence_date": TODAY}
+    fixed = money.of(run(change=better, tmp_path=tmp_path))
+    assert abs((m["after"] - fixed["after"]) - m["worth"][0]["gain"]) < 1
+
+    def own(d):
+        d["quantification"] = {"currency": "EUR", "size_factor": 2}
+    mine = money.of(run(change=own, tmp_path=tmp_path))
+    assert mine["currency"] == "EUR" and abs(mine["before"] - m["before"] * 2 / m["size_factor"]) < 1
+    with pytest.raises(ValueError, match="rising order"):
+        run(change=lambda d: d.update(quantification={"loss_per_event": {1: [3, 2, 1]}}), tmp_path=tmp_path)
+
+
+def test_questionnaire_drafts_answers_from_control_status(tmp_path):
+    from engine import questionnaire
+    assert questionnaire.match("Is our data used to train your models?", K["questionnaire"])[0]["id"] == "Q07"
+    assert questionnaire.match("Are your LLM features tested against prompt injection attacks?", K["questionnaire"])[0]["id"] == "Q12"
+    a = run()
+    text, confidence, review, basis, _ = questionnaire.answer("Does your company have a documented AI policy?", a)
+    assert text.startswith("Yes.") and confidence == "High" and review == "Quick check" and "CTL-01" in basis
+    text, confidence, review, _, _ = questionnaire.answer("Do you test for algorithmic bias?", a)
+    assert text.startswith("Not yet") and confidence == "Medium" and review == "Yes"       # CTL-15 is not implemented
+    assert questionnaire.answer("What is your office's parking policy for visitors?", a)[1:3] == ["Low", "Yes"]
+    assert "EV-" not in questionnaire.answer("Do you keep an inventory of AI systems?", a)[0]   # internal evidence stays in 'Based on'
+
+    source = tmp_path / "q.csv"
+    source.write_text("Ref,Question\n1,Do you have an approved AI policy?\n2,\n3,Who is accountable for AI risk?\n", encoding="utf-8")
+    counts = questionnaire.write(a, source, tmp_path / "out.xlsx")
+    rows = list(load_workbook(tmp_path / "out.xlsx").active.iter_rows(values_only=True))
+    assert rows[0][:3] == ("Ref", "Question", "Draft answer") and len(rows) == 4 and sum(counts.values()) == 2
+    assert rows[2][2] in (None, "") and rows[3][2]
+
+
+def test_clean_examples_removes_only_fictional_companies(tmp_path, monkeypatch, capsys):
+    for name in ("companies", "output/demo", "output/mine", "evidence/demo"):
+        (tmp_path / name).mkdir(parents=True)
+    (tmp_path / "companies" / "demo.yaml").write_text("company: {name: Demo, fictional: true}\n", encoding="utf-8")
+    (tmp_path / "companies" / "mine.yaml").write_text("company: {name: Mine, fictional: false}\n", encoding="utf-8")
+    (tmp_path / "companies" / "_template.yaml").write_text("company: {fictional: true}\n", encoding="utf-8")
+    monkeypatch.setattr(grc, "ROOT", tmp_path)
+    monkeypatch.setattr(grc, "COMPANIES", tmp_path / "companies")
+    monkeypatch.setattr(grc, "OUTPUT", tmp_path / "output")
+    monkeypatch.setattr(grc.collector, "EVIDENCE", tmp_path / "evidence")
+    args = type("Args", (), {"yes": False})()
+    grc.cmd_clean_examples(args, K, TODAY)
+    assert "Nothing was removed" in capsys.readouterr().out and (tmp_path / "companies" / "demo.yaml").exists()
+    args.yes = True
+    grc.cmd_clean_examples(args, K, TODAY)
+    left = sorted(p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob("*"))
+    assert left == ["companies", "companies/_template.yaml", "companies/mine.yaml", "evidence", "output", "output/mine"]
+
+
+def test_new_knowledge_files_have_no_stray_fields():
+    for item in K["iso42001_clauses"]:
+        assert set(item) == {"ref", "clause", "topic", "owner_role", "controls", "ask", "evidence"}, item["ref"]
+    for item in K["questionnaire"]:
+        assert set(item) == {"id", "question", "words", "controls", "full", "partial", "none"}, item["id"]
+        assert all("{" not in item[k] or "{company}" in item[k] or "{evidence}" in item[k] or "_" in item[k] for k in ("full", "partial", "none"))
+    assert sorted(K["fair"]["events_per_year"]) == sorted(K["fair"]["loss_per_event"]) == [1, 2, 3, 4, 5]

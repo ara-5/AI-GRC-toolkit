@@ -1,0 +1,76 @@
+# ISO/IEC 42001:2023 clauses 4 to 10: the management system an auditor certifies, before the Annex A controls.
+# Clause numbers follow the standard. Topics, "ask" and "evidence" are our own plain-language summaries of what
+# an auditor usually looks for, not the standard's text. Read the standard itself before relying on them.
+# controls: toolkit controls that supply some of the evidence. They support a clause; they do not satisfy it alone.
+- {ref: "4.1", clause: 4, topic: Understanding the organisation and its context, owner_role: ai_governance_lead, controls: [],
+   ask: "The internal and external issues that affect AI use are written down, including the company's role (provider, deployer or both) and the laws that apply.",
+   evidence: "Context analysis or AI strategy paper; the Applicability sheet of this workbook"}
+- {ref: "4.2", clause: 4, topic: Interested parties and their requirements, owner_role: ai_governance_lead, controls: [],
+   ask: "The people and bodies with a stake in AI use (customers, staff, regulators, affected people) are listed with what they require, and which requirements the management system will meet.",
+   evidence: "Stakeholder register with requirements and how each is addressed"}
+- {ref: "4.3", clause: 4, topic: Scope of the AI management system, owner_role: ai_governance_lead, controls: [CTL-02],
+   ask: "A written scope says which AI systems, sites and activities are covered, and why anything is left out.",
+   evidence: "Scope statement; AI system inventory"}
+- {ref: "4.4", clause: 4, topic: Establishing the AI management system, owner_role: ai_governance_lead, controls: [CTL-01],
+   ask: "The management system's processes and how they connect are set up, maintained and improved.",
+   evidence: "Management system manual or process map"}
+- {ref: "5.1", clause: 5, topic: Leadership and commitment, owner_role: executive_sponsor, controls: [CTL-03],
+   ask: "Top management shows it directs and supports the management system: resources, objectives, communication and review.",
+   evidence: "Board or executive minutes; sponsor's sign-off; budget"}
+- {ref: "5.2", clause: 5, topic: AI policy, owner_role: ai_governance_lead, controls: [CTL-01],
+   ask: "An approved AI policy sets the direction, includes commitments to meet requirements and to improve, and is communicated.",
+   evidence: "Approved AI policy with date and approver; proof it was communicated"}
+- {ref: "5.3", clause: 5, topic: "Roles, responsibilities and authorities", owner_role: executive_sponsor, controls: [CTL-03],
+   ask: "Who is responsible for the management system and for reporting on it is assigned and communicated.",
+   evidence: "RACI or role descriptions; appointment letters"}
+- {ref: "6.1", clause: 6, topic: Actions to address risks and opportunities, owner_role: risk_manager, controls: [CTL-05, CTL-07],
+   ask: "Risks and opportunities for the management system are identified; criteria for acceptable AI risk are set; AI risk assessment, risk treatment and AI system impact assessment processes are defined; a statement of applicability for the Annex A controls is kept.",
+   evidence: "Risk criteria; risk and impact assessment method; statement of applicability (ISO 42001 SoA sheet)"}
+- {ref: "6.2", clause: 6, topic: AI objectives and plans to achieve them, owner_role: ai_governance_lead, controls: [],
+   ask: "Measurable AI objectives are set, with owners, resources, deadlines and how results will be judged.",
+   evidence: "Objectives register with measures and progress"}
+- {ref: "6.3", clause: 6, topic: Planning of changes, owner_role: ai_governance_lead, controls: [CTL-29],
+   ask: "Changes to the management system are planned and carried out in a controlled way.",
+   evidence: "Change log for the management system"}
+- {ref: "7.1", clause: 7, topic: Resources, owner_role: executive_sponsor, controls: [],
+   ask: "The people, money and tools needed for the management system are identified and provided.",
+   evidence: "Resource plan or budget line for AI governance"}
+- {ref: "7.2", clause: 7, topic: Competence, owner_role: hr_lead, controls: [CTL-04],
+   ask: "The skills needed for roles that affect AI performance are defined, people are shown to have them, and gaps are closed.",
+   evidence: "Competence matrix; training records"}
+- {ref: "7.3", clause: 7, topic: Awareness, owner_role: hr_lead, controls: [CTL-04, CTL-08],
+   ask: "Staff know the AI policy, how they contribute, and what happens if requirements are not met.",
+   evidence: "Awareness material; attendance; concern-raising channel"}
+- {ref: "7.4", clause: 7, topic: Communication, owner_role: ai_governance_lead, controls: [CTL-19],
+   ask: "What is communicated about AI, to whom, when and by whom is decided, inside and outside the company.",
+   evidence: "Communication plan; external notices"}
+- {ref: "7.5", clause: 7, topic: Documented information, owner_role: ai_governance_lead, controls: [CTL-17, CTL-21],
+   ask: "Required documents and records are created, approved, controlled and kept.",
+   evidence: "Document control procedure; version history; retention schedule"}
+- {ref: "8.1", clause: 8, topic: Operational planning and control, owner_role: engineering_lead, controls: [CTL-06, CTL-16, CTL-22],
+   ask: "The processes that put the policy into practice are planned and controlled, including processes run by suppliers.",
+   evidence: "Operating procedures; release and monitoring records; supplier controls"}
+- {ref: "8.2", clause: 8, topic: AI risk assessment, owner_role: risk_manager, controls: [CTL-05],
+   ask: "AI risk assessments are carried out at planned intervals and when significant changes happen, and the results are kept.",
+   evidence: "Dated risk assessments (Risk Register sheet)"}
+- {ref: "8.3", clause: 8, topic: AI risk treatment, owner_role: risk_manager, controls: [CTL-05],
+   ask: "The risk treatment plan is carried out and its results are recorded.",
+   evidence: "Treatment plan with status (Findings sheet)"}
+- {ref: "8.4", clause: 8, topic: AI system impact assessment, owner_role: privacy_officer, controls: [CTL-07],
+   ask: "Impact assessments on people and society are carried out at planned intervals and when significant changes happen, and the results are kept.",
+   evidence: "Dated impact assessments (03_AI_Impact_Assessment files)"}
+- {ref: "9.1", clause: 9, topic: "Monitoring, measurement, analysis and evaluation", owner_role: ai_governance_lead, controls: [CTL-22],
+   ask: "What is measured, how, when and by whom is decided, and the results are analysed to judge how well the management system works.",
+   evidence: "KPI definitions; monitoring reports"}
+- {ref: "9.2", clause: 9, topic: Internal audit, owner_role: internal_audit, controls: [CTL-28],
+   ask: "An internal audit programme covers the management system at planned intervals, auditors are objective, and results go to management.",
+   evidence: "Audit programme; audit reports; auditor independence statement (14_ISO42001_Readiness file)"}
+- {ref: "9.3", clause: 9, topic: Management review, owner_role: executive_sponsor, controls: [],
+   ask: "Top management reviews the management system at planned intervals, using set inputs, and records decisions.",
+   evidence: "Management review minutes with inputs and decisions"}
+- {ref: "10.1", clause: 10, topic: Continual improvement, owner_role: ai_governance_lead, controls: [],
+   ask: "The management system is shown to improve over time.",
+   evidence: "Improvement log; trend of findings and scores"}
+- {ref: "10.2", clause: 10, topic: Nonconformity and corrective action, owner_role: ai_governance_lead, controls: [CTL-23],
+   ask: "When something does not meet requirements, it is corrected, its cause is found, and action stops it happening again.",
+   evidence: "Corrective action log with root cause (Finding History sheet)"}

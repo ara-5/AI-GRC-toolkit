@@ -73,7 +73,7 @@ vendors: []
 #    answers: {V01: "yes", V02: partial, V03: "no", V04: unknown}     # questions are in knowledge/vendor_questions.yaml
 
 controls: {}
-#  CTL-01: {status: implemented, evidence: link or file name, tested: 2027-01-15}
+#  CTL-01: {status: implemented, evidence: link or file name, evidence_date: 2027-01-10, tested: 2027-01-15}
 #  CTL-02: {status: partial, evidence: what exists so far}
 #  Control list: knowledge/controls.yaml. Anything left out is reported as "Unknown".
 
@@ -86,6 +86,10 @@ evidence_sources: []
 #  Checks and what they do not prove: knowledge/evidence_checks.yaml
 
 # security_tests_note: one sentence on what was tested, shown in the test report
+management_system: {}
+#  "5.2": {status: implemented, evidence: approved AI policy, evidence_date: 2027-01-10}
+#  ISO 42001 clauses 4 to 10, listed in knowledge/iso42001_clauses.yaml. Write clause numbers in quotes. Anything left out is "Not assessed".
+
 security_tests: {}
 #  SYS-001: {T01: {result: pass, date: 2027-01-20, evidence: link or file}}
 
