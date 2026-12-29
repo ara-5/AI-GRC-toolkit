@@ -1,0 +1,3 @@
+# AI packages used in this repository, and where each is recorded in the AI inventory.
+# Checked on every pull request by the AI inventory check (action.yml, workflow ai-inventory.yml).
+anthropic: The toolkit's own optional rule-change triage (engine/triage.py), recorded for Larkmoor's evidence source in companies/larkmoor.yaml

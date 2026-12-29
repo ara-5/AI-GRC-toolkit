@@ -40,11 +40,15 @@ def update(history, a):
             again = bool(h)
             out[f["id"]] = {"title": f["title"], "opened": today, "closed": None, "how": "", "severity": f["severity"],
                             "reopened": (h or {}).get("reopened", 0) + again}
-            events.append(f"Finding {f['id']} ({f['title']}) {'reopened' if again else 'opened'}, due {f['due']:%d %b %Y}")
+            lapsed = f.get("acceptance") or {}
+            why = f": the risk acceptance by {lapsed['by']} expired on {lapsed['expires']:%d %b %Y}" if lapsed.get("expired") and again else ""
+            events.append(f"Finding {f['id']} ({f['title']}) {'reopened' if again else 'opened'}{why}, due {f['due']:%d %b %Y}")
             h = out[f["id"]]
         h["title"], h["severity"] = f["title"], f["severity"]
         if done:
-            h["closed"], h["how"] = today, f"Marked {f['status'].lower()} in the company file" + (f": {f['note']}" if f["note"] else "")
+            h["closed"], h["how"] = today, f"Marked {f['status'].lower()} in the company file" + (f": {f['note']}" if f["note"] else "") + (
+                f" (approved by {f['acceptance']['by']} on {f['acceptance']['on']:%d %b %Y}, until {f['acceptance']['expires']:%d %b %Y})"
+                if f.get("acceptance") else "")
             events.append(f"Finding {f['id']} ({f['title']}) closed: {h['how']}")
     raised = {f["id"] for f in a["findings"]}
     for fid, h in out.items():

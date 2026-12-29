@@ -170,6 +170,14 @@
   "severity": "High",
   "title": "Explanation, appeal and human review"
  },
+ "FND-25": {
+  "closed": null,
+  "how": "",
+  "opened": "2026-12-29",
+  "reopened": 0,
+  "severity": "Medium",
+  "title": "AI vendor due diligence"
+ },
  "FND-26": {
   "closed": null,
   "how": "",
@@ -180,8 +188,8 @@
   "title": "AI contract safeguards"
  },
  "FND-27": {
-  "closed": null,
-  "how": "",
+  "closed": "2026-12-29",
+  "how": "Marked risk accepted in the company file: One model vendor for now; an exit plan is scheduled for Q2 2027 (approved by Chief Operating Officer on 20 Nov 2026, until 20 May 2027)",
   "opened": "2026-12-18",
   "recorded_from": "git history of state.json",
   "reopened": 0,

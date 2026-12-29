@@ -10,7 +10,7 @@ Larkmoor sells hiring and payroll software in the EU and the US. It has 420 staf
 
 ## What the review found
 
-Of 45 confirmed legal requirements, counted per system, controls are in place for 1, partly in place for 40 and missing for 4. There are 25 open findings, 7 of them high.
+Of 48 confirmed legal requirements, counted per system, controls are in place for 1, partly in place for 43 and missing for 4. There are 25 open findings, 7 of them high.
 
 | Issue | Why it matters | Action | Owner | Due |
 |---|---|---|---|---|

@@ -12,7 +12,7 @@ from .facts import validate
 
 REGION_CHOICES = [("EU", "European Union"), ("US", "United States, all states"), ("US-CA", "California"), ("US-CO", "Colorado"),
                   ("US-CT", "Connecticut"), ("US-IL", "Illinois"), ("US-NY", "New York State"), ("US-NYC", "New York City"),
-                  ("US-TX", "Texas"), ("US-OTHER", "Other US states"), ("UK", "United Kingdom"), ("INDIA", "India"),
+                  ("US-TX", "Texas"), ("US-OTHER", "Other US states"), ("UK", "United Kingdom"), ("INDIA", "India"), ("KR", "South Korea"),
                   ("UAE", "UAE mainland or an ordinary free zone"), ("UAE-DIFC", "Dubai International Financial Centre"),
                   ("UAE-ADGM", "Abu Dhabi Global Market")]
 DOMAIN_CHOICES = [("none", "None of these"), ("employment", "Hiring, promotion or managing staff"), ("credit", "Loans or credit"),
@@ -40,6 +40,8 @@ FACTS_BY_REGION = {
               ("india_platform", "Does it run an online platform in India where people create or share content?"),
               ("india_sdf", "Has India's government notified it as a Significant Data Fiduciary?"),
               ("india_child_data", "Does it use personal data of people under 18 in India?")],
+    "KR": [("kr_domestic_rep", "Is it based outside South Korea with no office there, and over a threshold for naming a domestic representative "
+                                "(revenue of 1 trillion won, AI service revenue of 10 billion won, or 1 million daily users in Korea)?")],
     "UAE": [("cbuae_licensed", "Is it licensed by the Central Bank of the UAE?"), ("uae_government_work", "Is it a UAE federal entity, or does it do federal government work?"),
             ("uae_digital_platform", "Is it a digital platform or internet provider under the UAE Child Digital Safety Law?")],
 }
@@ -50,6 +52,8 @@ ROLE_QUESTIONS = [("executive_sponsor", "Which executive sponsors AI governance?
                   ("engineering_lead", "Who leads engineering or IT?", "Head of Engineering"), ("procurement_lead", "Who runs purchasing and vendors?", "Head of Procurement"),
                   ("hr_lead", "Who leads HR?", "Head of People"), ("internal_audit", "Who does internal audit?", "Head of Internal Audit"),
                   ("business_owner", "Which business leader owns the AI products?", "Chief Operating Officer")]
+KR_QUESTION = ("Is it high-impact AI under Korea's AI Basic Act, such as hiring, loan screening, health care, energy, transport or school assessments? "
+               "(not sure = the reports make a first guess from its use)")
 STATUS_CHOICES = [("production", "In use"), ("pilot", "Pilot or trial"), ("planned", "Planned"), ("retired", "Retired")]
 YES = {"y", "yes", "true", "1"}
 NO = {"n", "no", "false", "0"}
@@ -115,6 +119,11 @@ class Asker:
             self.say(f"  Please type {'one or more numbers' if many else 'one number'} from the list.")
 
 
+def region_groups(regions):
+    """Which sets of company facts matter, from the regions the systems are used in."""
+    return {g for g in FACTS_BY_REGION if any(r == g or r.startswith(g + "-") for r in regions)}
+
+
 def optional(target, key, value):
     """Leave skipped answers out, so the reports show them as still to fill in."""
     if value not in (None, ""):
@@ -172,17 +181,17 @@ def interview(name, ask=input, say=print):
                   "prohibited_practice": False, "annex_iii_exemption": False})
         if "UAE-DIFC" in s["regions"]:
             s["difc_high_risk"] = q.yes_no("Does it use new technology in a way that raises the risk to people (DIFC high-risk processing)?")
+        if "KR" in s["regions"]:
+            optional(s, "kr_high_impact", q.yes_no(KR_QUESTION))
         systems.append(s)
         if not q.yes_no("\nAdd another AI system?", unsure=False):
             break
 
-    regions = {r for s in systems for r in s["regions"]}
-    groups = {"EU"} & regions | ({"US"} if any(r.startswith("US") for r in regions) else set()) | ({"UK"} & regions) | \
-        ({"INDIA"} & regions) | ({"UAE"} if any(r.startswith("UAE") for r in regions) else set())
+    groups = region_groups({r for s in systems for r in s["regions"]})
     facts = {}
     say("\nA few questions about the company, based on where its AI is used.")
     facts["public_service"] = q.yes_no("Is it a public body, or a private provider of public services?")
-    for group in ["EU", "US", "UK", "INDIA", "UAE"]:
+    for group in FACTS_BY_REGION:
         for key, question in FACTS_BY_REGION[group] if group in groups else []:
             facts[key] = q.yes_no(question)
     company["facts"] = facts

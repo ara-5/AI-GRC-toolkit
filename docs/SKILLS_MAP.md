@@ -15,7 +15,7 @@ Mapped to the [AIGP Body of Knowledge](https://iapp.org/certify/body-of-knowledg
 | **II. How laws, standards and frameworks apply** (19 to 23 questions) | | |
 | II.A Data privacy laws | GDPR, UK GDPR with the 2026 automated-decision rules, India's DPDP Act, UAE data laws and CCPA rules in [`obligations.yaml`](../knowledge/obligations.yaml) | Most US state privacy laws |
 | II.B Other existing laws | Equal employment law, ECOA and Regulation B, FTC Act, Equality Act, HIPAA | Intellectual property and product liability, listed as not covered |
-| II.C AI-specific laws | EU AI Act classification in [`engine/facts.py`](../engine/facts.py), Colorado, New York City, Texas and Illinois rules, UAE and DIFC rules | |
+| II.C AI-specific laws | EU AI Act classification in [`engine/facts.py`](../engine/facts.py), Colorado, New York City, Texas and Illinois rules, South Korea's AI Basic Act, UAE and DIFC rules | |
 | II.D Industry standards and tools | NIST AI RMF 1.0, ISO/IEC 42001 Statement of Applicability, ISO/IEC 27001, OWASP lists for LLM and agentic applications, SOC 2 Trust Services Criteria | |
 | **III. Governing AI development** (21 to 25 questions) | | |
 | III.A Designing and building the system | 03 AI Impact Assessment, system documentation (CTL-17), provider and deployer roles | |
@@ -24,7 +24,7 @@ Mapped to the [AIGP Body of Knowledge](https://iapp.org/certify/body-of-knowledg
 | **IV. Governing AI deployment and use** (21 to 25 questions) | | |
 | IV.A Deciding whether to deploy | 04 Third-Party AI Risk Assessment, risk register, applicability screening, guided intake of a new company and its systems (`grc.py new`), risk in money with the yearly loss each fix avoids | Real loss data behind the money estimates |
 | IV.B Assessing the AI system | Impact assessments, 07 AI Security Test Plan with [real test runs](../testlab/README.md), the [blind human check](../testlab/human_review/HOW_TO.md) of the AI reviewer | |
-| IV.C Governing deployment and use | 05 AI Incident Response Plan, 06 AI Audit Report, findings tracked to closure, evidence requests chased by owner with a 12-month evidence life, draft answers to customer AI questionnaires, weekly rule check with an optional AI first read and a person's sign-off, AI discovery in code (check G13) against the inventory | Running an incident for real; finding AI used outside code |
+| IV.C Governing deployment and use | 05 AI Incident Response Plan, 06 AI Audit Report, findings tracked to closure, evidence requests chased by owner with a 12-month evidence life, draft answers to customer AI questionnaires, weekly rule check with an optional AI first read and a person's sign-off, AI discovery in code (check G13) against the inventory, and the same check as a GitHub Action on every pull request, risk acceptances with an approver and an expiry date | Running an incident for real; finding AI used outside code |
 
 ## ISO/IEC 42001 Lead Auditor
 
@@ -36,11 +36,10 @@ Lead auditor courses are run by training providers such as PECB and BSI. They co
 | Annex A controls and the Statement of Applicability | The ISO 42001 SoA sheet in each workbook, with a reason for every exclusion | Exact control wording, which needs the standard |
 | Audit programme | A 12-month internal audit programme (clause 9.2) that starts with the clauses not yet ready and the controls with High findings, and the figures for management review (clause 9.3) | Running the audits |
 | Objective evidence | Read-only checks of a real repository, with each API response fingerprinted in [`evidence/`](../evidence/); a failed check overrides what management stated | Interviews, document review and observation |
-| Sampling | A fixed-seed, two-part sample of 100 test verdicts for a [blind human check](../testlab/human_review/HOW_TO.md); sample sizes by control frequency in the audit plan | Sampling control operation over a period |
-| Findings and reporting | 06 AI Audit Report: expected, found, why it matters, action, owner and due date | Grading nonconformities as major or minor |
+| Sampling | A fixed-seed, two-part sample of 100 test verdicts for a [blind human check](../testlab/human_review/HOW_TO.md); sample sizes by control frequency in the audit plan; operating tests recorded per control and period, with the sample size checked against how often the control runs and the tester's independence from its owner | Drawing and testing the sample itself |
+| Findings and reporting | 06 AI Audit Report: expected, found, why it matters, action, owner and due date; operating-test exceptions; accepted risks with approver and expiry | Grading nonconformities as major or minor |
 | Follow-up | Each finding and evidence request keeps its first-found date, due date and closure reason between builds ([`tracker.json`](../output/larkmoor/tracker.json) and the Finding History sheet); overdue findings are flagged; CHANGES.md says what opened, closed or reopened and why | Verifying corrective action on site |
 | Machine-readable results | Assessment results and the control library in OSCAL 1.1.3, validated against NIST's schemas in the tests | |
-| Management system clauses 4 to 10 | Not assessed. The toolkit assesses controls, not context, leadership, planning, support, performance evaluation or improvement | This is the main gap to close before an ISO 42001 audit |
 
 ## SOC 2
 

@@ -5,7 +5,7 @@ missing fact shows up as "Needs confirmation" instead of quietly becoming "no".
 """
 import ast
 import re
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import yaml
@@ -18,7 +18,8 @@ ROLES = ["executive_sponsor", "ai_governance_lead", "risk_manager", "security_le
 COMPANY_FACTS = ["ccpa_business", "ccpa_audit_threshold", "sells_data", "public_company",
                  "dora_entity", "nis2_entity", "hipaa_entity", "public_service",
                  "cbuae_licensed", "uae_government_work", "uae_digital_platform",
-                 "uk_finance_firm", "uk_public_body", "rbi_regulated", "sebi_regulated", "india_platform", "india_sdf", "india_child_data"]
+                 "uk_finance_firm", "uk_public_body", "rbi_regulated", "sebi_regulated", "india_platform", "india_sdf", "india_child_data",
+                 "kr_domestic_rep"]
 FEATURES = ["generative", "human_facing", "public_chatbot", "agentic", "retrieval", "code_generation",
             "generates_content", "profiling", "trains_on_personal_data", "gpai_provider"]
 DATA = ["personal", "special_category", "confidential"]
@@ -26,7 +27,7 @@ DECISION_DOMAINS = ["employment", "credit", "education", "housing", "healthcare"
 DOMAINS = DECISION_DOMAINS + ["biometric", "critical_infrastructure", "none"]
 DECISION_ROLES = ["decides", "influences", "supports", "none"]
 REGIONS = ["EU", "US", "US-CA", "US-CO", "US-CT", "US-IL", "US-NY", "US-NYC", "US-TX", "US-OTHER",
-           "UK", "INDIA", "UAE", "UAE-DIFC", "UAE-ADGM"]          # UAE = mainland and ordinary free zones; DIFC and ADGM have their own laws
+           "UK", "INDIA", "KR", "UAE", "UAE-DIFC", "UAE-ADGM"]    # KR = South Korea. UAE = mainland and ordinary free zones; DIFC and ADGM have their own laws
 CONTROL_STATUS = ["implemented", "partial", "planned", "not_implemented", "unknown"]
 ANSWERS = ["yes", "partial", "no", "unknown", "n/a"]
 TEST_RESULTS = ["pass", "fail", "not_run"]
@@ -57,7 +58,8 @@ LABELS = {
     "uk_finance_firm": "UK-authorised financial firm", "uk_public_body": "UK public body or public function",
     "rbi_regulated": "regulated by the Reserve Bank of India", "sebi_regulated": "registered with India's securities regulator",
     "india_platform": "online platform in India", "india_sdf": "notified as a Significant Data Fiduciary in India",
-    "india_child_data": "uses data of under-18s in India",
+    "india_child_data": "uses data of under-18s in India", "korea": "used in South Korea",
+    "kr_high_impact": "high-impact AI under Korea's AI Basic Act", "kr_domestic_rep": "must name a domestic representative in Korea",
 }
 
 
@@ -81,6 +83,8 @@ QUESTIONS = {
     "india_platform": "Does the company run an online platform in India where people create or share content?",
     "india_sdf": "Has India's government notified the company as a Significant Data Fiduciary?",
     "india_child_data": "Does the company use personal data of people under 18 in India?",
+    "kr_domestic_rep": "Is the company based outside South Korea with no office there, and over a threshold for naming a domestic representative (revenue of 1 trillion won, AI service revenue of 10 billion won, or 1 million daily users in Korea)?",
+    "kr_high_impact": "{system}: is it high-impact AI under Korea's AI Basic Act (for example hiring, loan screening, health care, energy, transport or school assessments)?",
     "difc_high_risk": "{system}: does it use new technology in a way that raises the risk to people (DIFC high-risk processing)?",
     "replaces_human": "{system}: do reviewers truly decide for themselves, or do they mostly follow the AI result?",
     "nyc": "{system}: is it used for jobs or people in New York City?",
@@ -187,6 +191,7 @@ def validate(data, knowledge):
         for value in s.get("vendors") or []:
             need(value in vendors, f"{sid}: vendor {value} is not in the vendors list")
         need(s.get("difc_high_risk") in (True, False, None), f"{sid}: difc_high_risk must be true, false or null")
+        need(s.get("kr_high_impact") in (True, False, None), f"{sid}: kr_high_impact must be true, false or null")
         if s.get("annex_iii_exemption") and "profiling" in (s.get("features") or []):
             problems.append(f"{sid}: the EU high-risk exemption cannot be claimed for a system that profiles people (Art. 6(3))")
         if s.get("domain") not in (None, "none") and s.get("decision_role") == "none":
@@ -201,6 +206,21 @@ def validate(data, knowledge):
         for key in ("evidence_date", "tested"):
             value = (c or {}).get(key)
             need(value is None or isinstance(value, date), f"controls.{cid} {key} must be a date like 2027-01-15")
+    frequencies = ["annual", "quarterly", "monthly", "weekly", "daily", "many_times_a_day", "automated"]
+    for cid, entries in (data.get("control_tests") or {}).items():
+        need(cid in control_ids, f"control_tests.{cid} does not exist")
+        need(isinstance(entries, list) and entries, f"control_tests.{cid} must be a list of tests, one per line starting with -")
+        for n, e in enumerate(entries if isinstance(entries, list) else [], 1):
+            where = f"control_tests.{cid} test {n}"
+            e = e if isinstance(e, dict) else {}
+            for key in set(e) - {"period", "tested_on", "frequency", "sample", "exceptions", "tester", "evidence", "note"}:
+                problems.append(f"{where}: '{key}' is not a known field. If it is part of the note, put the note in quotes")
+            need(isinstance(e.get("tested_on"), date), f"{where}: tested_on must be a date like 2027-01-15")
+            one_of(e.get("frequency"), frequencies, f"{where} frequency")
+            need(isinstance(e.get("sample"), int) and e["sample"] >= 1, f"{where}: sample must be the number of items tested")
+            need(isinstance(e.get("exceptions"), int) and 0 <= e["exceptions"] <= (e.get("sample") if isinstance(e.get("sample"), int) else 0),
+                 f"{where}: exceptions must be a number from 0 to the sample size")
+            need(all(str(e.get(k) or "").strip() for k in ("period", "tester", "evidence")), f"{where}: give the period, the tester and the evidence")
     clause_ids = {c["ref"] for c in knowledge["iso42001_clauses"]}
     for ref, c in (data.get("management_system") or {}).items():
         need(str(ref) in clause_ids, f"management_system.{ref} is not an ISO 42001 clause in knowledge/iso42001_clauses.yaml. Write it in quotes, like \"9.2\"")
@@ -238,11 +258,37 @@ def validate(data, knowledge):
         need(isinstance(declared, dict) and all(isinstance(v, str) and v.strip() for v in declared.values()),
              f"evidence_sources {eid}: declared_ai must map each AI package to where it is recorded, for example  anthropic: SYS-001 inventory entry")
     for fid, f in (data.get("findings") or {}).items():
-        one_of((f or {}).get("status"), FINDING_STATUS, f"findings.{fid} status")
+        f = f or {}
+        one_of(f.get("status"), FINDING_STATUS, f"findings.{fid} status")
+        for key in set(f) - {"status", "note", "due", "approved_by", "approved_on", "expires"}:
+            problems.append(f"findings.{fid}: '{key}' is not a known field. If it is part of the note, put the note in quotes")
+        need(f.get("due") is None or isinstance(f["due"], date), f"findings.{fid} due must be a date like 2027-03-01")
+        if f.get("status") == "Risk accepted":
+            on, until = f.get("approved_on"), f.get("expires")
+            need(isinstance(f.get("approved_by"), str) and f["approved_by"].strip() and str(f.get("note") or "").strip(),
+                 f"findings.{fid}: a risk acceptance needs approved_by (who accepted it) and a note (why)")
+            need(isinstance(on, date) and isinstance(until, date) and on < until <= on + timedelta(days=366),
+                 f"findings.{fid}: a risk acceptance needs approved_on and expires dates, at most 12 months apart")
     return problems
 
 
 # ---------------------------------------------------------------- flags
+def korea_high_impact(system, facts):
+    """Korea's AI Basic Act Art. 2(4): a recorded answer wins; otherwise a first guess from the use, left open where the Act's areas are narrower."""
+    if system.get("kr_high_impact") in (True, False):
+        return system["kr_high_impact"]
+    domain, decision = system["domain"], system["decision_role"]
+    if domain == "healthcare":                                   # health services and medical devices are listed areas
+        return True
+    if domain in ("employment", "credit", "insurance", "housing"):
+        return True if decision in ("decides", "influences") else None     # "judgments or evaluations ... such as hiring and loan screening"
+    if domain == "public_services":                              # listed only for decisions by the State and public bodies
+        return None if facts.get("public_service") is not False else False
+    if domain in ("education", "biometric", "critical_infrastructure"):
+        return None                                              # only school assessments, criminal investigations and some sectors are listed
+    return False
+
+
 def system_flags(system, facts):
     regions = set(system["regions"])
     nationwide = "US" in regions
@@ -260,7 +306,8 @@ def system_flags(system, facts):
         **{code.lower(): nationwide or f"US-{code}" in regions for code in ["CA", "CO", "CT", "IL", "TX"]},
         # New York State without a city answer leaves the New York City question open.
         "nyc": True if nationwide or "US-NYC" in regions else (None if "US-NY" in regions else False),
-        "uk": "UK" in regions, "india": "INDIA" in regions,
+        "uk": "UK" in regions, "india": "INDIA" in regions, "korea": "KR" in regions,
+        "kr_high_impact": korea_high_impact(system, facts) if "KR" in regions else False,
         "uae": any(r.startswith("UAE") for r in regions),
         "uae_onshore": "UAE" in regions, "difc": "UAE-DIFC" in regions, "adgm": "UAE-ADGM" in regions,
         # DIFC high-risk processing is a judgement, so it stays open until someone records the answer.

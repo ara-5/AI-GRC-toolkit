@@ -61,3 +61,5 @@
 - {id: in-rbi, name: Reserve Bank of India model risk press release, url: "https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64113", mode: manual}
 - {id: in-sebi, name: India securities regulator (SEBI) circulars, url: "https://www.sebi.gov.in/", mode: manual}
 - {id: in-labour, name: India labour codes announcement, url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2192463", mode: manual}
+- {id: kr-ai-act, name: Korea AI Basic Act (official English translation), url: "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=73499&lang=ENG", mode: auto}
+- {id: kr-ai-decree, name: Korea AI Basic Act Enforcement Decree (official English translation), url: "https://elaw.klri.re.kr/eng_service/lawViewContent.do?hseq=73696&lang=ENG", mode: auto}

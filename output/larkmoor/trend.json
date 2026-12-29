@@ -25,10 +25,10 @@
   "open": 25,
   "serious": 7,
   "overdue": 0,
-  "met": 0.0222,
+  "met": 0.0208,
   "risks": 7,
-  "score": 0.5,
-  "loss": 1745700.0,
+  "score": 0.4848,
+  "loss": 1764000.0,
   "requests": 4,
   "currency": "USD"
  }

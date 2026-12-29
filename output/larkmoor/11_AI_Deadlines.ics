@@ -40,6 +40,42 @@ DESCRIPTION:Texas HB 149 (TRAIGA) Prohibited AI uses. Systems: SYS-001\, SY
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:larkmoor-rule-KR-AIBA-31-NOTICE@ai-grc-toolkit
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20260122
+DTEND;VALUE=DATE:20260123
+SUMMARY:Starts: Tell users in advance that the product runs on AI (KR-AIBA-
+ 31-NOTICE)
+DESCRIPTION:South Korea AI Basic Act Art. 31(1)\; Decree Art. 23(1) and (4)
+ . Systems: SYS-001. Gap today: Partly met. Source: https://elaw.klri.re.kr
+ /eng_service/lawViewContent.do?hseq=73499&lang=ENG
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-rule-KR-AIBA-31-LABEL@ai-grc-toolkit
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20260122
+DTEND;VALUE=DATE:20260123
+SUMMARY:Starts: Mark generative AI output and clearly label realistic synth
+ etic media (KR-AIBA-31-LABEL)
+DESCRIPTION:South Korea AI Basic Act Art. 31(2) and (3)\; Decree Art. 23(2)
+  to (4). Systems: SYS-001. Gap today: Partly met. Source: https://elaw.klr
+ i.re.kr/eng_service/lawViewContent.do?hseq=73499&lang=ENG
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-rule-KR-AIBA-33-REVIEW@ai-grc-toolkit
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20260122
+DTEND;VALUE=DATE:20260123
+SUMMARY:Starts: Check in advance whether the AI is high-impact (KR-AIBA-33-
+ REVIEW)
+DESCRIPTION:South Korea AI Basic Act Art. 2(4) and 33\; Decree Art. 25. Sys
+ tems: SYS-001. Gap today: Partly met. Source: https://elaw.klri.re.kr/eng_
+ service/lawViewContent.do?hseq=73499&lang=ENG
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:larkmoor-rule-EU-AIA-50-1@ai-grc-toolkit
 DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20260802
@@ -398,16 +434,6 @@ DESCRIPTION:Owner: General Counsel. Action: Add AI clauses and data process
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:larkmoor-finding-FND-27@ai-grc-toolkit
-DTSTAMP:20261229T000000Z
-DTSTART;VALUE=DATE:20270318
-DTEND;VALUE=DATE:20270319
-SUMMARY:Due: FND-27 Vendor change and exit plan (Medium)
-DESCRIPTION:Owner: VP Engineering. Action: Pin model versions\, retest on c
- hange and prove a fallback First found 18 December 2026.
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:larkmoor-finding-FND-31@ai-grc-toolkit
 DTSTAMP:20261229T000000Z
 DTSTART;VALUE=DATE:20270318
@@ -427,6 +453,17 @@ SUMMARY:Due: FND-32 Agent action approval and kill switch (Medium)
 DESCRIPTION:Owner: VP Product. Action: Tier actions by impact\, require app
  roval for high-impact ones and test the kill switch First found 18 Decembe
  r 2026.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:larkmoor-finding-FND-25@ai-grc-toolkit
+DTSTAMP:20261229T000000Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:Due: FND-25 AI vendor due diligence (Medium)
+DESCRIPTION:Owner: Head of Procurement. Action: Find why the sampled items 
+ failed\, correct them\, and test a new sample. Then: assess every AI vendo
+ r and close open questions before renewal First found 29 December 2026.
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

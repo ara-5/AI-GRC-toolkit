@@ -1,8 +1,8 @@
 # AI Governance and Security Assessment Toolkit
 
-Describe a company and its AI systems in one file. The toolkit works out which EU, US, UK, Indian and UAE rules apply, scores risks and controls, and writes a full set of governance documents in Word and Excel. It reads control evidence straight from a real GitHub repository, watches official sources for rule changes, tracks every finding until it closes, and gives you one weekly list of what needs a person.
+Describe a company and its AI systems in one file. The toolkit works out which EU, US, UK, Indian, South Korean and UAE rules apply, scores risks and controls, and writes a full set of governance documents in Word and Excel. It reads control evidence straight from a real GitHub repository, watches official sources for rule changes, tracks every finding until it closes, and gives you one weekly list of what needs a person.
 
-**[Watch the three-minute video](https://ara-5.github.io/AI-GRC-toolkit/video.html)** · **[Read the one-page case study](docs/CASE_STUDY.md)** · **[Open the live dashboards](https://ara-5.github.io/AI-GRC-toolkit/)** · **[See the skills map](docs/SKILLS_MAP.md)**
+**[Watch the three-minute video](https://ara-5.github.io/AI-GRC-toolkit/video.html)** · **[Read the one-page case study](docs/CASE_STUDY.md)** · **[Open the live dashboards](https://ara-5.github.io/AI-GRC-toolkit/)** · **[See the skills map](docs/SKILLS_MAP.md)** · **[Try it in your browser](https://codespaces.new/ara-5/AI-GRC-toolkit)**
 
 [![Play the three-minute video](docs/images/video.jpg)](https://ara-5.github.io/AI-GRC-toolkit/video.html)
 
@@ -20,17 +20,17 @@ Larkmoor, a fictional company, uses AI to score job applicants in the EU and the
 
 > Screening aid and document generator. It is not legal advice, a certification or an independent audit. All five example companies are fictional.
 
-**Contents:** [Case study](#the-case-study-in-short) · [Examples](#see-the-examples) · [Documents](#what-you-get-for-each-company) · [Security tests](#security-tests-on-a-live-chatbot) · [Automated evidence](#automated-evidence-from-a-real-repository) · [Use it](#use-it-for-your-company) · [Weekly routine](#your-weekly-routine) · [Laws covered](#laws-and-standards-covered) · [How it works](#how-it-works) · [Limits](#limits) · [Licence](#licence)
+**Contents:** [Case study](#the-case-study-in-short) · [Examples](#see-the-examples) · [Documents](#what-you-get-for-each-company) · [Security tests](#security-tests-on-a-live-chatbot) · [Automated evidence](#automated-evidence-from-a-real-repository) · [Use it](#use-it-for-your-company) · [Weekly routine](#your-weekly-routine) · [AI package check](#check-new-ai-packages-in-pull-requests) · [Laws covered](#laws-and-standards-covered) · [How it works](#how-it-works) · [Limits](#limits) · [Licence](#licence)
 
 ## See the examples
 
 ![AI risk dashboard for a fictional HR software company, with key figures, risk ratings for four AI systems and control status by area](docs/images/dashboard.png)
 
-The same rules give different results for each company. Figures are from 28 December 2026.
+The same rules give different results for each company. Figures are from 29 December 2026.
 
 | Company | Profile | AI systems | Rule matches | Open findings | Files |
 |---|---|---|---|---|---|
-| [Larkmoor Systems](https://ara-5.github.io/AI-GRC-toolkit/larkmoor/) | HR software, EU and US | 4 | 53 | 25, of which 7 high or critical | [Documents](output/larkmoor/) |
+| [Larkmoor Systems](https://ara-5.github.io/AI-GRC-toolkit/larkmoor/) | HR software, EU, US and South Korea | 4 | 57 | 25, of which 7 high or critical | [Documents](output/larkmoor/) |
 | [Brindle Lending](https://ara-5.github.io/AI-GRC-toolkit/brindle-lending/) | Online lender, US only | 2 | 10 | 25, of which 15 high or critical | [Documents](output/brindle-lending/) |
 | [Fernhollow Stores](https://ara-5.github.io/AI-GRC-toolkit/fernhollow-stores/) | Home goods retailer, UK only | 3 | 20 | 23, of which 6 high or critical | [Documents](output/fernhollow-stores/) |
 | [Tamarveil Finance](https://ara-5.github.io/AI-GRC-toolkit/tamarveil-finance/) | Non-bank lender, India only | 3 | 19 | 24, of which 6 high or critical | [Documents](output/tamarveil-finance/) |
@@ -45,11 +45,11 @@ A rule match is one legal requirement that applies, or may apply, to one AI syst
 | File | Content |
 |---|---|
 | 01 AI Governance Policy | Permitted use, approvals, responsibilities |
-| 02 AI GRC Workbook | Inventory, applicability, risk register, control matrix with evidence dates, automated evidence, ISO 42001 clauses 4 to 10 and Statement of Applicability, SOC 2 mapping, gap assessment, vendor risk, risk in money, findings with overdue flags, evidence requests, finding history |
+| 02 AI GRC Workbook | Inventory, applicability, risk register, control matrix with evidence dates, control testing, automated evidence, ISO 42001 clauses 4 to 10 and Statement of Applicability, SOC 2 mapping, gap assessment, vendor risk, risk in money, findings with overdue flags, risk acceptances, evidence requests, finding history |
 | 03 AI Impact Assessment | One for each higher-impact system |
 | 04 Third-Party AI Risk Assessment | Vendor ratings, gaps and contract clauses |
 | 05 AI Incident Response Plan | Escalation, playbooks and the reporting deadlines that may apply |
-| 06 AI Audit Report | Scope, control effectiveness, findings and actions |
+| 06 AI Audit Report | Scope, control design and operating tests, findings, accepted risks and actions |
 | 07 AI Security Test Plan | OWASP-based tests and their results |
 | 08 Agentic AI Standard | Only when a system acts through tools |
 | 09 Board Memo | One page, with the estimated yearly loss and which fixes cut it most |
@@ -119,7 +119,7 @@ How results change the reports:
 
 ## Use it for your company
 
-You need Python 3.11 or later. LibreOffice is optional: without it, Excel calculates the workbook when you open it.
+You need Python 3.11 or later. LibreOffice is optional: without it, Excel calculates the workbook when you open it. To try it without installing anything, [open it in GitHub Codespaces](https://codespaces.new/ara-5/AI-GRC-toolkit): the setup installs everything and you can run the commands below in its terminal.
 
     git clone https://github.com/ara-5/AI-GRC-toolkit.git
     cd AI-GRC-toolkit
@@ -133,15 +133,25 @@ You need Python 3.11 or later. LibreOffice is optional: without it, Excel calcul
 
 Starting your own copy? On GitHub, choose **Use this template**, then **Create a new repository**, and set it to **Private**. Clone your copy, then run `python grc.py clean-examples --yes` to remove the five fictional companies. It lists what it will remove first, and never touches a company file marked `fictional: false`. A template copy does not bring over secrets or the rules on `main`, so add your own, as for a fork.
 
+Prefer not to use the command line? Run `python grc.py serve` and open http://127.0.0.1:8000. The page sets up a company with the same questions, builds the reports, opens them, shows the status list and drafts questionnaire answers from an uploaded file. It runs only on your computer (in Codespaces, open the forwarded port) and has no logins, so do not open it to a network you do not trust.
+
 To check code-related controls against a real repository, list it under `evidence_sources` in the company file, sign in with `gh auth login` or set `GRC_EVIDENCE_TOKEN`, and run `python grc.py evidence company-name`.
 
 The documents appear in `output/company-name/`. **Keep real company data in a private repository.**
 
-Choose `UK` or `INDIA` for systems used there. For the UAE, choose the region by legal system: `UAE` for the mainland and ordinary free zones, `UAE-DIFC` or `UAE-ADGM` when the company or the processing is in that zone. The three have different data protection laws.
+Choose `UK`, `INDIA` or `KR` (South Korea) for systems used there. For the UAE, choose the region by legal system: `UAE` for the mainland and ordinary free zones, `UAE-DIFC` or `UAE-ADGM` when the company or the processing is in that zone. The three have different data protection laws.
 
 Use `null` for company facts you do not know. Reports then show "Needs confirmation" instead of guessing.
 
 Give each piece of evidence a date (`evidence_date`). Evidence counts for 12 months; after that an implemented control drops to half credit. Undated, missing or soon-to-expire evidence becomes a request to the control's owner, in `13_Evidence_Requests.md` and the Evidence Requests sheet. A request closes by itself when the company file records current evidence.
+
+An implemented control is a design claim. To show it works over time, record sampled tests under `control_tests`: the period, the date, how often the control runs, the sample size, the exceptions found and who tested it. The audit report and the Control Testing sheet show whether each control operated effectively, whether the sample was big enough for how often it runs (for example 2 for a quarterly control, 25 for one that runs many times a day), whether the tester was independent of the owner, and when the last test is over 12 months old. Exceptions lower an implemented control to partial and raise a finding.
+
+To accept a risk instead of fixing it, mark the finding `Risk accepted` with who approved it, when, until when and why:
+
+    FND-27: {status: Risk accepted, approved_by: Chief Operating Officer, approved_on: 2026-11-20, expires: 2027-05-20, note: "Exit plan scheduled for Q2 2027"}
+
+An acceptance can last at most a year. It is listed in the audit report and the Risk Acceptances sheet, flagged when a high or critical risk was accepted below the executive sponsor, and the finding reopens by itself on the day it expires.
 
 ISO 42001 certification audits check the management system (clauses 4 to 10) before the Annex A controls. Record each clause's status under `management_system`; only that statement decides readiness. Related controls are shown as support, because a working control does not prove a clause.
 
@@ -155,7 +165,7 @@ Start every session with one command. It lists everything that needs a person, a
 
 It sorts the list into **Do now** (overdue findings, rule changes to review, stale or unreadable evidence, an expiring token), **Coming up** (findings due and laws starting soon), **Routine** (sites to read by hand, questions that would settle scope, the human review) and **Health**. Run `python grc.py` on its own to see every command.
 
-Every Monday the [weekly workflow](.github/workflows/update.yml) does the routine work: it checks 43 official pages, collects and signs fresh evidence, rebuilds the reports whose content changed and opens a pull request **whose description is that same list**. Your part takes about ten minutes:
+Every Monday the [weekly workflow](.github/workflows/update.yml) does the routine work: it checks 45 official pages, collects and signs fresh evidence, rebuilds the reports whose content changed and opens a pull request **whose description is that same list**. Your part takes about ten minutes:
 
 1. Open the pull request and read the list, then each changed company's CHANGES.md.
 2. Review each rule change in `updates/REVIEW.md`. If the page changed a rule, edit [`knowledge/obligations.yaml`](knowledge/obligations.yaml). Then record your decision:
@@ -182,9 +192,33 @@ Findings are tracked between builds. Each one's due date is counted from the day
 
 In a fork, turn the workflow on from the Actions tab, and allow GitHub Actions to create pull requests under Settings, Actions, General.
 
+## Check new AI packages in pull requests
+
+New AI often arrives as one line in a dependency file. This repository is also a GitHub Action that fails a pull request when it adds an AI package (from [`knowledge/ai_packages.yaml`](knowledge/ai_packages.yaml)) that is not in the company's AI inventory. It reads Python, JavaScript, Go and Java dependency files. Add it to any repository:
+
+```yaml
+# .github/workflows/ai-inventory.yml
+on: [pull_request]
+permissions: {contents: read}
+jobs:
+  ai-inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ara-5/AI-GRC-toolkit@main
+```
+
+and list the approved packages, with what each is for, in `.github/ai-inventory.yml`:
+
+```yaml
+anthropic: Customer support chatbot (SYS-001)
+```
+
+The check marks the line that added the package and writes a summary on the run. Set `warn-only: true` to report without failing. This repository checks itself the same way. Locally: `python engine/ai_scan.py path/to/repo`.
+
 ## Laws and standards covered
 
-The rule base holds 77 requirements, each with a source, a date and a note on how it was checked.
+The rule base holds 84 requirements, each with a source, a date and a note on how it was checked.
 
 | Region | Covered |
 |---|---|
@@ -193,6 +227,7 @@ The rule base holds 77 requirements, each with a source, a date and a note on ho
 | US states and cities | California, Colorado, Connecticut, Illinois, Texas, New York City |
 | UK | UK GDPR with the 2026 rules on automated decisions, Equality Act, data protection complaints, algorithmic transparency for government, FCA approach to AI |
 | India | Digital Personal Data Protection Act (main duties from 13 May 2027), current sensitive data rules, CERT-In reporting, AI content labels, central bank and securities rules on AI, Code on Wages |
+| South Korea | AI Basic Act and its Enforcement Decree: AI notices, generative AI labels, high-impact AI review and measures, impact assessment, the most powerful models, domestic representative |
 | UAE | Data protection, health data, labour and child safety laws, AI in federal government, Central Bank AI guidance, and the DIFC and ADGM data protection rules |
 | Standards | NIST AI RMF 1.0, ISO/IEC 42001 (clauses 4 to 10 and Annex A), ISO/IEC 27001, OWASP lists for LLM and agentic applications, SOC 2 Trust Services Criteria (mapping only) |
 
@@ -216,6 +251,8 @@ flowchart TD
 |---|---|
 | `knowledge/` | Rules, controls, risks, standards, sources, SOC 2 criteria and automated checks, as dated and sourced data |
 | `companies/` | One file per company |
+| `.devcontainer/` | The setup for GitHub Codespaces |
+| `action.yml` | The AI package check, for use in other repositories |
 | `examples/` | A sample customer questionnaire for `grc.py answer` |
 | `engine/` | Assessment logic and document builders |
 | `evidence/` | Automated evidence, one file per collection, with every API call and its fingerprint |
@@ -243,6 +280,7 @@ Choices worth knowing:
 - `knowledge/standards.yaml` lists topics that are not covered, such as EU Member State law, most US state privacy laws, Indian state laws and UAE emirate laws.
 - Most UAE rules are marked `secondary`, because the UAE legislation portal and the DIFC site block scripts. `grc.py watch` lists them under "Check by hand".
 - Indian sources and the UK data protection regulator's site must also be checked by hand. Five of the eleven Indian rules are marked `secondary`.
+- The South Korean rules were read in the official English translation, which has no legal effect; the Korean text governs. A new version of a Korean law gets a new address there, so check by hand for amendments. The science ministry paused fines for at least a year from 22 January 2026; when fines start is in `knowledge/standards.yaml`. Which systems are high-impact is a first guess from their use until the company records its own answer.
 - ISO topics use our own short descriptions. You need the standards for exact wording.
 - The SOC 2 mapping is ours, not the AICPA's. The AI controls support 52 of the 61 criteria; the other 9 need general IT and privacy controls. It is a readiness view, not a SOC 2 report.
 - Automated evidence covers GitHub repository settings and dependencies only. It says nothing about models, prompts or data outside the repository, or AI used through browsers and SaaS tools.
@@ -250,6 +288,8 @@ Choices worth knowing:
 - The money figures are planning estimates from assumptions, not loss data, and treat risks as independent. Use them to rank work and to start a conversation with finance, not as a forecast.
 - Questionnaire answers are matched by shared words. A question phrased in an unusual way can match the wrong entry or none, which is why every answer is marked for review and the matched bank question is shown.
 - The ISO 42001 clause summaries are our own. Readiness rests on management's statement; only an accredited certification body can certify.
+- Operating tests are only as good as the sample and the tester. The toolkit checks the sample size and independence you record, not the work itself.
+- The local web page has no logins. It refuses forms from other sites and requests to other addresses, but anyone who can reach it can use it.
 - The OSCAL export is a readiness assessment in a standard format. It is not an audit opinion or an attestation, and its control ids are this toolkit's own.
 
 ## Licence

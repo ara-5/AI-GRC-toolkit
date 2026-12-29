@@ -15,6 +15,8 @@ DUE_DAYS = {"Critical": 30, "High": 60, "Medium": 90, "Low": 180}
 EVIDENCE_LIFE_DAYS = 365     # evidence older than this no longer counts; auditors usually expect it from the last 12 months
 EVIDENCE_WARN_DAYS = 60      # ask for fresh evidence this long before it runs out
 REQUEST_DAYS = 30            # an owner has this long to answer an evidence request
+MIN_SAMPLE = {"annual": 1, "quarterly": 2, "monthly": 2, "weekly": 5, "daily": 20, "many_times_a_day": 25, "automated": 1}
+TEST_LIFE_DAYS = 365         # an operating test older than this no longer shows the control works now
 REQUEST_ASK = {"missing": "Send evidence: {need}",
                "undated": "Say when the evidence on file ({ref}) was produced, so its age can be checked",
                "expired": "Send current evidence. The evidence on file ({ref}, dated {dated:%d %b %Y}) is over 12 months old and no longer counts",
@@ -36,6 +38,22 @@ def control_score(status, evidence):
     if status == "implemented":
         return 1.0 if evidence else 0.5
     return 0.5 if status == "partial" else 0.0
+
+
+def operating(control, declared, entries, company, today):
+    """Whether sample testing shows the control working: the latest test from the last 12 months decides."""
+    if not entries:
+        return None
+    entries = sorted(entries, key=lambda e: e["tested_on"])
+    recent = [e for e in entries if (today - e["tested_on"]).days <= TEST_LIFE_DAYS]
+    latest = recent[-1] if recent else None
+    owner = declared.get("owner") or company["roles"][control["owner_role"]]
+    need = MIN_SAMPLE[latest["frequency"]] if latest else 0
+    result = ("Last test over 12 months old" if not latest else "Exceptions found" if latest["exceptions"] else
+              "Sample too small" if latest["sample"] < need else "Operating effectively")
+    return {"result": result, "latest": latest, "minimum": need, "tests": entries,
+            "periods": [str(e["period"]) for e in recent], "note": "", "independent": not latest or latest["tester"].strip().lower() != owner.strip().lower(),
+            "rate": latest["exceptions"] / latest["sample"] if latest else None}
 
 
 def coverage_label(score):
@@ -65,6 +83,10 @@ def assess(company, knowledge, today=None, open_reviews=(), evidence=None, histo
         expired = bool(expires and expires <= today)
         checks = [x for x in usable["checks"] if x["control"] == c["id"]] if usable and applies else []
         stated, auto_ref, note = STATUS_LABEL[status], "", ""
+        operation = operating(c, declared, (company.get("control_tests") or {}).get(c["id"]) or [], company, today) if applies else None
+        if operation and operation["result"] == "Exceptions found" and status == "implemented":
+            status = "partial"
+            operation["note"] = f"Operating test on {operation['latest']['tested_on']:%d %b %Y} found exceptions, so counted as partial although stated as implemented"
         if checks:
             status, auto_ref, note = auto.apply(status, checks, usable["collected"])
         state = None                                            # what evidence is still needed, if any
@@ -74,7 +96,8 @@ def assess(company, knowledge, today=None, open_reviews=(), evidence=None, histo
             state = ("missing" if not evidence else "undated" if not dated else "expired" if expired else
                      "expiring" if (expires - today).days <= EVIDENCE_WARN_DAYS else None)
         row = {**c, "applies": applies, "scope": [k for k, v in scope.items() if v is not False], "status": status,
-               "status_label": STATUS_LABEL[status], "evidence_ref": evidence, "tested": declared.get("tested"),
+               "status_label": STATUS_LABEL[status], "evidence_ref": evidence,
+               "tested": operation["latest"]["tested_on"] if operation and operation["latest"] else declared.get("tested"), "operation": operation,
                "evidence_date": dated, "evidence_expires": expires, "evidence_expired": expired, "evidence_state": state,
                "owner": declared.get("owner") or company["roles"][c["owner_role"]],
                "checks": checks, "stated": stated, "check_note": note, "auto_ref": auto_ref,
@@ -181,6 +204,7 @@ def assess(company, knowledge, today=None, open_reviews=(), evidence=None, histo
     for c in controls:
         failed = [t for t in tests if t["control"] == c["id"] and t["result"] == "fail"]
         broken = [x for x in c["checks"] if x["result"] == "fail"]
+        exceptions = c["applies"] and c["operation"] and c["operation"]["result"] == "Exceptions found"
         if not c["applies"] or (c["score"] == 1.0 and not failed and not broken):
             continue
         duties = [o for o in obligations if c["id"] in o["needed"]]
@@ -197,7 +221,7 @@ def assess(company, knowledge, today=None, open_reviews=(), evidence=None, histo
             level = 2
         if failed:
             level = min(level, 1)
-        if broken:                                                  # the system contradicts what management stated
+        if broken or exceptions:                                    # the system, or a sample of its operation, contradicts what management stated
             level = min(level, 2)
         # Serious risk counts even where no law names the control, for example agent permissions.
         worst = max((r["residual"] for r in linked), default=0)
@@ -212,11 +236,20 @@ def assess(company, knowledge, today=None, open_reviews=(), evidence=None, histo
         upcoming = [o["applies_from"] for o in sure if o["applies_from"] > start]
         if upcoming:
             due = min(due, min(upcoming))
-        kind = ("Failed test" if failed else "Failed check" if broken else "Evidence gap" if c["status"] == "implemented" else
+        kind = ("Failed test" if failed else "Failed check" if broken else "Exceptions in testing" if exceptions else
+                "Evidence gap" if c["status"] == "implemented" else
                 "Unassessed control" if c["status"] == "unknown" else "Control gap")
         tracked = (company.get("findings") or {}).get(fid) or {}
         due = tracked.get("due") or due
         status = tracked.get("status", "Open")
+        acceptance = None
+        if status == "Risk accepted":                               # valid to the end of its expiry date, then the finding is open again
+            acceptance = {"by": tracked["approved_by"], "on": tracked["approved_on"], "expires": tracked["expires"],
+                          "reason": tracked.get("note", ""), "expired": tracked["expires"] < today,
+                          "check": "" if severity not in ("Critical", "High") or tracked["approved_by"] == company["roles"]["executive_sponsor"] else
+                                   f"A {severity} risk accepted below the executive sponsor ({company['roles']['executive_sponsor']})"}
+            if acceptance["expired"]:
+                status = "Open"
         findings.append({
             "id": fid, "control": c["id"], "title": c["title"], "kind": kind, "severity": severity, "owner": c["owner"],
             "detail": {"Failed test": "Security testing failed: " + ", ".join(sorted({t["id"] for t in failed})) + ".",
@@ -225,18 +258,26 @@ def assess(company, knowledge, today=None, open_reviews=(), evidence=None, histo
                        "Evidence gap": (f"Management reports this control as implemented, but the evidence on file is dated "
                                         f"{c['evidence_date']:%d %b %Y}, over 12 months ago." if c["evidence_expired"] else
                                         "Management reports this control as implemented, but no evidence was provided."),
+                       "Exceptions in testing": (f"An operating test on {c['operation']['latest']['tested_on']:%d %b %Y} found "
+                                                 f"{c['operation']['latest']['exceptions']} {'exception' if c['operation']['latest']['exceptions'] == 1 else 'exceptions'} "
+                                                 f"in a sample of {c['operation']['latest']['sample']}."
+                                                 if exceptions else ""),
                        "Unassessed control": "No status was provided for this control.",
                        "Control gap": f"Management reports this control as {c['status_label'].lower()}."}[kind],
             "action": (f"Provide evidence: {c['evidence'][0].lower() + c['evidence'][1:]}" if kind == "Evidence gap" else
                        "Fix the failed checks (" + "; ".join(x["expected"] for x in broken) + "), then: " + c["remediation"][0].lower() + c["remediation"][1:]
-                       if kind == "Failed check" else c["remediation"]),
+                       if kind == "Failed check" else
+                       "Find why the sampled items failed, correct them, and test a new sample. Then: " + c["remediation"][0].lower() + c["remediation"][1:]
+                       if kind == "Exceptions in testing" else c["remediation"]),
             "checks": [x["id"] for x in broken],
             "obligations": sorted({o["id"] for o in duties}), "risks": [r["id"] for r in linked],
             "systems": sorted({o["system"] for o in duties} | {r["system"] for r in linked}) or c["scope"],
             "opened": start, "due": due, "days_open": (today - start).days,
             "overdue": status in ("Open", "In progress") and due < today,
-            "status": status, "note": tracked.get("note", "")})
+            "status": status, "note": tracked.get("note", ""), "acceptance": acceptance})
     findings.sort(key=lambda f: (SEVERITIES.index(f["severity"]), f["due"], f["id"]))
+    acceptances = sorted(({**f["acceptance"], "finding": f["id"], "title": f["title"], "severity": f["severity"]}
+                          for f in findings if f["acceptance"]), key=lambda x: (x["expires"], x["finding"]))
 
     # ISO 42001 statement of applicability ---------------------------
     soa = []
@@ -282,7 +323,7 @@ def assess(company, knowledge, today=None, open_reviews=(), evidence=None, histo
     clocks = [{**k, "systems": hit} for k in knowledge["reporting_clocks"]
               if (hit := [s["id"] for s in systems if evaluate(k["when"], s["flags"])[0] is not False])]
     return {"today": today, "company": company, "systems": systems, "controls": controls, "obligations": obligations,
-            "risks": risks, "vendors": vendors, "tests": tests, "findings": findings, "requests": requests, "clauses": clauses, "soa": soa, "soc2": soc2, "clocks": clocks,
+            "risks": risks, "vendors": vendors, "tests": tests, "findings": findings, "requests": requests, "acceptances": acceptances, "clauses": clauses, "soa": soa, "soc2": soc2, "clocks": clocks,
             "questions": sorted({q for o in obligations for q in o["questions"]}),
             "knowledge": knowledge, "reviews": list(open_reviews), "evidence": collected, "history": history,
             "verified": min(o["last_verified"] for o in knowledge["obligations"])}

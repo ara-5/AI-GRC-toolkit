@@ -155,6 +155,31 @@ def test_uk_and_indian_law_do_not_leak_into_other_companies():
         assert not {"UK", "India"} & {o["jurisdiction"] for o in run(name)["obligations"]}
 
 
+def test_korean_law_follows_the_ai_basic_act(tmp_path):
+    a = run()                                                   # Larkmoor's chatbot is used in Korea
+    korean = {o["id"] for o in a["obligations"] if o["jurisdiction"] == "South Korea"}
+    assert {"KR-AIBA-31-NOTICE", "KR-AIBA-31-LABEL", "KR-AIBA-33-REVIEW"} <= rules(a, "SYS-001", "Applies")
+    assert "KR-AIBA-36-REP" in rules(a, "SYS-001", "Needs confirmation")      # over the threshold for a representative?
+    assert not {"KR-AIBA-34-HIGH", "KR-AIBA-35-IA", "KR-AIBA-32-SAFETY"} & korean          # a help chatbot is not high-impact
+    assert all(o["system"] == "SYS-001" for o in a["obligations"] if o["jurisdiction"] == "South Korea")
+
+    def screener(domain="employment", answer=None):
+        def change(d):
+            s = d["systems"][1]
+            s.update(regions=s["regions"] + ["KR"], domain=domain)
+            if answer is not None:
+                s["kr_high_impact"] = answer
+        return run(change=change, tmp_path=tmp_path)
+    assert {"KR-AIBA-34-HIGH", "KR-AIBA-35-IA"} <= rules(screener(), "SYS-002", "Applies")             # hiring is a listed area
+    assert "KR-AIBA-34-HIGH" in rules(screener("education"), "SYS-002", "Needs confirmation")          # only school assessments are listed
+    assert "KR-AIBA-34-HIGH" not in rules(screener(answer=False), "SYS-002")                           # the company's own answer wins
+
+
+def test_korean_law_does_not_leak_into_other_companies():
+    for name in ("brindle-lending", "sablewing-finance", "tamarveil-finance", "fernhollow-stores"):
+        assert "South Korea" not in {o["jurisdiction"] for o in run(name)["obligations"]}
+
+
 def test_replaced_rule_drops_out_when_the_new_law_starts():
     last, first = (run("tamarveil-finance", today=date(2027, 5, d)) for d in (12, 13))
     assert "IN-SPDI" in rules(last) and "IN-SPDI" not in rules(first)
@@ -251,7 +276,7 @@ def test_excel_matches_python(tmp_path):
         assert (row[8].value, row[9].value) == (o["days"], o["timing"])
     for s, row in zip(a["soa"], wb["ISO 42001 SoA"].iter_rows(min_row=5)):
         assert row[6].value == s["status"], s["ref"]
-    assert wb["Dashboard"]["B5"].value == len(a["findings"])
+    assert wb["Dashboard"]["B5"].value == sum(f["status"] in ("Open", "In progress") for f in a["findings"])
 
 
 def test_documents_follow_the_company(tmp_path):
@@ -739,3 +764,75 @@ def test_new_knowledge_files_have_no_stray_fields():
         assert set(item) == {"id", "question", "words", "controls", "full", "partial", "none"}, item["id"]
         assert all("{" not in item[k] or "{company}" in item[k] or "{evidence}" in item[k] or "_" in item[k] for k in ("full", "partial", "none"))
     assert sorted(K["fair"]["events_per_year"]) == sorted(K["fair"]["loss_per_event"]) == [1, 2, 3, 4, 5]
+
+
+def test_readme_figures_match_the_reports():
+    """The README quotes figures from the built reports and the knowledge base. This keeps them from drifting apart."""
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    for slug, systems, matches, found, serious in re.findall(
+            r"\| \[[^\]]+\]\(https://ara-5\.github\.io/AI-GRC-toolkit/([\w-]+)/\) \| [^|]+ \| (\d+) \| (\d+) \| (\d+), of which (\d+) high or critical \|", text):
+        state = json.loads((ROOT / "output" / slug / "state.json").read_text(encoding="utf-8"))
+        company = read_yaml(ROOT / "companies" / f"{slug}.yaml")
+        live = [v for v in state["findings"].values() if v[2] in ("Open", "In progress")]
+        assert (len(company["systems"]), len(state["rules"]), len(live), sum(v[1] in ("Critical", "High") for v in live)) == \
+               (int(systems), int(matches), int(found), int(serious)), slug
+    assert len(re.findall(r"ara-5\.github\.io/AI-GRC-toolkit/[\w-]+/\) \|", text)) == 5
+    auto = sum(s["mode"] == "auto" for s in K["sources"])
+    assert f"checks {auto} official pages" in text and f"read the {len(K['sources']) - auto} sites that block scripts" in text
+    assert f"holds {len(K['obligations'])} requirements" in text
+    supported = sum(any(t in c["soc2"] for c in K["controls"]) for t in K["soc2_tsc"])
+    assert f"support {supported} of the {len(K['soc2_tsc'])} criteria; the other {len(K['soc2_tsc']) - supported}" in text
+
+
+def test_risk_acceptances_need_an_approver_and_run_out(tmp_path):
+    from engine import tracker
+    a = run()
+    x = next(x for x in a["acceptances"] if x["finding"] == "FND-27")
+    assert x["by"] == "Chief Operating Officer" and not x["expired"] and not x["check"]
+    assert next(f for f in a["findings"] if f["id"] == "FND-27")["status"] == "Risk accepted"
+    history, events = tracker.update({}, a)
+    assert "approved by Chief Operating Officer" in history["FND-27"]["how"]
+
+    later = run(today=date(2027, 5, 21), history=history)                    # the day after it ends
+    f = next(f for f in later["findings"] if f["id"] == "FND-27")
+    assert f["status"] == "Open" and f["acceptance"]["expired"]
+    _, events = tracker.update(history, later)
+    assert any("FND-27" in e and "reopened: the risk acceptance by Chief Operating Officer expired on 20 May 2027" in e for e in events)
+
+    def lower(d):                                                            # FND-33 is High; FND-27 is Medium
+        d["findings"]["FND-33"] = {"status": "Risk accepted", "approved_by": "Procurement Manager", "approved_on": TODAY,
+                                   "expires": date(2027, 6, 1), "note": "Tool isolation after the platform move"}
+        d["findings"]["FND-27"]["approved_by"] = "Procurement Manager"
+    checks = {x["finding"]: x["check"] for x in run(change=lower, tmp_path=tmp_path)["acceptances"]}
+    assert "below the executive sponsor" in checks["FND-33"] and checks["FND-27"] == ""
+    for bad in (lambda d: d["findings"]["FND-27"].pop("approved_by"),
+                lambda d: d["findings"]["FND-27"].update(expires=date(2028, 5, 20)),
+                lambda d: d["findings"]["FND-27"].update(mystery=1)):
+        with pytest.raises(ValueError):
+            run(change=bad, tmp_path=tmp_path)
+
+
+def test_operating_tests_show_whether_controls_work(tmp_path):
+    a = run()
+    ctl = {c["id"]: c for c in a["controls"]}
+    assert ctl["CTL-01"]["operation"]["result"] == "Operating effectively" and ctl["CTL-01"]["status"] == "implemented"
+    assert ctl["CTL-11"]["operation"]["periods"] == ["2026-Q3", "2026-Q4"]
+    op = ctl["CTL-05"]["operation"]
+    assert op["result"] == "Sample too small" and op["minimum"] == 2 and not op["independent"]
+    assert ctl["CTL-25"]["status"] == "partial" and ctl["CTL-25"]["stated"] == "Implemented" and ctl["CTL-25"]["score"] == 0.5
+    f = next(f for f in a["findings"] if f["control"] == "CTL-25")
+    assert f["kind"] == "Exceptions in testing" and "1 exception in a sample of 3" in f["detail"] and f["severity"] in ("Medium", "High", "Critical")
+    assert ctl["CTL-02"]["operation"] is None
+    assert run(today=date(2027, 12, 20))["controls"][0]["operation"]["result"] == "Last test over 12 months old"
+
+    def fixed(d):                                                            # a clean retest settles it
+        d["control_tests"]["CTL-25"].append({"period": "2026-Q4 retest", "tested_on": date(2026, 12, 17), "frequency": "quarterly", "sample": 3,
+                                             "exceptions": 0, "tester": "Head of Internal Audit", "evidence": "IA-25 retest"})
+    assert {c["id"]: c for c in run(change=fixed, tmp_path=tmp_path)["controls"]}["CTL-25"]["status"] == "implemented"
+    for bad in (lambda d: d["control_tests"]["CTL-25"][0].update(exceptions=9),
+                lambda d: d["control_tests"]["CTL-25"][0].update(frequency="hourly"),
+                lambda d: d["control_tests"]["CTL-25"][0].pop("tester")):
+        with pytest.raises(ValueError):
+            run(change=bad, tmp_path=tmp_path)
+    build_documents(a, tmp_path)
+    assert "Operating effectiveness: 4 controls tested by sampling" in words(tmp_path / "06_AI_Audit_Report.docx")
